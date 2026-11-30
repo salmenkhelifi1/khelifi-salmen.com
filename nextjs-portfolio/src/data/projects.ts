@@ -239,8 +239,8 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/foundpeers/foundpeers-welcome.png",
-        darkSrc: "/images/foundpeers/foundpeers-welcome-dark.png",
+        src: "/images/foundpeers/foundpeers-welcome.webp",
+        darkSrc: "/images/foundpeers/foundpeers-welcome-dark.webp",
         alt: "FoundPeers Welcome screen with Google and email sign-in actions",
         aspect: "phone",
       },
@@ -251,44 +251,44 @@ export const projects: Project[] = [
         aspect: "phone",
       },
       {
-        src: "/images/foundpeers/foundpeers-home.png",
+        src: "/images/foundpeers/foundpeers-home.webp",
         darkSrc: "/images/foundpeers/foundpeers-home-dark.png",
         alt: "FoundPeers Home dashboard showing a nearby sample founder and curated event",
         aspect: "phone",
       },
       {
-        src: "/images/foundpeers/foundpeers-discover.png",
-        darkSrc: "/images/foundpeers/foundpeers-discover-dark.png",
+        src: "/images/foundpeers/foundpeers-discover.webp",
+        darkSrc: "/images/foundpeers/foundpeers-discover-dark.webp",
         alt: "FoundPeers Discover screen with Salmen marked as You, a safe own-profile action, realistic sample founders, and search controls",
         aspect: "phone",
       },
       {
-        src: "/images/foundpeers/foundpeers-map.png",
-        darkSrc: "/images/foundpeers/foundpeers-map-dark.png",
+        src: "/images/foundpeers/foundpeers-map.webp",
+        darkSrc: "/images/foundpeers/foundpeers-map-dark.webp",
         alt: "FoundPeers live Da Nang map with Map and List modes, location sharing, current-location control, and founder markers",
         aspect: "phone",
       },
       {
-        src: "/images/foundpeers/foundpeers-founder-profile.png",
-        darkSrc: "/images/foundpeers/foundpeers-founder-profile-dark.png",
+        src: "/images/foundpeers/foundpeers-founder-profile.webp",
+        darkSrc: "/images/foundpeers/foundpeers-founder-profile-dark.webp",
         alt: "FoundPeers high-resolution Sarah Chen founder profile with one clear connection action",
         aspect: "phone",
       },
       {
-        src: "/images/foundpeers/foundpeers-request-sent.png",
-        darkSrc: "/images/foundpeers/foundpeers-request-sent-dark.png",
+        src: "/images/foundpeers/foundpeers-request-sent.webp",
+        darkSrc: "/images/foundpeers/foundpeers-request-sent-dark.webp",
         alt: "FoundPeers connection request sent confirmation screen",
         aspect: "phone",
       },
       {
-        src: "/images/foundpeers/foundpeers-events.png",
-        darkSrc: "/images/foundpeers/foundpeers-events-dark.png",
+        src: "/images/foundpeers/foundpeers-events.webp",
+        darkSrc: "/images/foundpeers/foundpeers-events-dark.webp",
         alt: "FoundPeers Curated Events screen with a realistic Da Nang meetup example",
         aspect: "phone",
       },
       {
-        src: "/images/foundpeers/foundpeers-profile.png",
-        darkSrc: "/images/foundpeers/foundpeers-profile-dark.png",
+        src: "/images/foundpeers/foundpeers-profile.webp",
+        darkSrc: "/images/foundpeers/foundpeers-profile-dark.webp",
         alt: "FoundPeers Salmen Khelifi account profile with a high-resolution portrait, links, visibility, revenue verification, and settings",
         aspect: "phone",
       },
@@ -401,7 +401,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/luxe_spa_home.png",
+        src: "/images/luxe_spa_home.webp",
         alt: "Customer facing booking website landing page showing premium typography and active services",
       },
       {
@@ -409,7 +409,7 @@ export const projects: Project[] = [
         alt: "Interactive step-by-step customer booking wizard page",
       },
       {
-        src: "/images/luxe_spa_admin.png",
+        src: "/images/luxe_spa_admin.webp",
         alt: "Admin dashboard page showing recent activity metrics and bookings queue",
       },
     ],
@@ -528,7 +528,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/luxenail/01-luxenail-home-desktop.png",
+        src: "/images/luxenail/01-luxenail-home-desktop.webp",
         alt: "Luxe Nail Spa desktop homepage with luxury imagery, navigation, and booking call to action",
       },
       {
@@ -536,11 +536,11 @@ export const projects: Project[] = [
         alt: "Luxe Nail Spa service catalog with search and booking filters",
       },
       {
-        src: "/images/luxenail/04-service-detail.png",
+        src: "/images/luxenail/04-service-detail.webp",
         alt: "Luxe Nail Spa service detail page with duration, price, and booking action",
       },
       {
-        src: "/images/luxenail/05-booking-service-selection.png",
+        src: "/images/luxenail/05-booking-service-selection.webp",
         alt: "Luxe Nail Spa booking wizard service selection stage",
       },
       {
@@ -560,7 +560,7 @@ export const projects: Project[] = [
         alt: "Luxe Nail Spa booking request details form with blank contact fields",
       },
       {
-        src: "/images/luxenail/15-gallery.png",
+        src: "/images/luxenail/15-gallery.webp",
         alt: "Luxe Nail Spa image-led nail artistry gallery",
       },
       {
@@ -1105,13 +1105,13 @@ export const projects: Project[] = [
         title: "Developer platform",
         description:
           "Tenant-scoped API access, rate limits, webhooks, SDK package surfaces, and n8n-oriented documentation extend the product beyond the dashboard.",
-        media: "/images/noxivo/case-study/15-api-management.png",
+        media: "/images/noxivo/case-study/15-api-management.webp",
       },
       {
         title: "Platform → Agency → Tenant access",
         description:
           "Memberships, request and session context, service queries, worker payloads, scoped models, credentials, conversations, workflows, and sessions carry tenant boundaries forward.",
-        media: "/images/noxivo/case-study/04-tenant-workspaces.png",
+        media: "/images/noxivo/case-study/04-tenant-workspaces.webp",
       },
       {
         title: "Operational control plane",
@@ -1141,7 +1141,7 @@ export const projects: Project[] = [
         alt: "Noxivo workspace overview with automation, activity, and service-status cards",
       },
       {
-        src: "/images/noxivo/case-study/04-tenant-workspaces.png",
+        src: "/images/noxivo/case-study/04-tenant-workspaces.webp",
         alt: "Noxivo client workspaces grouped under an agency context",
       },
       {
@@ -1149,7 +1149,7 @@ export const projects: Project[] = [
         alt: "Noxivo team management view for scoped workspace access",
       },
       {
-        src: "/images/noxivo/case-study/15-api-management.png",
+        src: "/images/noxivo/case-study/15-api-management.webp",
         alt: "Noxivo API management view with tenant-scoped developer access settings",
       },
       {
@@ -1161,7 +1161,7 @@ export const projects: Project[] = [
         alt: "Noxivo analytics snapshot for conversation and workflow activity",
       },
       {
-        src: "/images/noxivo/case-study/17-settings.png",
+        src: "/images/noxivo/case-study/17-settings.webp",
         alt: "Noxivo workspace settings and operational controls",
       },
       {
@@ -1468,15 +1468,15 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/leyel/leyel-01.png",
+        src: "/images/freelancer-portfolio/leyel/leyel-01.webp",
         alt: "LEYEL storefront homepage screenshot",
       },
       {
-        src: "/images/freelancer-portfolio/leyel/leyel-02.png",
+        src: "/images/freelancer-portfolio/leyel/leyel-02.webp",
         alt: "LEYEL collection page screenshot",
       },
       {
-        src: "/images/freelancer-portfolio/leyel/leyel-03.png",
+        src: "/images/freelancer-portfolio/leyel/leyel-03.webp",
         alt: "LEYEL product listing screenshot",
       },
     ],
@@ -1526,7 +1526,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/ai-workflow-automation/ai-workflow-automation-01.png",
+        src: "/images/freelancer-portfolio/ai-workflow-automation/ai-workflow-automation-01.webp",
         alt: "AI-powered n8n workflow automation canvas",
       },
     ],
@@ -1586,15 +1586,15 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/hti-ecommerce/hti-ecommerce-01.png",
+        src: "/images/freelancer-portfolio/hti-ecommerce/hti-ecommerce-01.webp",
         alt: "HTI.tn e-commerce project overview",
       },
       {
-        src: "/images/freelancer-portfolio/hti-ecommerce/hti-ecommerce-02.png",
+        src: "/images/freelancer-portfolio/hti-ecommerce/hti-ecommerce-02.webp",
         alt: "HTI.tn storefront screenshot",
       },
       {
-        src: "/images/freelancer-portfolio/hti-ecommerce/hti-ecommerce-03.png",
+        src: "/images/freelancer-portfolio/hti-ecommerce/hti-ecommerce-03.webp",
         alt: "HTI.tn product page screenshot",
       },
     ],
@@ -1648,15 +1648,15 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/chab-ka/chab-ka-01.png",
+        src: "/images/freelancer-portfolio/chab-ka/chab-ka-01.webp",
         alt: "Chab-ka concept store overview",
       },
       {
-        src: "/images/freelancer-portfolio/chab-ka/chab-ka-02.png",
+        src: "/images/freelancer-portfolio/chab-ka/chab-ka-02.webp",
         alt: "Chab-ka concept store product view",
       },
       {
-        src: "/images/freelancer-portfolio/chab-ka/chab-ka-03.png",
+        src: "/images/freelancer-portfolio/chab-ka/chab-ka-03.webp",
         alt: "Chab-ka storefront screenshot",
       },
     ],
@@ -1707,15 +1707,15 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/velyssa/velyssa-01.png",
+        src: "/images/freelancer-portfolio/velyssa/velyssa-01.webp",
         alt: "Velyssa fashion e-commerce overview",
       },
       {
-        src: "/images/freelancer-portfolio/velyssa/velyssa-02.png",
+        src: "/images/freelancer-portfolio/velyssa/velyssa-02.webp",
         alt: "Velyssa storefront homepage screenshot",
       },
       {
-        src: "/images/freelancer-portfolio/velyssa/velyssa-03.png",
+        src: "/images/freelancer-portfolio/velyssa/velyssa-03.webp",
         alt: "Velyssa shop screenshot",
       },
     ],
@@ -1769,15 +1769,15 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/sainteagnes-blog/sainteagnes-blog-01.png",
+        src: "/images/freelancer-portfolio/sainteagnes-blog/sainteagnes-blog-01.webp",
         alt: "blog-sainteagnes.fr project overview",
       },
       {
-        src: "/images/freelancer-portfolio/sainteagnes-blog/sainteagnes-blog-02.png",
+        src: "/images/freelancer-portfolio/sainteagnes-blog/sainteagnes-blog-02.webp",
         alt: "blog-sainteagnes.fr homepage screenshot",
       },
       {
-        src: "/images/freelancer-portfolio/sainteagnes-blog/sainteagnes-blog-03.png",
+        src: "/images/freelancer-portfolio/sainteagnes-blog/sainteagnes-blog-03.webp",
         alt: "blog-sainteagnes.fr blog listing screenshot",
       },
     ],
@@ -1825,7 +1825,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/digitrends-dev/digitrends-dev-01.png",
+        src: "/images/freelancer-portfolio/digitrends-dev/digitrends-dev-01.webp",
         alt: "DigiTrends.dev homepage screenshot",
       },
     ],
@@ -1878,7 +1878,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/electronic-ecommerce/electronic-ecommerce-01.png",
+        src: "/images/freelancer-portfolio/electronic-ecommerce/electronic-ecommerce-01.webp",
         alt: "Electronic e-commerce website screenshot",
       },
     ],
@@ -1925,11 +1925,11 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/digitrends-pro/digitrends-pro-01.png",
+        src: "/images/freelancer-portfolio/digitrends-pro/digitrends-pro-01.webp",
         alt: "digitrends.pro project overview",
       },
       {
-        src: "/images/freelancer-portfolio/digitrends-pro/digitrends-pro-02.png",
+        src: "/images/freelancer-portfolio/digitrends-pro/digitrends-pro-02.webp",
         alt: "digitrends.pro homepage screenshot",
       },
       {
@@ -1980,11 +1980,11 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        src: "/images/freelancer-portfolio/rentiora/rentiora-01.png",
+        src: "/images/freelancer-portfolio/rentiora/rentiora-01.webp",
         alt: "Rentiora car rental project overview",
       },
       {
-        src: "/images/freelancer-portfolio/rentiora/rentiora-02.png",
+        src: "/images/freelancer-portfolio/rentiora/rentiora-02.webp",
         alt: "Rentiora car rental homepage screenshot",
       },
     ],

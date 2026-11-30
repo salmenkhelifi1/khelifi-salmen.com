@@ -216,7 +216,7 @@ export default function SyncLeadCaseStudy({ project }: { project: Project }) {
 
               <div className="relative mt-10 aspect-video overflow-hidden rounded-[var(--radius-xl)] border border-[var(--glass-border-bright)] bg-black shadow-2xl">
                 <Image
-                  src="/images/synclead/case-study/synclead-01-landing.png"
+                  src="/images/synclead/case-study/synclead-01-landing.webp"
                   alt="SyncLead public landing page showing the AI-powered lead management product"
                   width={1440}
                   height={827}

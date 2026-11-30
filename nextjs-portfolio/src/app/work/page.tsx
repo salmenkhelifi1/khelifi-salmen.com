@@ -6,7 +6,7 @@ import { siteUrl, socialImage, twitterImage } from "@/data/schema";
 
 const title = "Software & Automation Project Portfolio | Salmen Khelifi";
 const description =
-  "Explore full-stack web platforms, mobile applications, SaaS systems, e-commerce products, and automated workflows built by Salmen Khelifi in case studies.";
+  "Case studies by Salmen Khelifi: SaaS, AI chat and automation, e-commerce, booking systems, a founder network app and a travel eSIM store.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

@@ -39,7 +39,7 @@ function HeroPortrait() {
   const {
     props: { srcSet, sizes, alt, ...img },
   } = getImageProps({
-    src: "/images/salmen-workspace-hero.png",
+    src: "/images/salmen-workspace-hero.webp",
     alt: "Salmen Khelifi working at a laptop in his workspace",
     fill: true,
     sizes: "(max-width: 1023px) calc(100vw - 2.5rem), 46vw",
