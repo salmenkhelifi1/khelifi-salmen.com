@@ -188,7 +188,7 @@ export const projects: Project[] = [
     slug: "foundpeers",
     title: "FoundPeers",
     tagline:
-      "A privacy-aware founder network that helps serious builders discover nearby peers, make intentional connections, and find curated meetups—without a social feed.",
+      "A privacy-aware founder network that helps serious builders discover peers in their own city, make intentional connections, and find curated meetups—without a social feed.",
     category: "iOS Founder Network",
     accent: {
       text: "text-indigo-400",
@@ -916,10 +916,10 @@ export const projects: Project[] = [
       hoverText: "hover:text-orange-400",
       button: "bg-orange-600 hover:bg-orange-500",
     },
-    heroImage: "/images/chaktech/chaktech-01.jpg",
+    heroImage: "/images/project-thumbnails/chaktech-v2.webp",
     galleryAspect: "desktop",
     overview: {
-      what: "A full-stack commerce platform built for the Tunisian market: customer storefront, admin back-office, and custom API, built with a tenant-scoped design and launched as a single store.",
+      what: "A full-stack commerce platform built for the Tunisian market: customer storefront, admin back-office, and custom API, built with a tenant-scoped design and launched as a single store. The store first ran on WordPress and WooCommerce; it was migrated to this new platform with a rebuilt storefront UI in French and Arabic (RTL).",
       problem:
         "Tunisian online buying is still driven by cash on delivery, phone-first ordering, French and Arabic content, and fast product discovery. ChakTech handles those local workflows without hardcoding the store into the app.",
       audience:
@@ -1078,7 +1078,7 @@ export const projects: Project[] = [
     heroImage: "/images/project-thumbnails/noxivo-v2.webp",
     galleryAspect: "desktop",
     overview: {
-      what: "A WhatsApp-first multi-tenant platform for agencies to manage client workspaces, team conversations, automation workflows, developer access, and integrations from one governed operating layer.",
+      what: "A WhatsApp-first multi-tenant platform for agencies to manage client workspaces, team conversations, automation workflows, developer access, and integrations from one governed operating layer. Public positioning: AI website chat and a shared team inbox for agencies, where an AI agent trained on each brand answers customers in Tunisian Darija, French or English and the team takes over in one click.",
       problem:
         "Agencies managing multiple clients need one operational system where conversations, automation, team access, credentials, and integrations remain manageable without collapsing client boundaries into one shared account.",
       audience:
@@ -1118,6 +1118,21 @@ export const projects: Project[] = [
         description:
           "Analytics, integration setup, team management, settings, and API administration give operators a current view of system activity and configuration.",
         media: "/images/noxivo/case-study/12-analytics.png",
+      },
+      {
+        title: "AI replies checked before they send",
+        description:
+          "Replies are composed from verified store facts and then checked by a verifier that rejects unverified prices, quantities and products, foreign links, wrong currency, invented discounts, delivery-time promises, competitor mentions and prompt leaks. A rejected reply or a provider failure hands the conversation to a person instead of echoing customer text.",
+      },
+      {
+        title: "Human handoff with alerts",
+        description:
+          "Handoff requests, failed bookings, complaints, angry customers and unanswered conversations raise alerts by email and WhatsApp, de-duplicated per conversation and capped per workspace. When staff take over, queued AI replies for that conversation are invalidated.",
+      },
+      {
+        title: "Darija, Arabizi, French and English",
+        description:
+          "Language detection distinguishes Darija in Arabic script, Darija written in Latin letters with digits (Arabizi), French and English, with a per-workspace language policy.",
       },
     ],
     gallery: [
@@ -1205,6 +1220,16 @@ export const projects: Project[] = [
         solution:
           "Published Docusaurus docs for public API authentication, WhatsApp messaging, contacts, webhooks, SDKs, and n8n-style workflow integration.",
       },
+      {
+        challenge: "One message, one reply",
+        solution:
+          "An inbound message is saved first, and only a newly inserted message queues a reply job. A run is claimed before any model call, so a message gets at most one reply attempt, and the AI reply and its delivery event are written in one transaction and sent by an outbox poller.",
+      },
+      {
+        challenge: "Keeping the AI inside its lane",
+        solution:
+          "Tool calls are deny-by-default, tenant and customer scope come only from trusted server context, and extra scope fields in model arguments are rejected. Customer text and retrieved knowledge are labelled untrusted in the prompt.",
+      },
     ],
     links: {
       // Owner confirmed live. Domain to double-check: data uses noxivo.pro,
@@ -1217,8 +1242,194 @@ export const projects: Project[] = [
       status: "in-development",
       role: "Full-stack / Platform Engineering",
       ownership:
-        "Built and maintained by me with AI coding agents: platform architecture, dashboard, workflow engine, tenant model, inbox, integrations, and deployment documentation",
+        "Built and maintained by me with AI coding agents: platform architecture, dashboard, workflow engine, tenant model, inbox, AI reply pipeline, integrations, and deployment documentation. Over 700 test and spec files across six apps and nine packages.",
       industry: "WhatsApp automation (SaaS)",
+      platform: "Web",
+    },
+  },
+  {
+    slug: "foundpeers-esim",
+    title: "FoundPeers eSIM",
+    tagline:
+      "A travel eSIM store with data plans for 241 destinations, built around fair card payments, a wallet that never expires, and automatic refunds when delivery fails.",
+    category: "Travel eSIM Store",
+    accent: {
+      text: "text-indigo-400",
+      hoverText: "hover:text-indigo-400",
+      button: "bg-indigo-600 hover:bg-indigo-500",
+    },
+    heroImage: "/images/project-thumbnails/foundpeers-esim-v2.webp",
+    galleryAspect: "desktop",
+    overview: {
+      what: "A web storefront at esim.foundpeers.com with a catalog of travel data plans for 241 destinations (202 countries, 37 regions and 2 global plans), a customer wallet, and an eSIM delivery flow. I built the storefront and the API behind it, including the payment, fulfilment, refund and wallet logic.",
+      problem:
+        "Travel eSIM stores often make small card payments uneconomic, let unused balance expire, and leave the buyer without recourse when an eSIM cannot be issued. Money handling has to stay correct even when payment and supplier calls are retried or arrive twice.",
+      audience:
+        "Digital nomads, founders and frequent travelers who want to land and already be online, without a SIM-shop queue or a roaming bill.",
+    },
+    features: [
+      {
+        title: "241-destination catalog",
+        description:
+          "Browse plans by country, region or global, with search that tolerates typos and a daily catalog sync so prices and plans stay current.",
+        media: "/images/foundpeers-esim/esim-destinations-v2.webp",
+      },
+      {
+        title: "Fair card payments",
+        description:
+          "Card payments start at $5 because card fees make tiny payments uneconomic. When a plan costs less, the remainder stays in the customer's wallet instead of being lost.",
+      },
+      {
+        title: "Wallet that never expires",
+        description:
+          "The wallet is an append-only ledger: the balance is the sum of its entries, nothing is edited or deleted, and each entry carries an idempotency key. Balance never expires and can be returned to the card on request.",
+      },
+      {
+        title: "Automatic refund on failed delivery",
+        description:
+          "If the network cannot issue the eSIM after retries, the order is marked failed, any allocated profile is cancelled and the price goes to the wallet at once. The customer is emailed and chooses to keep the balance or refund to the card.",
+      },
+      {
+        title: "Order state machine",
+        description:
+          "Every order moves through explicit states from pending payment to paid, fulfilling and fulfilled, with defined exits for expired, failed and refunded orders, so no step depends on guesswork.",
+      },
+      {
+        title: "Device compatibility checker",
+        description:
+          "An advisory checker matches a phone model, tolerating typos, so buyers can see whether their device supports eSIM. It informs the buyer and never blocks checkout.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/foundpeers-esim/esim-destinations-v2.webp",
+        alt: "FoundPeers eSIM destinations page: Where are you going, with 241 destinations and a search box, shown in a browser window",
+      },
+      {
+        src: "/images/project-thumbnails/foundpeers-esim-v2.webp",
+        alt: "FoundPeers eSIM: Land abroad, already online, with an eSIM ready-to-install card on a phone",
+      },
+    ],
+    techStack: {
+      frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "shadcn/ui and Radix", "next-intl"],
+      backend: [
+        "Next.js API routes (separate API service)",
+        "PostgreSQL 16 with Prisma",
+        "Postgres-backed job queue with dedicated worker lanes",
+        "Whop checkout and webhooks behind a payment-provider interface",
+      ],
+      tools: [
+        "Docker Compose on a VPS behind Cloudflare",
+        "Playwright end-to-end tests",
+        "Nightly database backups to object storage",
+        "PostHog analytics",
+      ],
+    },
+    badges: ["Next.js 16", "PostgreSQL", "Prisma", "Playwright", "Cloudflare"],
+    challenges: [
+      {
+        challenge: "Money correctness under retries and duplicates",
+        solution:
+          "Payment webhooks are signature-checked and stored with a unique key, so a replay is a no-op. Prices are read from the database, never from the client, and supplier and payment calls use idempotency keys so a retry cannot double-charge or double-order.",
+      },
+      {
+        challenge: "Card fees on small purchases",
+        solution:
+          "A $5 minimum for card payments, with any difference kept in the customer's wallet, so no money is lost on small plans.",
+      },
+      {
+        challenge: "Failed eSIM delivery",
+        solution:
+          "Retries with exponential backoff and a dead-letter state in the queue, then an automatic refund to the wallet. A card refund is sent at most once, and an unclear outcome is escalated to the owner instead of being retried blindly.",
+      },
+      {
+        challenge: "Heavy work must not slow delivery",
+        solution:
+          "Review-video processing runs in its own worker lane with CPU and memory limits, so it can never delay eSIM delivery in the main lane.",
+      },
+      {
+        challenge: "Storefront hitting platform CPU limits",
+        solution:
+          "About half of page loads hit the free serverless CPU limit, so the storefront moved to its own container deployment, with the serverless build kept as a rollback. Storefront and API deploy separately, so a storefront release never reruns migrations or restarts the worker.",
+      },
+      {
+        challenge: "Protecting the API origin",
+        solution:
+          "The API only trusts client IPs from the Cloudflare edge and supports an origin lockdown with a shared secret. A test asserts that the API never imports storefront code.",
+      },
+    ],
+    links: {
+      live: "https://esim.foundpeers.com",
+      liveLabel: "Project Site",
+    },
+    snapshot: {
+      timeframe: "2026 - present",
+      status: "in-development",
+      role: "Founder and sole developer",
+      ownership:
+        "Storefront, API, payment and refund logic, wallet ledger, job queue and deployment. About 160 test files, 7 end-to-end specs and 20 database migrations. Catalog and prices are live; checkout opens soon.",
+      industry: "Travel connectivity",
+      platform: "Web",
+    },
+  },
+  {
+    slug: "noxivo-studio",
+    title: "Noxivo Studio",
+    tagline:
+      "AI influencers built for your brand: a virtual creator designed around your audience, with its content and account run for you.",
+    category: "AI Influencer Service",
+    accent: {
+      text: "text-purple-400",
+      hoverText: "hover:text-purple-400",
+      button: "bg-purple-600 hover:bg-purple-500",
+    },
+    heroImage: "/images/project-thumbnails/noxivo-studio-v2.webp",
+    galleryAspect: "desktop",
+    overview: {
+      what: "A service site at studio.noxivo.pro for brands that want their own virtual creator. The studio designs the creator around the brand's audience, produces its content every month and runs the account. The site is available in English, French and Arabic.",
+      problem:
+        "Brands want a consistent creator voice on social media without casting, shoots or scheduling headaches.",
+      audience:
+        "Brands that want their own creator and either publish themselves or have the account run for them.",
+    },
+    features: [
+      {
+        title: "Brand and competitor research",
+        description: "The creator is designed from the brand's audience and market, not from a template.",
+      },
+      {
+        title: "Persona and visual identity",
+        description: "One virtual influencer with a defined persona, visual identity and a character reference library.",
+      },
+      {
+        title: "Social profile setup",
+        description: "Profiles are set up and an initial content strategy is delivered, so the brand can publish itself.",
+      },
+      {
+        title: "Packages and process",
+        description: "A launch package for brands that publish themselves, with pricing on request, and a brief or call to start.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/project-thumbnails/noxivo-studio-v2.webp",
+        alt: "Noxivo Studio: AI influencers built for your brand, with a virtual creator profile on a phone",
+      },
+    ],
+    techStack: {
+      frontend: ["Astro"],
+      tools: ["Cloudflare"],
+    },
+    badges: ["Astro", "Cloudflare", "Multilingual"],
+    links: {
+      live: "https://studio.noxivo.pro",
+      liveLabel: "Project Site",
+    },
+    snapshot: {
+      timeframe: "2026 - present",
+      status: "live",
+      role: "Founder",
+      industry: "AI content and influencer marketing",
       platform: "Web",
     },
   },
@@ -1282,8 +1493,7 @@ export const projects: Project[] = [
       "An n8n automation hub connecting Gmail, Google APIs, OpenAI, Google Sheets, Google Voice, and WhatsApp inputs into structured task workflows.",
     category: "AI & Automation",
     accent: freelancerAccent,
-    heroImage:
-      "/images/freelancer-portfolio/ai-workflow-automation/ai-workflow-automation-01.png",
+    heroImage: "/images/project-thumbnails/ai-workflow-automation-v2.webp",
     galleryAspect: "desktop",
     overview: {
       what: "A workflow automation system built with n8n, OpenAI, and Google APIs for intelligent task management across multiple channels.",
