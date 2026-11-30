@@ -179,7 +179,7 @@ export const projects: Project[] = [
     href: "/projects/ai-workflow-automation",
     linkLabel: "View Case Study",
     image:
-      "/images/freelancer-portfolio/ai-workflow-automation/ai-workflow-automation-01.png",
+      "/images/freelancer-portfolio/ai-workflow-automation/ai-workflow-automation-01.webp",
   },
   {
     category: "E-commerce Website",

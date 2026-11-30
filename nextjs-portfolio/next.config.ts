@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   // Required by PostHog API trailing-slash endpoints (e.g. /e/).
   skipTrailingSlashRedirect: true,
+  images: {
+    // AVIF first, WebP fallback; one-year cache so optimized files stay warm.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,
+    // Fewer width variants (no 2048/3840) so each image has fewer cold renders.
+    deviceSizes: [360, 640, 750, 828, 1080, 1200, 1920],
+  },
   async rewrites() {
     // First-party PostHog proxy for local dev + Netlify fallback.
     // Production on Netlify uses netlify.toml redirects (same /ingest path).

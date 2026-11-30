@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.khelifi-salmen.com"),
   title: "Salmen Khelifi | Full-Stack Developer — SaaS, APIs & Automation",
   description:
-    "Full-stack developer building SaaS products, web applications, API integrations and business automation. Explore production work, case studies and résumé.",
+    "Full-stack developer and founder of FoundPeers and Noxivo. SaaS, e-commerce, mobile apps and AI automation for founders and agencies. Case studies and résumé.",
   authors: [{ name: "Salmen Khelifi", url: siteUrl }],
   creator: "Salmen Khelifi",
   publisher: "Salmen Khelifi",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Salmen Khelifi | Full-Stack Developer — SaaS, APIs & Automation",
     description:
-      "Full-stack developer building SaaS products, web applications, API integrations and business automation. Explore production work, case studies and résumé.",
+      "Full-stack developer and founder of FoundPeers and Noxivo. SaaS, e-commerce, mobile apps and AI automation for founders and agencies. Case studies and résumé.",
     url: siteUrl,
     siteName: "Salmen Khelifi",
     locale: "en_US",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Salmen Khelifi | Full-Stack Developer — SaaS, APIs & Automation",
     description:
-      "Full-stack developer building SaaS products, web applications, API integrations and business automation. Explore production work, case studies and résumé.",
+      "Full-stack developer and founder of FoundPeers and Noxivo. SaaS, e-commerce, mobile apps and AI automation for founders and agencies. Case studies and résumé.",
     images: [twitterImage],
   },
 };
