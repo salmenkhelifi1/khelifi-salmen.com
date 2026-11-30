@@ -916,10 +916,10 @@ export const projects: Project[] = [
       hoverText: "hover:text-orange-400",
       button: "bg-orange-600 hover:bg-orange-500",
     },
-    heroImage: "/images/chaktech/chaktech-01.jpg",
+    heroImage: "/images/project-thumbnails/chaktech-v2.webp",
     galleryAspect: "desktop",
     overview: {
-      what: "A full-stack commerce platform built for the Tunisian market: customer storefront, admin back-office, and custom API, built with a tenant-scoped design and launched as a single store.",
+      what: "A full-stack commerce platform built for the Tunisian market: customer storefront, admin back-office, and custom API, built with a tenant-scoped design and launched as a single store. The store first ran on WordPress and WooCommerce; it was migrated to this new platform with a rebuilt storefront UI in French and Arabic (RTL).",
       problem:
         "Tunisian online buying is still driven by cash on delivery, phone-first ordering, French and Arabic content, and fast product discovery. ChakTech handles those local workflows without hardcoding the store into the app.",
       audience:
@@ -1493,8 +1493,7 @@ export const projects: Project[] = [
       "An n8n automation hub connecting Gmail, Google APIs, OpenAI, Google Sheets, Google Voice, and WhatsApp inputs into structured task workflows.",
     category: "AI & Automation",
     accent: freelancerAccent,
-    heroImage:
-      "/images/freelancer-portfolio/ai-workflow-automation/ai-workflow-automation-01.png",
+    heroImage: "/images/project-thumbnails/ai-workflow-automation-v2.webp",
     galleryAspect: "desktop",
     overview: {
       what: "A workflow automation system built with n8n, OpenAI, and Google APIs for intelligent task management across multiple channels.",
