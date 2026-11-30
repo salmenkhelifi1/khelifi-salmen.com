@@ -39,6 +39,8 @@ export const projectCategoryMap: Record<string, WorkPageCategory> = {
   luxenail: "SaaS and Platforms",
   anlingo: "SaaS and Platforms",
   noxivo: "SaaS and Platforms",
+  "noxivo-studio": "Automation and AI",
+  "foundpeers-esim": "SaaS and Platforms",
   "ai-workflow-automation": "Automation and AI",
   adaptifit: "Mobile",
   chaktech: "E-commerce",
@@ -53,7 +55,7 @@ export const projectCategoryMap: Record<string, WorkPageCategory> = {
   rentiora: "Websites",
 };
 
-const featuredSlugs = new Set(["foundpeers", "luxe-spa", "luxenail", "chaktech", "anlingo", "noxivo"]);
+const featuredSlugs = new Set(["foundpeers", "luxe-spa", "luxenail", "chaktech", "anlingo", "noxivo", "foundpeers-esim", "noxivo-studio"]);
 
 function projectToFeaturedWorkItem(p: RealProject): FeaturedWorkItem {
   return {
