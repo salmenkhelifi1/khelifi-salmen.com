@@ -2,6 +2,7 @@
 
 ## Repository layout
 - Root (`khelifi-salmen.com/`) still hosts the legacy static site (HTML/CSS, assets, and GitHub Pages workflow). The actively developed portfolio lives under `nextjs-portfolio/` (Next.js App Router). Know which surface you are changing before editing.
+- Founder/operator repo-memory entry point lives at `docs/project/OPERATING_SYSTEM.md`. Open it first when you need the high-level state, roadmap, backlog, and repo-memory view instead of jumping straight into implementation.
 - `tasks/todo.md` tracks migration status; skim it for outstanding review items (lint/diagnostics) before starting work.
 - `images/` at the root belongs to the static site. The Next.js app serves media from `nextjs-portfolio/public/` (e.g., `public/images/stitch-projects`).
 
