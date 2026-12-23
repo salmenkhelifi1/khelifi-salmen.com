@@ -472,7 +472,7 @@ export default function ResumePage() {
                 <h3 className="text-lg font-bold text-[var(--text-primary)] print-text-primary">Base Développement</h3>
                 <p className="text-sm text-[var(--text-secondary)] print-text-secondary">CMS Developer · Tunis</p>
               </div>
-              <p className="text-sm text-[var(--text-secondary)] print-text-secondary whitespace-nowrap">August 2021 – August 2023</p>
+              <p className="text-sm text-[var(--text-secondary)] print-text-secondary whitespace-nowrap">August 2021 – April 2022</p>
             </div>
             <p className="text-[var(--text-secondary)] leading-relaxed print-text-secondary">
               Built custom WordPress and WooCommerce websites and e-commerce stores.
