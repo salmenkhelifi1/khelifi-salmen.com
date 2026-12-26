@@ -382,7 +382,7 @@ function getFactualArchitecture(project: Project): ArchitectureComponent[] {
       {
         name: "Developer Platform",
         tech: "Fastify public API, Docusaurus 3, SDK package surfaces",
-        role: "Tenant-scoped API access, webhooks, rate limits, and n8n integration guidance",
+        role: "Tenant-scoped API access, webhooks, rate limits, and automation integration guidance",
         icon: <Code2 className="w-5 h-5 text-[var(--accent)]" />,
       },
       {
@@ -722,7 +722,7 @@ export default async function ProjectProfilePage({
                   {project.slug === "luxenail" &&
                     "A live Luxe Nail Spa implementation of a reusable white-label booking platform, spanning the customer booking experience, scheduling/backend architecture, protected business-management foundations, localization, and deployment foundations."}
                   {project.slug === "adaptifit" &&
-                    "Implemented the supplied UI/UX as a Flutter app, then built the FastAPI backend, pose detection with Google ML Kit, and the n8n workflows behind personalized plans, progress, and AI coach flows."}
+                    "Implemented the supplied UI/UX as a Flutter app, then built the FastAPI backend, pose detection with Google ML Kit, and the AI workflows behind personalized plans, progress, and AI coach flows."}
                   {project.slug !== "luxe-spa" &&
                     project.slug !== "luxenail" &&
                     project.slug !== "anlingo" &&

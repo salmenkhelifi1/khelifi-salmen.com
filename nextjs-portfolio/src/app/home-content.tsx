@@ -78,15 +78,15 @@ export default function HomeContent() {
               </div>
 
               <p className="hero-role reveal" style={{ transitionDelay: "70ms" }}>
-                Full-Stack Developer · SaaS · API Integrations · Automation
+                Mobile Apps · Web Apps · AI Automation
               </p>
 
               <h1 className="hero-title reveal" style={{ transitionDelay: "100ms" }}>
-                I build and improve digital products that <span className="hero-title-accent">save work</span>, convert customers, and stay reliable as they grow.
+                I build mobile and web apps that <span className="hero-title-accent">save work</span>, convert customers, and stay reliable as they grow.
               </h1>
 
               <p className="hero-subtitle reveal text-body-large" style={{ transitionDelay: "180ms" }}>
-                I help founders, agencies, and businesses launch web and mobile products, fix existing systems, and automate repetitive operations, from architecture to production.
+                I help founders, agencies, and businesses launch iOS, Android, and web apps, fix existing systems, and automate repetitive work with AI, from architecture to production.
               </p>
 
               <div className="hero-actions reveal flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style={{ transitionDelay: "240ms" }}>

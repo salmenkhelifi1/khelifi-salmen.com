@@ -111,8 +111,8 @@ const routes = [
   { route: "/resume", file: "resume.html" },
   { route: "/blog", file: "blog.html" },
   {
-    route: "/n8n-automation-developer",
-    file: "n8n-automation-developer.html",
+    route: "/ai-automation-developer",
+    file: "ai-automation-developer.html",
     jsonLd: "Service",
     breadcrumb: true,
   },
