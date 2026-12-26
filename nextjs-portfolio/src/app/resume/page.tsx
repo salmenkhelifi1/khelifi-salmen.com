@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   Download,
   Mail,
-  Phone,
   MapPin,
   ExternalLink,
   Star,
@@ -28,9 +27,9 @@ import {
 import SiteHeader from "@/components/SiteHeader";
 import { BookCallLink, OutboundLink, ProjectCardLink, ResumeLink } from "@/components/TrackedCta";
 
-const title = "Resume — Full-Stack Developer | SaaS, APIs & Automation";
+const title = "Resume — Mobile & Web App Developer | AI Automation";
 const description =
-  "Review Salmen Khelifi’s full-stack resume, including React, Next.js, Node.js, Flutter, automation experience, selected projects, and technical skills.";
+  "Review Salmen Khelifi’s mobile and web developer resume, with Flutter, React Native, Next.js, Node.js, AI automation, and selected projects.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -87,14 +86,14 @@ const projectBullets: Record<string, string[]> = {
   adaptifit: [
     "Built an AI fitness application for a client, combining real-time pose detection (Google ML Kit) with personalized training and nutrition features. Completed for the client; not publicly launched.",
     "Developed the Flutter mobile app and FastAPI backend for personalized workout programs and meal tracking.",
-    "Integrated OpenAI API and n8n workflow automations to generate adaptive coaching responses and custom training metrics.",
+    "Integrated the OpenAI API and automated workflows to generate adaptive coaching responses and custom training metrics.",
   ],
   rentiora: [
     "Designed a modern, responsive landing page and browse flow showcasing premium luxury vehicles.",
     "Structured clean, semantic HTML layouts to highlight vehicle characteristics, categories, and booking paths.",
   ],
   "ai-workflow-automation": [
-    "Built an intelligent n8n automation hub executing Gmail classification, automated AI reply drafting, and CRM logging.",
+    "Built an AI automation hub executing Gmail classification, automated AI reply drafting, and CRM logging.",
     "Processed Google Voice SMS and WhatsApp voice messages using OpenAI Whisper for transcription and categorization.",
     "Streamlined business communication by storing classified task data in Google Sheets CRM pipelines.",
   ],
@@ -116,11 +115,11 @@ const coreSkills = [
   },
   {
     title: "Automation & Integrations",
-    skills: "n8n, APIs, webhooks",
+    skills: "AI workflows, APIs, webhooks",
   },
   {
     title: "Mobile & Applied AI",
-    skills: "Flutter, OpenAI, Gemini, on-device ML",
+    skills: "Flutter, React Native, OpenAI, Gemini, on-device ML",
   },
 ];
 
@@ -296,7 +295,7 @@ export default function ResumePage() {
                 Salmen Khelifi
               </h1>
               <p className="text-xl font-medium text-[var(--accent)] mb-4 print-accent">
-                Full-Stack Developer | SaaS, APIs & Automation
+                Mobile & Web App Developer | AI Automation
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-[var(--text-secondary)] print-text-secondary">
@@ -314,12 +313,6 @@ export default function ResumePage() {
                   >
                     hello@khelifi-salmen.com
                   </OutboundLink>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-[var(--text-tertiary)] no-print" />
-                  <a href="tel:+84961566302" className="inline-flex min-h-11 items-center hover:text-[var(--text-primary)]">
-                    +84961566302
-                  </a>
                 </div>
                 <div className="flex items-center gap-2">
                   <Globe className="w-4 h-4 text-[var(--text-tertiary)] no-print" />
@@ -546,9 +539,6 @@ export default function ResumePage() {
           <div className="flex flex-wrap gap-6 text-sm text-[var(--text-secondary)] print-text-secondary">
             <div>
               <span className="font-semibold text-[var(--text-primary)] print-text-primary">Arabic:</span> Native
-            </div>
-            <div>
-              <span className="font-semibold text-[var(--text-primary)] print-text-primary">French:</span> Basic (understand well, speak a little)
             </div>
             <div>
               <span className="font-semibold text-[var(--text-primary)] print-text-primary">English:</span> Professional

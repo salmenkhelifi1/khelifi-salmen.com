@@ -658,7 +658,7 @@ export const projects: Project[] = [
     heroImage: "/images/project-thumbnails/adaptifit-v2.webp",
     galleryAspect: "phone",
     overview: {
-      what: "A cross-platform Flutter mobile app that combines real-time pose detection (Google ML Kit) with personalized training and nutrition recommendations, delivered through daily workout plans, nutrition plans, progress tracking, calendar views, and an AI coach experience. A FastAPI backend and n8n workflows with OpenAI coordinate AI-generated plan data. Built for a client; completed for the client but not publicly launched.",
+      what: "A cross-platform Flutter mobile app that combines real-time pose detection (Google ML Kit) with personalized training and nutrition recommendations, delivered through daily workout plans, nutrition plans, progress tracking, calendar views, and an AI coach experience. A FastAPI backend and automated OpenAI workflows coordinate AI-generated plan data. Built for a client; completed for the client but not publicly launched.",
       problem:
         "Fitness users need one place to follow an adaptive workout and nutrition routine instead of managing plans, meals, completion data, and coaching conversations across separate tools.",
       audience:
@@ -683,7 +683,7 @@ export const projects: Project[] = [
       {
         title: "AI Coach Chat",
         description:
-          "The Flutter coach experience sends authenticated prompts through the backend API to an n8n workflow and stores the resulting conversation history.",
+          "The Flutter coach experience sends authenticated prompts through the backend API to an AI workflow and stores the resulting conversation history.",
       },
       {
         title: "Progress & Plan Management",
@@ -736,9 +736,9 @@ export const projects: Project[] = [
     techStack: {
       frontend: ["Flutter", "Dart", "Riverpod"],
       backend: ["FastAPI"],
-      tools: ["Google ML Kit", "n8n", "OpenAI"],
+      tools: ["Google ML Kit", "OpenAI"],
     },
-    badges: ["Flutter", "FastAPI", "Google ML Kit", "n8n", "OpenAI"],
+    badges: ["Flutter", "FastAPI", "Google ML Kit", "OpenAI"],
     challenges: [
       {
         challenge: "Implementing a supplied visual system without claiming design ownership",
@@ -748,7 +748,7 @@ export const projects: Project[] = [
       {
         challenge: "Turning AI output into consistent product data",
         solution:
-          "Connected backend API endpoints to n8n workflows that generate and parse AI output, then save the main plan, individual workouts, nutrition, and calendar entries through authenticated API calls.",
+          "Connected backend API endpoints to automated workflows that generate and parse AI output, then save the main plan, individual workouts, nutrition, and calendar entries through authenticated API calls.",
       },
       {
         challenge: "Keeping plan rewrites and progress views aligned",
@@ -760,7 +760,7 @@ export const projects: Project[] = [
     snapshot: {
       role: "Flutter, backend & automation developer",
       ownership:
-        "Flutter mobile implementation, FastAPI backend, pose detection with Google ML Kit, progress/calendar integration, and n8n AI workflows",
+        "Flutter mobile implementation, FastAPI backend, pose detection with Google ML Kit, progress/calendar integration, and AI workflows",
       team: "Client work; UI/UX created by a separate designer",
       industry: "Fitness and wellness",
       platform: "Mobile",
@@ -1104,7 +1104,7 @@ export const projects: Project[] = [
       {
         title: "Developer platform",
         description:
-          "Tenant-scoped API access, rate limits, webhooks, SDK package surfaces, and n8n-oriented documentation extend the product beyond the dashboard.",
+          "Tenant-scoped API access, rate limits, webhooks, SDK package surfaces, and automation documentation extend the product beyond the dashboard.",
         media: "/images/noxivo/case-study/15-api-management.webp",
       },
       {
@@ -1218,7 +1218,7 @@ export const projects: Project[] = [
       {
         challenge: "Developer integration path",
         solution:
-          "Published Docusaurus docs for public API authentication, WhatsApp messaging, contacts, webhooks, SDKs, and n8n-style workflow integration.",
+          "Published Docusaurus docs for public API authentication, WhatsApp messaging, contacts, webhooks, SDKs, and workflow integration.",
       },
       {
         challenge: "One message, one reply",
@@ -1490,13 +1490,13 @@ export const projects: Project[] = [
     slug: "ai-workflow-automation",
     title: "AI-Powered Workflow Automation",
     tagline:
-      "An n8n automation hub connecting Gmail, Google APIs, OpenAI, Google Sheets, Google Voice, and WhatsApp inputs into structured task workflows.",
+      "An AI automation hub connecting Gmail, Google APIs, OpenAI, Google Sheets, Google Voice, and WhatsApp inputs into structured task workflows.",
     category: "AI & Automation",
     accent: freelancerAccent,
     heroImage: "/images/project-thumbnails/ai-workflow-automation-v2.webp",
     galleryAspect: "desktop",
     overview: {
-      what: "A workflow automation system built with n8n, OpenAI, and Google APIs for intelligent task management across multiple channels.",
+      what: "A workflow automation system built with OpenAI and Google APIs for intelligent task management across multiple channels.",
       problem:
         "The client needed emails, SMS, and WhatsApp inputs classified, enriched, and turned into structured tasks without manual copying between tools.",
       audience:
@@ -1527,13 +1527,12 @@ export const projects: Project[] = [
     gallery: [
       {
         src: "/images/freelancer-portfolio/ai-workflow-automation/ai-workflow-automation-01.webp",
-        alt: "AI-powered n8n workflow automation canvas",
+        alt: "AI-powered workflow automation canvas",
       },
     ],
     techStack: {
-      frontend: ["n8n workflow canvas"],
+      frontend: ["Workflow canvas"],
       backend: [
-        "n8n",
         "OpenAI GPT",
         "OpenAI Whisper",
         "Google APIs",
@@ -1543,7 +1542,7 @@ export const projects: Project[] = [
       ],
       tools: ["WhatsApp input handling", "Rule-based filters"],
     },
-    badges: ["n8n", "OpenAI", "Google APIs", "Automation"],
+    badges: ["AI Automation", "OpenAI", "Google APIs"],
     links: {},
   },
   {
@@ -1725,9 +1724,7 @@ export const projects: Project[] = [
       tools: ["AWS services", "Brevo", "All in One SEO"],
     },
     badges: ["WordPress", "WooCommerce", "AWS", "Brevo", "SEO"],
-    links: {
-      live: "https://velyssa.com",
-    },
+    links: {},
   },
   {
     slug: "sainteagnes-blog",

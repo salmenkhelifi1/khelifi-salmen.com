@@ -9,7 +9,7 @@ All potential clients start by booking a 30-minute consultation call. During thi
 - **Book Call**: [https://cal.com/salmen-khelifi/30min](https://cal.com/salmen-khelifi/30min)
 
 ### Step 2: Technical Advisory & Scoping
-Following the call, Salmen provides initial architecture recommendations, feasibility insights, and options tailored to your specific goals (whether for an n8n automation pipeline, Next.js web application, or Flutter mobile app).
+Following the call, Salmen provides initial architecture recommendations, feasibility insights, and options tailored to your specific goals (whether for a Flutter or React Native mobile app, Next.js web application, or AI automation).
 
 ### Step 3: Proposal & Project Agreement Contract
 If both parties agree to move forward, a formal project proposal and contract agreement are created, defining clear deliverables, milestones, scope, and payment schedule.
