@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Download } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import SectionContainer from "@/components/SectionContainer";
 import SubstackEmbed from "@/components/SubstackEmbed";
 import CopyPromptButton from "@/components/CopyPromptButton";
@@ -19,13 +20,13 @@ export default function SecurityPromptPackPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" className="min-h-screen pt-32 pb-24">
+      <main id="main-content" className="k-main">
         <SectionContainer>
+          <Breadcrumbs name="Security prompt pack" path="/guides/ai-code-security-prompt-pack" parent={{ name: "Free resources", path: "/resources" }} />
           <div className="grid gap-12 lg:grid-cols-[minmax(0,48rem)_1fr] lg:gap-16">
           <div>
           <header className="max-w-3xl">
-            <span className="text-caption text-[var(--accent)]">Free guide</span>
-            <h1 className="mt-2 text-h1 text-[var(--text-primary)]">
+            <h1 className="k-h1 k-h1-page">
               The 7-Prompt Security Audit Pack
             </h1>
             <p className="mt-4 text-body-large text-[var(--text-secondary)]">

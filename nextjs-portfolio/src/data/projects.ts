@@ -113,21 +113,25 @@ export const projects: Project[] = [
         title: "CRM and segmentation",
         description:
           "Shared contact records, lists, imports, and segmentation keep campaign, message, and quote context connected.",
+        media: "/images/synclead/case-study/synclead-03-dashboard.png",
       },
       {
         title: "Campaigns and messaging",
         description:
           "Email and WhatsApp campaign workflows sit alongside a unified inbox with customer context and AI-assisted replies.",
+        media: "/images/synclead/case-study/synclead-08-messaging.png",
       },
       {
         title: "Quotes and follow-ups",
         description:
           "Catalog-backed quotes, PDF workflows, status tracking, customer actions, and calendar follow-ups share one flow.",
+        media: "/images/synclead/case-study/synclead-07-quotes.png",
       },
       {
         title: "AI inside sales work",
         description:
           "The AI assistant and internal chatbot support content, knowledge, catalog, landing-page, template, and reply tasks.",
+        media: "/images/synclead/case-study/synclead-09-ai-assistant.png",
       },
       {
         title: "Team and public workflows",
@@ -180,12 +184,14 @@ export const projects: Project[] = [
       tools: ["Vite", "Laravel jobs", "Puppeteer", "ffmpeg"],
     },
     badges: ["Laravel 13", "PHP 8.3", "Vue 3", "Inertia.js", "AI Integration"],
+    scope:
+      "I worked inside the product team on Laravel and Vue features, the AI-assisted flows, the integration-aware workflows, the demo data and the end-to-end checks.",
     links: {
       live: "https://synclead.site/",
     },
     snapshot: {
       status: "live",
-      role: "Full-Stack & AI Engineer · Team Contributor",
+      role: "Full-stack and AI developer, in a team",
       team: "Product team",
       industry: "Sales operations",
       platform: "Responsive web application",
@@ -252,7 +258,6 @@ export const projects: Project[] = [
     gallery: [
       {
         src: "/images/foundpeers/foundpeers-welcome.webp",
-        darkSrc: "/images/foundpeers/foundpeers-welcome-dark.webp",
         alt: "FoundPeers Welcome screen with Google and email sign-in actions",
         aspect: "phone",
       },

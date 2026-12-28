@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, FileText, Mail, ShieldCheck } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import SectionContainer from "@/components/SectionContainer";
 import { substackUrl } from "@/data/schema";
 
@@ -43,11 +44,11 @@ export default function ResourcesPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" className="min-h-screen pt-32 pb-24">
+      <main id="main-content" className="k-main">
         <SectionContainer>
+          <Breadcrumbs name="Free resources" path="/resources" />
           <div className="mb-12 max-w-3xl">
-            <span className="text-caption text-[var(--accent)]">Free resources</span>
-            <h1 className="mt-2 text-h1 text-[var(--text-primary)]">Everything free, in one place</h1>
+            <h1 className="k-h1 k-h1-page">Everything free, in one place</h1>
             <p className="mt-4 text-body-large text-[var(--text-secondary)]">
               Checklists, prompt packs and writing I give away. No sales call needed.
             </p>

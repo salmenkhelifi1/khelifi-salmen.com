@@ -24,7 +24,6 @@ import ProjectToc, { type TocSection } from "@/components/ProjectToc";
 import SectionContainer from "@/components/SectionContainer";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import SyncLeadCaseStudy from "@/components/SyncLeadCaseStudy";
 import { statusLabel } from "@/components/WorkIndex";
 import { getCaseStudyNarrative } from "@/lib/content/case-study-narratives";
 import { getIndexablePublishedPosts } from "@/lib/content/blog";
@@ -313,10 +312,6 @@ export default async function ProjectProfilePage({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
-
-  if (slug === "synclead") {
-    return <SyncLeadCaseStudy project={project} />;
-  }
 
   const narrative = await getCaseStudyNarrative(slug);
 
