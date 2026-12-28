@@ -9,7 +9,8 @@ export default function AttributionCapture() {
   useEffect(() => {
     const first = captureFirstTouch();
     const ai = first ? aiSource(first) : "";
-    if (first && ai) trackAiReferral({ ai_source: ai, landing_page: first.landing_page ?? "/" });
+    // Next task: Analytics.tsx must create the Google queue first.
+    if (first && ai) setTimeout(() => trackAiReferral({ ai_source: ai, landing_page: first.landing_page ?? "/" }), 0);
   }, []);
   return null;
 }

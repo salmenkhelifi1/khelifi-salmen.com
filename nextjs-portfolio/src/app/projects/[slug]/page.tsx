@@ -521,7 +521,7 @@ export default async function ProjectProfilePage({
                         </div>
                         {shot && !shot.src.endsWith(".mp4") && (
                           <div className="k-shot" data-frame={phone ? "phone" : "window"}>
-                            <Image src={shot.src} alt={shot.alt} fill sizes={phone ? "15rem" : "(max-width: 900px) 100vw, 32rem"} className="object-cover object-top" />
+                            <Image src={shot.src} alt={shot.alt} fill sizes={phone ? "15rem" : "(max-width: 900px) 100vw, 32rem"} className="object-cover object-left-top" />
                           </div>
                         )}
                       </div>
@@ -558,9 +558,9 @@ export default async function ProjectProfilePage({
                       }
                       return (
                         <div key={shot.src} className="k-shot" data-frame={phone ? "phone" : "window"}>
-                          <Image src={shot.src} alt={shot.alt} fill sizes={phone ? "18rem" : "(max-width: 900px) 100vw, 32rem"} className={`object-cover object-top ${shot.darkSrc ? "theme-image-light" : ""}`} />
+                          <Image src={shot.src} alt={shot.alt} fill sizes={phone ? "18rem" : "(max-width: 900px) 100vw, 32rem"} className={`object-cover object-left-top ${shot.darkSrc ? "theme-image-light" : ""}`} />
                           {shot.darkSrc && (
-                            <Image src={shot.darkSrc} alt="" fill sizes="18rem" className="object-cover object-top theme-image-dark" aria-hidden="true" />
+                            <Image src={shot.darkSrc} alt="" fill sizes="18rem" className="object-cover object-left-top theme-image-dark" aria-hidden="true" />
                           )}
                         </div>
                       );

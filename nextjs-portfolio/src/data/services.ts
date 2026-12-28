@@ -215,7 +215,7 @@ export const services: Service[] = [
     title: "Booking System Developer for Hire | Salmen Khelifi",
     description:
       "Hire a developer for an online booking system for your salon, clinic, studio or showroom. Real staff availability, no double bookings, several languages.",
-    h1: "Online booking that cannot double-book your team.",
+    h1: "Online booking that cannot double‑book your team.",
     answer:
       "I am Salmen Khelifi, a developer who builds booking systems for salons, clinics, studios and showrooms. Customers pick a service, a person and a free time. The server checks every request against your real hours, staff and durations before it is saved, so two people never get the same slot.",
     image: {
