@@ -1,6 +1,6 @@
 # Services & Technical Capabilities — Salmen Khelifi
 
-> Salmen Khelifi is a Full-Stack Developer (SaaS, APIs & Automation) available for hire on a project, retainer, or consultation basis.
+> Salmen Khelifi is a Mobile & Web App Developer (AI Automation) available for hire on a project, retainer, or consultation basis.
 
 ## Core Capabilities & Services
 
@@ -9,10 +9,10 @@
 - **Use Cases**: B2B / B2C SaaS platforms, multi-tenant agency management tools, custom client portals, internal operations dashboards.
 - **Tech Stack**: Next.js, React 19, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM, Node.js, Fastify, Stripe, Whop.
 
-### 2. API Integrations & Business Workflow Automation (n8n, Webhooks, APIs)
-- **Scope**: Third-party API integrations and custom n8n automation pipelines that connect web forms, CRMs, email servers, messaging platforms, and internal databases into low-touch workflows.
+### 2. API Integrations & Business Workflow AI Automation (Webhooks, APIs)
+- **Scope**: Third-party API integrations and custom AI automation pipelines that connect web forms, CRMs, email servers, messaging platforms, and internal databases into low-touch workflows.
 - **Use Cases**: Automatic website lead qualification & CRM updates, AI content repurposing engines, WhatsApp business notification bots, invoice tracking, automated client onboarding.
-- **Tech Stack**: n8n (Self-hosted & Cloud), Make, Webhooks, OpenAI API, Gemini, WhatsApp Business API, Resend, Google APIs.
+- **Tech Stack**: Webhooks, OpenAI API, Gemini, WhatsApp Business API, Resend, Google APIs.
 
 ### 3. AI Integration
 - **Scope**: Embedding LLM features into existing web & mobile applications: multi-provider model routing, AI assistants, speech-to-text workflows, and RAG-style retrieval.
@@ -24,14 +24,14 @@
 - **Use Cases**: SaaS product launches, agency portfolios, localized e-commerce storefronts, business marketing sites.
 - **Tech Stack**: Next.js, Payload CMS, WordPress/WooCommerce, Tailwind CSS, Netlify, Cloudflare.
 
-### 5. Mobile Apps (Flutter, iOS & Android)
-- **Scope**: Cross-platform mobile applications built with Flutter for iOS and Android, including companion apps for SaaS platforms and cloud backends.
+### 5. Mobile Apps (Flutter, React Native, iOS & Android)
+- **Scope**: Cross-platform mobile applications built with Flutter or React Native for iOS and Android, including companion apps for SaaS platforms and cloud backends.
 - **Use Cases**: AI-driven apps (coaching, language learning), booking mobile apps, customer portals, companion mobile apps for SaaS platforms.
 - **Tech Stack**: Flutter, Dart, Riverpod, Firebase, Supabase, SQLite, REST APIs, OpenAI.
 
 ### 6. DevOps, Server Management & Cloud Infrastructure
 - **Scope**: Complete VPS server setup, Docker containerization, reverse proxies, automated deployments, and server health monitoring.
-- **Use Cases**: Self-hosting n8n, deploying Next.js/Node apps to cheap production VPS, database migrations, SSL/domain configuration.
+- **Use Cases**: Deploying Next.js/Node apps to cheap production VPS, database migrations, SSL/domain configuration.
 - **Tech Stack**: Docker, Linux/Ubuntu, Dokploy, Traefik, Cloudflare, Netlify, GitHub Actions.
 
 ## Engagement Process (Consultation & Contract Model)

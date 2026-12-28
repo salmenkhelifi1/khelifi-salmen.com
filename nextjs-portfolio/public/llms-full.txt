@@ -1,14 +1,14 @@
 # Salmen Khelifi
 
-Salmen Khelifi is a Full-Stack Developer (SaaS, APIs & Automation) for SaaS and web applications, API integrations, and business workflow automation, with AI integration, mobile apps, and DevOps as supporting capabilities. The portfolio is aimed at prospects evaluating Salmen for freelance delivery, cold outreach follow-up, or AI-assisted vendor research.
+Salmen Khelifi is a Mobile & Web App Developer (AI Automation) for iOS, Android, SaaS and web applications, API integrations, and business workflow automation. The portfolio is aimed at prospects evaluating Salmen for freelance delivery, cold outreach follow-up, or AI-assisted vendor research.
 
 ## Core Services
 
 - Full-Stack Web Applications & SaaS: Next.js, React, Node.js, Express, Fastify, PostgreSQL, multi-tenant SaaS architecture, admin dashboards, custom APIs.
-- API Integrations & Business Workflow Automation: n8n (self-hosted & cloud), Make.com, webhooks, automated lead capture, CRM sync, WhatsApp business bots, email sequences.
+- API Integrations & Business Workflow Automation: custom AI workflows, webhooks, automated lead capture, CRM sync, WhatsApp business bots, email sequences.
 - AI Integration: OpenAI API, Google Vertex AI, Gemini API, speech-to-text, RAG-style retrieval, multi-provider model routing.
 - Landing Pages & Websites: SEO-first landing pages, custom marketing websites, Payload CMS, WordPress/WooCommerce.
-- Mobile Apps: Flutter, iOS, Android, cross-platform apps, offline storage, cloud backends.
+- Mobile Apps: Flutter, React Native, iOS, Android, cross-platform apps, offline storage, cloud backends.
 - Server Operations & DevOps: Docker, Linux/Ubuntu VPS setup & troubleshooting, Dokploy, Traefik, Netlify, Cloudflare, CI/CD pipelines.
 
 ## Projects
@@ -31,7 +31,7 @@ Luxe Spa Booking is an in-development white-label booking, CRM, and management s
 
 URL: https://www.khelifi-salmen.com/projects/adaptifit
 
-Adaptifit is an AI fitness application Salmen built for a client using Flutter, FastAPI, Google ML Kit, OpenAI and n8n, combining real-time pose detection with personalized training and nutrition features. A separate designer created the UI/UX. The product was completed for the client but was not publicly launched.
+Adaptifit is an AI fitness application Salmen built for a client using Flutter, FastAPI, Google ML Kit and OpenAI, combining real-time pose detection with personalized training and nutrition features. A separate designer created the UI/UX. The product was completed for the client but was not publicly launched.
 
 ### Anlingo
 
@@ -61,7 +61,7 @@ A public storefront and brand presentation for a modest ready-to-wear fashion la
 
 URL: https://www.khelifi-salmen.com/projects/ai-workflow-automation
 
-An n8n automation hub connecting Gmail, Google APIs, OpenAI, Google Sheets, Google Voice, and WhatsApp inputs into structured task workflows. It classifies, enriches, and routes multi-channel inputs into business tasks without manual copying between tools.
+An AI automation hub connecting Gmail, Google APIs, OpenAI, Google Sheets, Google Voice, and WhatsApp inputs into structured task workflows. It classifies, enriches, and routes multi-channel inputs into business tasks without manual copying between tools.
 
 ### HTI.tn Electronic E-commerce
 
@@ -130,6 +130,6 @@ Aggregate rating: 4.9 out of 5 across 9 reviews.
 - Email: hello@khelifi-salmen.com
 - GitHub: https://github.com/salmenkhelifi1
 - LinkedIn: https://www.linkedin.com/in/salmen-khelifi/
-- X/Twitter: https://x.com/khlifisalmen2
+- X/Twitter: https://x.com/salmenkhelifi_
 - Freelancer.com: https://www.freelancer.com/u/khelifisalmen
 - Upwork: https://www.upwork.com/freelancers/~01f5b8025abe71abf2

@@ -30,7 +30,7 @@ export default function SiteFooter({ showNewsletter = true }: { showNewsletter?:
             Khelifi<span className="text-[var(--accent)]">.</span>
           </Link>
           <p className="mt-3 max-w-xs text-body-regular text-[var(--text-secondary)]">
-            Full-stack, mobile, and automation systems built for revenue-focused launches.
+            Mobile apps, web apps, and AI automation built for revenue-focused launches.
           </p>
         </div>
         {showNewsletter ? <SubstackEmbed /> : null}
@@ -61,8 +61,8 @@ export default function SiteFooter({ showNewsletter = true }: { showNewsletter?:
             <Link href="/booking-system-developer" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
               Booking systems
             </Link>
-            <Link href="/n8n-automation-developer" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
-              n8n automation
+            <Link href="/ai-automation-developer" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
+              AI automation
             </Link>
             <BookCallLink
               placement="footer"

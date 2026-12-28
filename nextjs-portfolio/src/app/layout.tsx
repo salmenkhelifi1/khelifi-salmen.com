@@ -22,9 +22,9 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.khelifi-salmen.com"),
-  title: "Salmen Khelifi | Full-Stack Developer — SaaS, APIs & Automation",
+  title: "Salmen Khelifi | Mobile & Web App Developer, AI Automation",
   description:
-    "Full-stack developer and founder of FoundPeers and Noxivo. SaaS, e-commerce, mobile apps and AI automation for founders and agencies. Case studies and résumé.",
+    "Mobile and web app developer, founder of FoundPeers and Noxivo. iOS, Android, SaaS, e-commerce and AI automation for founders and agencies. Case studies.",
   authors: [{ name: "Salmen Khelifi", url: siteUrl }],
   creator: "Salmen Khelifi",
   publisher: "Salmen Khelifi",
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     types: { "application/rss+xml": "/feed.xml" },
   },
   openGraph: {
-    title: "Salmen Khelifi | Full-Stack Developer — SaaS, APIs & Automation",
+    title: "Salmen Khelifi | Mobile & Web App Developer, AI Automation",
     description:
-      "Full-stack developer and founder of FoundPeers and Noxivo. SaaS, e-commerce, mobile apps and AI automation for founders and agencies. Case studies and résumé.",
+      "Mobile and web app developer, founder of FoundPeers and Noxivo. iOS, Android, SaaS, e-commerce and AI automation for founders and agencies. Case studies.",
     url: siteUrl,
     siteName: "Salmen Khelifi",
     locale: "en_US",
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Salmen Khelifi | Full-Stack Developer — SaaS, APIs & Automation",
+    title: "Salmen Khelifi | Mobile & Web App Developer, AI Automation",
     description:
-      "Full-stack developer and founder of FoundPeers and Noxivo. SaaS, e-commerce, mobile apps and AI automation for founders and agencies. Case studies and résumé.",
+      "Mobile and web app developer, founder of FoundPeers and Noxivo. iOS, Android, SaaS, e-commerce and AI automation for founders and agencies. Case studies.",
     images: [twitterImage],
   },
 };

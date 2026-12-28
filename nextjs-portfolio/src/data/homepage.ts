@@ -174,8 +174,8 @@ export const projects: Project[] = [
     category: "AI & Automation",
     title: "AI-Powered Workflow Automation",
     description:
-      "n8n automation hub connecting Gmail, Google APIs, OpenAI, Google Sheets, Google Voice, and WhatsApp inputs into structured tasks.",
-    tags: ["n8n", "OpenAI", "Google APIs", "Automation"],
+      "AI automation hub connecting Gmail, Google APIs, OpenAI, Google Sheets, Google Voice, and WhatsApp inputs into structured tasks.",
+    tags: ["AI Automation", "OpenAI", "Google APIs"],
     href: "/projects/ai-workflow-automation",
     linkLabel: "View Case Study",
     image:
@@ -276,7 +276,7 @@ export const projects: Project[] = [
     title: "Adaptifit",
     description:
       "Client work: AI fitness app built with Flutter and FastAPI, combining real-time pose detection with personalized training and nutrition features. Not publicly launched.",
-    tags: ["Flutter", "FastAPI", "Google ML Kit", "n8n", "OpenAI"],
+    tags: ["Flutter", "FastAPI", "Google ML Kit", "OpenAI"],
     href: "/projects/adaptifit",
     linkLabel: "View Project",
     image: "/images/project-thumbnails/adaptifit-v2.webp",
@@ -431,7 +431,7 @@ export const services: ServiceItem[] = [
     icon: Network,
     title: "Build & launch",
     description:
-      "Turn a validated idea into a dependable web, mobile, or SaaS product, from architecture and interface through testing and production.",
+      "Turn a validated idea into a dependable mobile app, web app, or SaaS product, from architecture and interface through testing and production.",
     href: "/saas-developer",
     linkLabel: "Explore SaaS development",
   },
@@ -448,7 +448,7 @@ export const services: ServiceItem[] = [
     title: "Automate & integrate",
     description:
       "Connect tools, data, messaging, and AI-assisted workflows so repetitive operations run reliably with clear monitoring.",
-    href: "/n8n-automation-developer",
+    href: "/ai-automation-developer",
     linkLabel: "Explore automation services",
   },
 ];

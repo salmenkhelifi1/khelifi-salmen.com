@@ -15,15 +15,15 @@ import {
 } from "@/data/schema";
 import { testimonials } from "@/data/testimonials";
 
-const title = "n8n Developer & Consultant for Hire | Salmen Khelifi";
+const title = "AI Automation Developer for Hire | Salmen Khelifi";
 const description =
-  "Hire Salmen Khelifi for n8n automation, AI workflows, API integrations, and production-ready business systems from scoping through testing and handover.";
-const pageUrl = `${siteUrl}/n8n-automation-developer`;
+  "Hire Salmen Khelifi for AI automation, custom workflows, API integrations, and production-ready business systems from scoping through testing and handover.";
+const pageUrl = `${siteUrl}/ai-automation-developer`;
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/n8n-automation-developer" },
+  alternates: { canonical: "/ai-automation-developer" },
   openGraph: { title, description, url: pageUrl, type: "website", images: [socialImage] },
   twitter: { card: "summary_large_image", title, description, images: [twitterImage] },
 };
@@ -32,23 +32,23 @@ const proof = testimonials.filter((item) => item.projectTitle.includes("n8n"));
 const jsonLd = [
   breadcrumbJsonLd([
     { name: "Home", url: siteUrl },
-    { name: "n8n Automation Developer", url: pageUrl },
+    { name: "AI Automation Developer", url: pageUrl },
   ]),
   {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${pageUrl}#service`,
-    name: "n8n automation development",
+    name: "AI automation development",
     description,
     url: pageUrl,
     mainEntityOfPage: pageUrl,
-    serviceType: "n8n automation development",
+    serviceType: "AI automation development",
     areaServed: "Worldwide",
     provider: { "@id": personId },
   },
 ];
 
-export default function N8nAutomationDeveloperPage() {
+export default function AiAutomationDeveloperPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
       <script
@@ -59,12 +59,12 @@ export default function N8nAutomationDeveloperPage() {
       <main id="main-content" className="pt-32 pb-24">
         <SectionContainer className="max-w-4xl">
           <p className="text-caption uppercase tracking-wider text-[var(--accent)]">Automation & integrations</p>
-          <h1 className="mt-3 max-w-3xl text-h1">n8n automation developer for reliable business workflows.</h1>
+          <h1 className="mt-3 max-w-3xl text-h1">AI automation developer for reliable business workflows.</h1>
           <p className="mt-6 max-w-2xl text-body-large text-[var(--text-secondary)]">
-            As an n8n automation consultant, Salmen Khelifi builds and improves n8n automations that connect forms, CRMs, AI tools, messaging, and internal systems—without leaving fragile workflows behind.
+            I build and improve AI automations that connect forms, CRMs, messaging, and internal systems, without leaving fragile workflows behind.
           </p>
           <p className="mt-4 max-w-2xl text-body-regular text-[var(--text-secondary)]">
-            n8n is one part of my work as a full-stack developer building SaaS products, API integrations, and business automation. See the <Link className="underline underline-offset-4" href="/work">full portfolio</Link> or my <Link className="underline underline-offset-4" href="/resume">résumé</Link>.
+            Automation is one part of my work. I also build mobile apps, web apps, and API integrations. See the <Link className="underline underline-offset-4" href="/work">full portfolio</Link> or my <Link className="underline underline-offset-4" href="/resume">résumé</Link>.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <PrimaryButton href={bookingUrl}>Book a discovery call</PrimaryButton>
@@ -78,7 +78,7 @@ export default function N8nAutomationDeveloperPage() {
                 <li>Lead capture, qualification, and CRM handoffs.</li>
                 <li>AI-assisted workflows with guardrails, retries, and clear ownership.</li>
                 <li>API, webhook, email, WhatsApp, and database integrations.</li>
-                <li>Self-hosted n8n deployments and production hardening.</li>
+                <li>Self-hosted deployments and production hardening.</li>
               </ul>
             </div>
             <div>

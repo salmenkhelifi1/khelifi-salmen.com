@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/x",
-        destination: "https://x.com/khlifisalmen2",
+        destination: "https://x.com/salmenkhelifi_",
         permanent: false,
       },
       {
@@ -87,6 +87,21 @@ const nextConfig: NextConfig = {
       {
         source: "/project-n8n",
         destination: "/projects/ai-workflow-automation",
+        permanent: true,
+      },
+      {
+        source: "/n8n-automation-developer",
+        destination: "/ai-automation-developer",
+        permanent: true,
+      },
+      {
+        source: "/blog/automate-website-leads-n8n",
+        destination: "/ai-automation-developer",
+        permanent: true,
+      },
+      {
+        source: "/blog/n8n-vs-zapier-vs-make",
+        destination: "/blog/business-processes-to-automate",
         permanent: true,
       },
       {

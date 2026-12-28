@@ -10,7 +10,7 @@ export const facebookUrl = "https://www.facebook.com/khelifisalmen1";
 export const instagramUrl = "https://www.instagram.com/khelifi.salmen/";
 export const substackUrl = "https://salmenkhelifi.substack.com/";
 export const youtubeUrl = "https://www.youtube.com/@khelifisalmen";
-export const xUrl = "https://x.com/khlifisalmen2";
+export const xUrl = "https://x.com/salmenkhelifi_";
 export const upworkUrl = "https://www.upwork.com/freelancers/~01f5b8025abe71abf2";
 export const authorProfileUrl = `${siteUrl}/resume`;
 export const fiverrUrl = "https://www.fiverr.com/salmenkhlifi";
@@ -44,7 +44,7 @@ export const websiteId = `${siteUrl}/#website`;
 export const serviceId = `${siteUrl}/#service`;
 export const socialImage = {
   url: `${siteUrl}/opengraph-image`,
-  alt: "Salmen Khelifi - Full-Stack Developer | SaaS, APIs & Automation",
+  alt: "Salmen Khelifi - Mobile & Web App Developer | AI Automation",
 };
 export const twitterImage = {
   url: `${siteUrl}/twitter-image`,
@@ -57,11 +57,11 @@ export const siteJsonLd = [
     "@type": "Person",
     "@id": personId,
     name: "Salmen Khelifi",
-    jobTitle: "Full-Stack Developer | SaaS, APIs & Automation",
+    jobTitle: "Mobile & Web App Developer | AI Automation",
     url: authorProfileUrl,
     email: "hello@khelifi-salmen.com",
     description:
-      "Full-stack developer working remotely worldwide on SaaS products, web applications, API integrations, and business automation.",
+      "Mobile and web app developer working remotely worldwide on iOS, Android, SaaS products, API integrations, and AI automation.",
     image: `${siteUrl}/images/salmen-khelifi-full-stack-developer-portrait.jpg`,
     // telephone removed pending owner confirmation
     sameAs: [
@@ -81,7 +81,7 @@ export const siteJsonLd = [
       "Next.js",
       "Node.js",
       "Flutter",
-      "n8n",
+      "React Native",
       "DevOps",
       "PostgreSQL",
       "AI integration",
@@ -111,9 +111,10 @@ export const siteJsonLd = [
     url: siteUrl,
     email: "hello@khelifi-salmen.com",
     description:
-      "Full-stack SaaS and web application development, API integrations, and business workflow automation, with n8n, AI integration, mobile (Flutter) and DevOps as supporting capabilities, for clients worldwide.",
+      "Mobile app development (Flutter, React Native), SaaS and web application development, API integrations, and AI automation for clients worldwide.",
     areaServed: "Worldwide",
     serviceType: [
+      "Mobile app development",
       "Full-stack development",
       "SaaS development",
       "API integration",

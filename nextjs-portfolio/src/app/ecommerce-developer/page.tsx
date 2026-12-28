@@ -47,7 +47,7 @@ const content: ServiceContent = {
   related: [
     { href: "/booking-system-developer", label: "Booking systems and CRM" },
     { href: "/saas-developer", label: "Full-stack SaaS development" },
-    { href: "/n8n-automation-developer", label: "n8n automation" },
+    { href: "/ai-automation-developer", label: "AI automation" },
     { href: "/work", label: "All work" },
   ],
   jsonLd: [

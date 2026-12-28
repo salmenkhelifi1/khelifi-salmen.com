@@ -27,10 +27,10 @@ function serviceForPost(slug: string, tags: string[]) {
   const haystack = `${slug.replace(/-/g, " ")} ${tags.join(" ")}`;
   if (automationTopicPattern.test(haystack)) {
     return {
-      href: "/n8n-automation-developer",
-      heading: "Need an n8n workflow implemented?",
+      href: "/ai-automation-developer",
+      heading: "Need a workflow automated?",
       text: "Explore Salmen's approach to scoped, tested automation and API integration work.",
-      cta: "Explore n8n automation development",
+      cta: "Explore AI automation development",
     };
   }
   if (apiTopicPattern.test(haystack)) {

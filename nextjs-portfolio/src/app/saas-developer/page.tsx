@@ -47,7 +47,7 @@ const content: ServiceContent = {
   ],
   related: [
     { href: "/api-integration-developer", label: "API & integration development" },
-    { href: "/n8n-automation-developer", label: "n8n automation" },
+    { href: "/ai-automation-developer", label: "AI automation" },
     { href: "/work", label: "All work" },
   ],
   jsonLd: [

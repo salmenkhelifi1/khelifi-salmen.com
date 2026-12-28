@@ -31,13 +31,13 @@ const content: ServiceContent = {
     "Data models and transactions on PostgreSQL; MongoDB and Redis where they fit.",
     "Webhooks, background jobs and retries with Redis and BullMQ.",
     "Authentication, role-based access and tenant-scoped data.",
-    "Third-party integrations: billing, messaging, AI model providers, automation with n8n.",
+    "Third-party integrations: billing, messaging, AI model providers, workflow automation.",
   ],
   proof: [
     { slug: "anlingo", name: "Anlingo", summary: "Express API behind a web editor and Flutter app: multi-provider AI model routing, billing, usage limits and admin controls." },
     { slug: "luxe-spa", name: "Luxe", summary: "Booking backend with server-side validation backed by PostgreSQL exclusion constraints and transactions, a near-real-time inbox and queue-backed notifications." },
     { slug: "chaktech", name: "ChakTech", summary: "Tenant-scoped Express and PostgreSQL API with hostname-resolved tenants and role-based access." },
-    { slug: "ai-workflow-automation", name: "AI workflow automation", summary: "n8n hub turning Gmail, SMS and WhatsApp inputs into structured tasks with OpenAI; cut manual admin work by 85%." },
+    { slug: "ai-workflow-automation", name: "AI workflow automation", summary: "AI automation hub turning Gmail, SMS and WhatsApp inputs into structured tasks with OpenAI; cut manual admin work by 85%." },
   ],
   steps: [
     "Send the systems involved, what breaks today and the outcome you want.",
@@ -47,7 +47,7 @@ const content: ServiceContent = {
   ],
   related: [
     { href: "/saas-developer", label: "Full-stack & SaaS development" },
-    { href: "/n8n-automation-developer", label: "n8n automation" },
+    { href: "/ai-automation-developer", label: "AI automation" },
     { href: "/work", label: "All work" },
   ],
   jsonLd: [
