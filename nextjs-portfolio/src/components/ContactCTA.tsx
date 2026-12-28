@@ -2,16 +2,13 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { ArrowRight, Send } from "lucide-react";
-import { sendGAEvent } from "@next/third-parties/google";
 import { bookingUrl } from "@/data/schema";
-import { BUDGETS, validateContact, type ContactErrors } from "@/lib/contact";
-import {
-  trackBookCall,
+import { BUDGETS, HEARD_FROM, validateContact, type ContactErrors } from "@/lib/contact";
+import { sendGA, trackBookCall,
   trackContactFormFailed,
   trackContactFormStarted,
   trackLeadGenerated,
-  trackOutboundLink,
-} from "@/lib/analytics";
+  trackOutboundLink, } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
 import SectionContainer from "./SectionContainer";
 
@@ -24,14 +21,14 @@ const FIELD_LABELS: Record<string, string> = {
 };
 const EMAIL = "hello@khelifi-salmen.com";
 
-export default function ContactCTA() {
+export default function ContactCTA({ headingLevel: Heading = "h2" }: { headingLevel?: "h1" | "h2" }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
   const [fallbackHref, setFallbackHref] = useState<string>(`mailto:${EMAIL}`);
 
   function mailtoFor(values: Record<string, string>) {
-    const subject = encodeURIComponent(`Portfolio enquiry — ${values.name || ""}`.trim());
+    const subject = encodeURIComponent(`Portfolio enquiry: ${values.name || ""}`.trim());
     const body = encodeURIComponent(
       `Name: ${values.name}\nEmail: ${values.email}\nCompany / website: ${values.company || "Not specified"}\nBudget: ${values.budget || "Not specified"}\nTimeline: ${values.timeline || "Not specified"}\n\nWhat I need:\n${values.problem}`,
     );
@@ -74,9 +71,9 @@ export default function ContactCTA() {
       }
       if (!response.ok || !payload.ok) throw new Error(payload.error ?? "send_failed");
 
-      sendGAEvent("event", "generate_lead", { form_id: "contact", page_path: values.source });
+      sendGA("event", "generate_lead", { form_id: "contact", page_path: values.source });
       // PRIMARY conversion: same success condition as GA4 generate_lead, no PII.
-      trackLeadGenerated({ source_page: values.source, form_type: "contact" });
+      trackLeadGenerated({ source_page: values.source, form_type: "contact", heard_from: values.heard_from });
       form.reset();
       setStatus("success");
     } catch {
@@ -90,12 +87,11 @@ export default function ContactCTA() {
   const describedBy = (key: keyof ContactErrors) => (errors[key] ? `${key}-error` : undefined);
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="contact-section border-t border-[var(--border-subtle)] py-24 md:py-32">
+    <section id="contact" aria-labelledby="contact-heading" className={`contact-section pb-24 md:pb-32 ${Heading === "h1" ? "pt-36 md:pt-44" : "pt-24 md:pt-32"}`}>
       <SectionContainer>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="reveal lg:col-span-5">
-            <p className="mb-3 text-caption text-[var(--accent)]">Start with context</p>
-            <h2 id="contact-heading" className="mb-6 text-h2 md:text-h1">Tell me about your project</h2>
+          <div className="lg:col-span-5">
+            <Heading id="contact-heading" className="k-h1 k-h1-page mb-6">Tell me about your project</Heading>
             <p className="mb-8 text-body-large text-[var(--text-secondary)]">
               Share the problem, current situation, and what a useful outcome looks like. I read every message and reply by email.
             </p>
@@ -135,7 +131,7 @@ export default function ContactCTA() {
 
           <form
             ref={formRef}
-            className="project-brief reveal lg:col-span-7 ph-no-capture"
+            className="project-brief lg:col-span-7 ph-no-capture"
             onSubmit={handleSubmit}
             onFocus={() => trackContactFormStarted()}
             onChange={() => trackContactFormStarted()}
@@ -189,6 +185,14 @@ export default function ContactCTA() {
                 <input name="timeline" maxLength={120} placeholder="For example: within 6 weeks" />
               </label>
             </div>
+
+            <label className="form-field mt-5">
+              <span>How did you hear about me? <span className="form-optional">Optional</span></span>
+              <select name="heard_from" defaultValue="">
+                <option value="">Select one</option>
+                {HEARD_FROM.map((option) => <option key={option}>{option}</option>)}
+              </select>
+            </label>
 
             <label className="form-honeypot" aria-hidden="true">
               Leave this field empty

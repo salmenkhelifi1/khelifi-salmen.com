@@ -35,6 +35,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // One address per page: /work/ -> /work. PostHog needs its own slashes.
+        source: "/:path((?!ingest/).+)/",
+        destination: "/:path",
+        permanent: true,
+      },
+      {
         source: "/upwork",
         destination: "https://www.upwork.com/freelancers/~01f5b8025abe71abf2",
         permanent: false,
@@ -101,22 +107,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/n8n-vs-zapier-vs-make",
-        destination: "/blog/business-processes-to-automate",
+        destination: "/ai-automation-developer",
         permanent: true,
       },
       {
         source: "/project-mobile",
-        destination: "/#work",
+        destination: "/work",
         permanent: true,
       },
       {
         source: "/project-stitch-collection",
-        destination: "/#work",
+        destination: "/work",
         permanent: true,
       },
       {
         source: "/project-stitch-mobile",
-        destination: "/#work",
+        destination: "/work",
         permanent: true,
       },
     ];

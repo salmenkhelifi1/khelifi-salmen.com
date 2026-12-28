@@ -1,37 +1,18 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, FileText } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import SectionContainer from "@/components/SectionContainer";
 import SubstackEmbed from "@/components/SubstackEmbed";
-import { siteUrl, socialImage, twitterImage } from "@/data/schema";
 
-const title = "Free Checklist: 12 Questions Before You Hire an App Developer";
+const title = "12 Questions Before You Hire an App Developer: Checklist";
 const description =
   "A one-page checklist of 12 questions to answer before hiring an app developer. Subscribe to my newsletter and get it by email.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: {
-    canonical: "/checklist",
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${siteUrl}/checklist`,
-    type: "website",
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [twitterImage],
-  },
-};
+export const metadata = pageMetadata({ title, description, path: "/checklist" });
 
 const parts = [
   {
@@ -52,12 +33,12 @@ export default function ChecklistPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" className="min-h-screen pt-32 pb-24">
+      <main id="main-content" className="k-main">
         <SectionContainer>
+          <Breadcrumbs name="Checklist" path="/checklist" parent={{ name: "Free resources", path: "/resources" }} />
           <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div>
-              <span className="text-caption text-[var(--accent)]">Free checklist</span>
-              <h1 className="mt-2 text-h1 text-[var(--text-primary)]">
+              <h1 className="k-h1 k-h1-page">
                 12 questions to answer before you hire an app developer
               </h1>
               <p className="mt-4 max-w-xl text-body-large text-[var(--text-secondary)]">

@@ -21,7 +21,36 @@ const KEY = "ft_attribution";
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 const UTM_OK = /^[A-Za-z0-9 _.\-~+:/]{1,100}$/;
 
-export function captureFirstTouch(): void {
+const AI_HOSTS: [RegExp, string][] = [
+  [/(^|\.)(chatgpt|openai)\.com$/, "chatgpt"],
+  [/(^|\.)perplexity\.ai$/, "perplexity"],
+  [/^gemini\.google\.com$/, "gemini"],
+  [/(^|\.)claude\.ai$/, "claude"],
+  [/^copilot\.microsoft\.com$/, "copilot"],
+];
+
+/** AI assistant behind this visit, from the referrer or the utm_source it adds. */
+export function aiSource(a: Attribution): string {
+  for (const value of [a.referrer_domain, a.utm_source?.toLowerCase()]) {
+    if (!value) continue;
+    const match = AI_HOSTS.find(([pattern]) => pattern.test(value));
+    if (match) return match[1];
+  }
+  return "";
+}
+
+/** Coarse acquisition channel, so AI assistants are not counted as search. */
+export function getChannel(): string {
+  const a = getAttribution();
+  const ai = aiSource(a);
+  if (ai) return `ai_${ai}`;
+  if (a.utm_source || a.utm_medium) return "campaign";
+  if (!a.referrer_domain) return "direct";
+  return /(^|\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|brave)\./.test(a.referrer_domain) ? "search" : "referral";
+}
+
+/** Stores the first touch of this session. Returns it only when it is new. */
+export function captureFirstTouch(): Attribution | undefined {
   try {
     if (typeof window === "undefined" || window.sessionStorage.getItem(KEY)) return;
     const params = new URLSearchParams(window.location.search);
@@ -35,6 +64,7 @@ export function captureFirstTouch(): void {
       if (host && host !== window.location.hostname) stored.referrer_domain = host;
     }
     window.sessionStorage.setItem(KEY, JSON.stringify(stored));
+    return stored;
   } catch {
     // Attribution is best-effort and must never affect the page.
   }

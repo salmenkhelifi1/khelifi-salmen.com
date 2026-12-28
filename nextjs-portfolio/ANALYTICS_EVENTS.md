@@ -1,6 +1,6 @@
 # Analytics Events — Source of Truth
 
-GA4 `generate_lead` kept as-is (`sendGAEvent("event","generate_lead",{form_id:"contact",page_path})` in `ContactCTA.tsx`). PostHog `lead_generated` fires on the same success branch. No duplicate custom firing beyond that intentional parity.
+The GA4 script loads on the first interaction or 4 seconds after load; events wait in `window.dataLayer`. GA4 `generate_lead` kept as-is (`sendGA("event","generate_lead",{form_id:"contact",page_path})` in `ContactCTA.tsx`). PostHog `lead_generated` fires on the same success branch. No duplicate custom firing beyond that intentional parity.
 
 ## portfolio_cta_clicked
 
@@ -46,9 +46,16 @@ GA4 `generate_lead` kept as-is (`sendGAEvent("event","generate_lead",{form_id:"c
 
 - Meaning: real contact API success (`{ok:true}`), same branch as GA4 `generate_lead`.
 - Trigger: `ContactCTA.tsx` after `fetch("/api/contact")` ok.
-- Allowed: `source_page`, `form_type` (always `contact` today).
+- Allowed: `source_page`, `form_type` (always `contact` today), `heard_from` (answer to "How did you hear about me?"), `channel` (from `src/lib/attribution.ts`).
 - Forbidden: all PII, message body.
 - Used in: primary goal, all funnels' terminal step, dashboard conversion rate.
+
+## ai_referral_visit
+
+- Meaning: a visit that started from an AI assistant (ChatGPT, Perplexity, Gemini, Claude, Copilot).
+- Trigger: first page of a browser session, from the referrer or `utm_source`. Once per session.
+- Allowed: `ai_source`, `landing_page`.
+- Impl: `trackAiReferral` via `AttributionCapture.tsx`.
 
 ## contact_form_failed
 

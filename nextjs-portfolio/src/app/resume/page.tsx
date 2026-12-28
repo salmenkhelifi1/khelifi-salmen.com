@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   ArrowUpRight,
   Download,
@@ -20,40 +20,19 @@ import {
   githubUrl,
   linkedinUrl,
   siteUrl,
-  socialImage,
-  twitterImage,
   upworkUrl,
 } from "@/data/schema";
 import SiteHeader from "@/components/SiteHeader";
 import { BookCallLink, OutboundLink, ProjectCardLink, ResumeLink } from "@/components/TrackedCta";
 
-const title = "Resume — Mobile & Web App Developer | AI Automation";
+const title = "Résumé: Salmen Khelifi, Mobile & Web App Developer";
 const description =
-  "Review Salmen Khelifi’s mobile and web developer resume, with Flutter, React Native, Next.js, Node.js, AI automation, and selected projects.";
+  "Review Salmen Khelifi’s mobile and web developer résumé, with Flutter, React Native, Next.js, Node.js, AI automation, and selected projects.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: {
-    canonical: "/resume",
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${siteUrl}/resume`,
-    type: "website",
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [twitterImage],
-  },
-};
+export const metadata = pageMetadata({ title, description, path: "/resume" });
 
-const independentSlugs = ["anlingo", "adaptifit"];
-const clientSlugs = ["luxenail", "chaktech", "rentiora", "ai-workflow-automation"];
+const independentSlugs = ["foundpeers", "foundpeers-esim", "anlingo"];
+const clientSlugs = ["luxenail", "auto-bar", "adaptifit", "chaktech", "rentiora", "ai-workflow-automation"];
 
 const independentProjects = independentSlugs
   .map((slug) => projects.find((p) => p.slug === slug))
@@ -64,6 +43,9 @@ const clientProjects = clientSlugs
   .filter((p): p is NonNullable<typeof p> => !!p);
 
 const projectRoles: Record<string, string> = {
+  foundpeers: "Founder and developer",
+  "foundpeers-esim": "Founder and developer",
+  "auto-bar": "Full-Stack Developer",
   luxenail: "Full-Stack Developer",
   chaktech: "Full-Stack Developer",
   adaptifit: "Full-Stack & AI Developer",
@@ -73,10 +55,23 @@ const projectRoles: Record<string, string> = {
 };
 
 const projectBullets: Record<string, string[]> = {
+  foundpeers: [
+    "Designed and built an iOS app in Flutter that helps founders meet other founders nearby. In development, not yet in the App Store.",
+    "Built the Supabase backend: accounts, connection requests, data access rules and server functions.",
+  ],
+  "foundpeers-esim": [
+    "Built and launched a travel eSIM store with prepaid data plans for more than 200 destinations.",
+    "Wrote the payment, wallet and refund logic so that retries and duplicate events never charge a customer twice.",
+    "Runs on Next.js, PostgreSQL and a job queue that delivers the eSIM after payment.",
+  ],
+  "auto-bar": [
+    "Built a French and English website for a used-car dealer, with live inventory, a page for each car and visit booking.",
+    "Next.js front end with an Express and PostgreSQL API, on the same white-label platform as LuxeNail.art.",
+  ],
   luxenail: [
     "Delivered a branded Luxe Nail Spa client implementation on top of a reusable white-label booking platform.",
     "Built the customer-facing catalog, specialist-aware live availability, responsive booking request flow, and scheduling/backend foundations.",
-    "Implemented protected business-management, localization, queued worker, and deployment foundation paths without claiming unverified production integrations or outcomes.",
+    "Added the protected admin, translations, background jobs and the deployment setup.",
   ],
   chaktech: [
     "Designed a multi-tenant resolver system using Next.js 16, React 19, and PostgreSQL to load custom themes/settings dynamically.",
@@ -187,8 +182,7 @@ function renderProjectEntry(project: (typeof projects)[number]) {
 export default function ResumePage() {
   const featuredReview = testimonials.find(
     (t) =>
-      t.author === "Austin L." &&
-      t.projectTitle === "n8n Automation Workflows Specialist",
+      t.featured,
   );
 
   return (
@@ -284,7 +278,7 @@ export default function ResumePage() {
       />
 
       <div className="no-print">
-        <SiteHeader backHref="/" backLabel="Back to home" />
+        <SiteHeader />
       </div>
 
       <main id="main-content" className="mx-auto max-w-4xl px-6 resume-container">
@@ -332,7 +326,7 @@ export default function ResumePage() {
                   href={linkedinUrl}
                   destinationType="linkedin"
                   placement="resume"
-                  className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+                  className="print-link underline hover:text-[var(--text-primary)]"
                 >
                   LinkedIn
                 </OutboundLink>
@@ -341,7 +335,7 @@ export default function ResumePage() {
                   href={githubUrl}
                   destinationType="github"
                   placement="resume"
-                  className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+                  className="print-link underline hover:text-[var(--text-primary)]"
                 >
                   GitHub
                 </OutboundLink>
@@ -350,7 +344,7 @@ export default function ResumePage() {
                   href={upworkUrl}
                   destinationType="upwork"
                   placement="resume"
-                  className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+                  className="print-link underline hover:text-[var(--text-primary)]"
                 >
                   Upwork
                 </OutboundLink>
@@ -359,7 +353,7 @@ export default function ResumePage() {
                   href={freelancerUrl}
                   destinationType="freelancer"
                   placement="resume"
-                  className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+                  className="print-link underline hover:text-[var(--text-primary)]"
                 >
                   Freelancer.com (4.9/5, 9 reviews)
                 </OutboundLink>
@@ -392,14 +386,14 @@ export default function ResumePage() {
             <Briefcase className="w-5 h-5 text-[var(--accent)] no-print" /> Professional Summary
           </h2>
           <p className="text-[var(--text-secondary)] leading-relaxed print-text-secondary">
-            Full-stack developer with 5+ years building SaaS products, web applications, API integrations, and business automation. I own delivery across architecture, backend, frontend, integrations, and deployment, with particular experience in multi-tenant platforms and operational automation. I maintain a{" "}
+            Mobile and web app developer. I build iOS and Android apps, SaaS products, online stores and booking systems, from the interface to the backend and the deployment, and I automate repetitive work with AI. Clients rate me{" "}
             <a
               href={freelancerUrl}
               target="_blank"
               rel="noreferrer"
-              className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+              className="print-link underline hover:text-[var(--text-primary)]"
             >
-              4.9/5 rating across 9 reviews on Freelancer.com
+              4.9 out of 5 on Freelancer.com, from 9 reviews
             </a>
             .
           </p>
@@ -451,7 +445,7 @@ export default function ResumePage() {
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2 gap-1">
               <div>
                 <h3 className="text-lg font-bold text-[var(--text-primary)] print-text-primary">DIGITRENDS</h3>
-                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">Backend / Full-Stack Developer · Tunis</p>
+                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">Backend / Full-Stack Developer</p>
               </div>
               <p className="text-sm text-[var(--text-secondary)] print-text-secondary whitespace-nowrap">February 2024 – February 2025</p>
             </div>
@@ -463,7 +457,7 @@ export default function ResumePage() {
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2 gap-1">
               <div>
                 <h3 className="text-lg font-bold text-[var(--text-primary)] print-text-primary">Base Développement</h3>
-                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">CMS Developer · Tunis</p>
+                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">CMS Developer</p>
               </div>
               <p className="text-sm text-[var(--text-secondary)] print-text-secondary whitespace-nowrap">August 2021 – April 2022</p>
             </div>
@@ -524,7 +518,7 @@ export default function ResumePage() {
                   {featuredReview.author}
                 </span>
                 <span className="text-[var(--text-tertiary)] print-text-muted">
-                  {featuredReview.projectTitle}
+                  {featuredReview.work}
                 </span>
               </footer>
             </blockquote>

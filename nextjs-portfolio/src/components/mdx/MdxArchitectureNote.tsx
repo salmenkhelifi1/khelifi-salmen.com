@@ -64,7 +64,7 @@ export default function MdxArchitectureNote({
                   {comp.name}
                 </h3>
               </div>
-              <div className="text-xs font-mono font-medium text-[var(--accent)] mb-2">
+              <div className="text-xs font-mono font-medium text-[var(--text-primary)] mb-2">
                 {comp.tech}
               </div>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">

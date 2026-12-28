@@ -1,3 +1,34 @@
+import type { Metadata } from "next";
+import { siteUrl, socialImage, twitterImage } from "@/data/schema";
+
+const RSS = { "application/rss+xml": "/feed.xml" };
+
+/**
+ * Metadata for one page. A page-level `openGraph` or `alternates` replaces the
+ * layout's object, so site name, locale and the RSS link are repeated here.
+ */
+export function pageMetadata(input: {
+  title: string;
+  description: string;
+  path: string;
+  canonical?: string;
+  image?: { url: string; alt?: string; width?: number; height?: number };
+  article?: { publishedTime?: string; modifiedTime?: string; authors?: string[] };
+  index?: boolean;
+}): Metadata {
+  const { title, description, path } = input;
+  const url = input.canonical ?? `${siteUrl}${path}`;
+  const shared = { title, description, url, siteName: "Salmen Khelifi", locale: "en_US", images: [input.image ?? socialImage] };
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: input.canonical ?? path, types: RSS },
+    openGraph: input.article ? { ...shared, type: "article", ...input.article } : { ...shared, type: "website" },
+    twitter: { card: "summary_large_image", title, description, images: [input.image ?? twitterImage] },
+    ...(input.index === undefined ? {} : { robots: { index: input.index, follow: true } }),
+  };
+}
+
 const TITLE_MIN = 50;
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 160;

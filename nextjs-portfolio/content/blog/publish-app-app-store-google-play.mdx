@@ -1,0 +1,83 @@
+---
+title: "What You Need to Publish an App on the App Store and Google Play"
+slug: "publish-app-app-store-google-play"
+excerpt: "Accounts, fees, test rules and the pages you must prepare, with links to the official rules."
+status: "published"
+publishedAt: "2026-12-28"
+updatedAt: "2026-12-28"
+category: "Mobile Development"
+tags: ["app store", "google play", "mobile apps"]
+featured: false
+author: "Salmen Khelifi"
+seoTitle: "Publish an App on the App Store and Google Play: Checklist"
+seoDescription: "What you need before publishing an app: developer accounts and fees, the Google Play test with 12 testers, privacy pages, account deletion and review."
+canonicalUrl: "https://www.khelifi-salmen.com/blog/publish-app-app-store-google-play"
+relatedCaseStudies: ["foundpeers", "adaptifit"]
+---
+
+To publish an app you need an Apple Developer account (99 US dollars a year), a Google Play developer account (25 US dollars once), a privacy policy, a way for users to delete their account, and a test login for the reviewers. A new personal Google account also needs a closed test with 12 people for 14 days before the public launch.
+
+I checked these rules on the official pages on 28 December 2026. Stores change them, so follow the links before you plan a date.
+
+## 1. Open the accounts first, in your own name
+
+The account that publishes the app controls it. Open it yourself, then invite your developer.
+
+**Apple.** The [Apple Developer Program](https://developer.apple.com/programs/enroll/) costs 99 US dollars per year. As an individual, your legal name is shown as the seller. As a company, you need a registered legal entity, a D-U-N-S number, a work email on your own domain and a public website. The company name is then shown as the seller.
+
+**Google.** Google Play asks for a [25 US dollar registration fee, paid once](https://support.google.com/googleplay/android-developer/answer/6112435). You must be at least 18, and Google may ask for an official ID in your legal name.
+
+Start this step early. If you need a D-U-N-S number or an identity check, you wait for someone else.
+
+## 2. Plan the Google Play test
+
+If your personal Google Play account was created after 13 November 2023, you must run a [closed test](https://support.google.com/googleplay/android-developer/answer/14151465) before you can publish to everyone. At least 12 testers have to stay in the test for 14 days without a break.
+
+Find those people before the app is finished. Two weeks are easy to plan and painful to discover at the end.
+
+## 3. Prepare what the reviewers need
+
+- **A test account.** If the app has a login, Apple wants [demo access and a working server](https://developer.apple.com/app-store/review/guidelines/) during the review.
+- **A privacy policy.** Apple requires a link in the store listing and inside the app. It must say what you collect, why, who receives it and how a person can have it deleted.
+- **Honest answers about data.** Both stores ask you to declare what the app collects, including what your analytics and crash tools collect.
+
+## 4. Build account deletion
+
+If people can create an account in your app, they must be able to delete it in the app. Apple asks for it in its [review guidelines](https://developer.apple.com/app-store/review/guidelines/). Google asks for the same and also for a [web link](https://support.google.com/googleplay/android-developer/answer/13327111) where a person can request deletion without installing the app again.
+
+This is not only a button. Someone has to decide what happens to messages, invoices and shared content. Plan it with the database, not in the last week.
+
+## 5. Check sign-in and payments early
+
+Two rules change how the app is built:
+
+- **Sign-in.** If your iPhone app uses a social login as the main login, Apple asks you to offer an equivalent option that limits data to name and email and lets people hide their email.
+- **Payments.** Apple requires its own in-app purchase for digital things used in the app, such as premium features. Physical goods and services used outside the app can use other payment methods.
+
+If your business depends on payments, read those two sections of the guidelines before you choose a price.
+
+## 6. Make the store page
+
+You need a name, a short description, an icon, screenshots and a support address. Use real screens. Write the first line for a person who has never heard of you. If your app works in several languages, translate the page too.
+
+## 7. Submit, and leave room for a second round
+
+Apple says it reviews [at least half of submissions in under 24 hours and 90% in under 48 hours](https://developer.apple.com/distribute/app-review/). A rejection is common and usually fixable: a missing test login, an unclear permission text, a broken link. Do not announce a launch date that depends on passing the first time.
+
+## A simple order that works
+
+1. Open both accounts.
+2. Decide about sign-in, payments and account deletion.
+3. Build the first version and give it to testers.
+4. Run the 14-day Google test if it applies to you.
+5. Write the privacy policy and the store pages while the test runs.
+6. Submit to both stores.
+7. Launch when both are approved.
+
+## Where I am with this myself
+
+My own app, [FoundPeers](/projects/foundpeers), is not in the stores yet. The case study lists what is still open before launch, including accounts and the closed test. I prefer to show that than to pretend.
+
+## Next step
+
+If you have an idea but no scope yet, start with the [12 questions before you hire an app developer](/blog/questions-to-answer-before-hiring-a-mobile-app-developer). If you want the app built and prepared for both stores, see [mobile app development](/mobile-app-developer).

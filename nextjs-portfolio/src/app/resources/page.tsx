@@ -1,35 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, FileText, Mail, ShieldCheck } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import SectionContainer from "@/components/SectionContainer";
-import { siteUrl, socialImage, substackUrl, twitterImage } from "@/data/schema";
+import { substackUrl } from "@/data/schema";
 
-const title = "Free Resources | Salmen Khelifi";
+const title = "Free App Checklists & Prompt Packs | Salmen Khelifi";
 const description =
   "Free checklists, prompt packs and writing from Salmen Khelifi for founders and teams shipping apps and websites.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: {
-    canonical: "/resources",
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${siteUrl}/resources`,
-    type: "website",
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [twitterImage],
-  },
-};
+export const metadata = pageMetadata({ title, description, path: "/resources" });
 
 const resources = [
   {
@@ -62,11 +44,11 @@ export default function ResourcesPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" className="min-h-screen pt-32 pb-24">
+      <main id="main-content" className="k-main">
         <SectionContainer>
+          <Breadcrumbs name="Free resources" path="/resources" />
           <div className="mb-12 max-w-3xl">
-            <span className="text-caption text-[var(--accent)]">Free resources</span>
-            <h1 className="mt-2 text-h1 text-[var(--text-primary)]">Everything free, in one place</h1>
+            <h1 className="k-h1 k-h1-page">Everything free, in one place</h1>
             <p className="mt-4 text-body-large text-[var(--text-secondary)]">
               Checklists, prompt packs and writing I give away. No sales call needed.
             </p>

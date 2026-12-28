@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import { captureFirstTouch } from "@/lib/attribution";
+import { trackAiReferral } from "@/lib/analytics";
+import { aiSource, captureFirstTouch } from "@/lib/attribution";
 
-// Records first-touch acquisition context (campaign tags, landing path,
-// referring host) once per browser session. Renders nothing.
+/** Records first-touch acquisition context for this browser session. */
 export default function AttributionCapture() {
   useEffect(() => {
-    captureFirstTouch();
+    const first = captureFirstTouch();
+    const ai = first ? aiSource(first) : "";
+    // Next task: Analytics.tsx must create the Google queue first.
+    if (first && ai) setTimeout(() => trackAiReferral({ ai_source: ai, landing_page: first.landing_page ?? "/" }), 0);
   }, []);
   return null;
 }

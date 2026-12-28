@@ -1,201 +1,133 @@
-import { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Hand } from "lucide-react";
-import {
-  BLUR_PLACEHOLDER,
-  credibilityItems,
-  featuredWork,
-  homepageCompactHrefs,
-  portraitPreviewImages,
-  projects,
-  services,
-} from "@/data/homepage";
-import CompactProject from "@/components/CompactProject";
+import { ArrowRight } from "lucide-react";
 import ContactCTA from "@/components/ContactCTA";
-import CredibilityStrip from "@/components/CredibilityStrip";
 import EngineeringProof from "@/components/EngineeringProof";
-import FeaturedProject from "@/components/FeaturedProject";
-import HomeAbout from "@/components/HomeAbout";
-import ProcessTimeline from "@/components/ProcessTimeline";
-import RevealObserver from "@/components/RevealObserver";
+import Faq from "@/components/Faq";
 import SectionContainer from "@/components/SectionContainer";
-import SectionHeading from "@/components/SectionHeading";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import TestimonialSpotlight from "@/components/TestimonialSpotlight";
-import { BookCallLink, CtaLink, ResumeLink } from "@/components/TrackedCta";
+import { CtaLink } from "@/components/TrackedCta";
+import WorkIndex from "@/components/WorkIndex";
+import { homeFaqs, homeWork } from "@/data/homepage";
+import { serviceLinks } from "@/data/nav";
+import { freelancerUrl } from "@/data/schema";
+import { testimonials } from "@/data/testimonials";
 
-// .hero-media is display:none below 480px (globals.css). A plain priority
-// <Image> was still preloaded and downloaded on phones, so the portrait is a
-// <picture> whose only source is scoped to the visible range: desktop keeps an
-// eager, high-priority fetch and phones fetch nothing. No <link rel=preload>:
-// on mobile Chrome its media query is evaluated against the 980px default
-// layout viewport, so a media-scoped preload still downloaded on phones.
-const HERO_MEDIA_QUERY = "(min-width: 480px)";
-const TRANSPARENT_PIXEL =
-  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+const doors = [
+  {
+    href: "/mobile-app-developer",
+    tone: "mobile",
+    title: "Mobile apps",
+    text: "iOS and Android, in Flutter or React Native.",
+    image: { src: "/images/foundpeers/foundpeers-founder-profile-dark.webp", alt: "FoundPeers iOS app showing a founder profile", frame: "phone" },
+  },
+  {
+    href: "/saas-developer",
+    tone: "web",
+    title: "Web apps",
+    text: "SaaS products, stores and booking systems.",
+    image: { src: "/images/auto-bar/home.webp", alt: "Auto-Bar car dealer website", frame: "window" },
+  },
+  {
+    href: "/ai-automation-developer",
+    tone: "ai",
+    title: "AI automation",
+    text: "Repetitive work, handled and checked.",
+    image: { src: "/images/project-thumbnails/noxivo-v2.webp", alt: "Noxivo WhatsApp automation platform", frame: "window" },
+  },
+] as const;
 
-function HeroPortrait() {
-  const {
-    props: { srcSet, sizes, alt, ...img },
-  } = getImageProps({
-    src: "/images/salmen-workspace-hero.webp",
-    alt: "Salmen Khelifi working at a laptop in his workspace",
-    fill: true,
-    sizes: "(max-width: 1023px) calc(100vw - 2.5rem), 46vw",
-    className: "hero-portrait",
-    placeholder: "blur",
-    blurDataURL: BLUR_PLACEHOLDER,
-    loading: "eager",
-    fetchPriority: "high",
-  });
-  return (
-    <picture>
-      <source media={HERO_MEDIA_QUERY} srcSet={srcSet} sizes={sizes} />
-      <img {...img} alt={alt} src={TRANSPARENT_PIXEL} />
-    </picture>
-  );
-}
+const review = testimonials[0];
 
 export default function HomeContent() {
-  const compactProjects = homepageCompactHrefs
-    .map((href) => projects.find((project) => project.href === href))
-    .filter((project): project is (typeof projects)[number] => Boolean(project));
-
   return (
     <>
       <SiteHeader />
       <main id="main-content">
-        <section aria-label="Hero introduction" className="hero-section flex w-full flex-col items-center px-5 sm:px-6">
-          <div className="hero-content mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="hero-copy flex flex-col items-start text-left lg:col-span-7">
-              <div className="hero-kicker reveal" style={{ transitionDelay: "50ms" }}>
-                <span className="hero-kicker-dot" aria-hidden="true" />
-                <span>Hey, I&apos;m Salmen</span>
-                <span className="hero-kicker-icon" aria-hidden="true">
-                  <Hand className="hero-kicker-icon-glyph" strokeWidth={2.25} />
-                </span>
-              </div>
-
-              <p className="hero-role reveal" style={{ transitionDelay: "70ms" }}>
-                Mobile Apps · Web Apps · AI Automation
+        <SectionContainer className="k-main">
+          <section className="k-top" aria-labelledby="home-heading">
+            <h1 id="home-heading" className="k-h1">I build mobile and web apps, the backend and everything in between.</h1>
+            <div>
+              <p className="k-lead">
+                I am Salmen Khelifi, a developer working remotely with founders and small companies. Clients rate me{" "}
+                <a className="k-inline" href={freelancerUrl} target="_blank" rel="noreferrer">4.9 out of 5 on Freelancer.com</a>, from 9 reviews.
               </p>
-
-              <h1 className="hero-title reveal" style={{ transitionDelay: "100ms" }}>
-                I build mobile and web apps that <span className="hero-title-accent">save work</span>, convert customers, and stay reliable as they grow.
-              </h1>
-
-              <p className="hero-subtitle reveal text-body-large" style={{ transitionDelay: "180ms" }}>
-                I help founders, agencies, and businesses launch iOS, Android, and web apps, fix existing systems, and automate repetitive work with AI, from architecture to production.
-              </p>
-
-              <div className="hero-actions reveal flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style={{ transitionDelay: "240ms" }}>
-                <CtaLink
-                  ctaName="view_selected_work"
-                  destination="#work"
-                  placement="hero"
-                  captureId="hero-work"
-                  className="cta-button cta-primary w-full sm:w-auto"
-                >
-                  View selected work <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <div className="k-actions">
+                <CtaLink ctaName="contact_me" destination="#contact" placement="hero" captureId="hero-contact" className="cta-button cta-primary">
+                  Tell me about your project
                 </CtaLink>
-                <ResumeLink placement="hero" captureId="hero-resume" className="cta-button cta-secondary w-full sm:w-auto">View résumé</ResumeLink>
               </div>
-
-              <BookCallLink
-                placement="hero"
-                captureId="hero-book-call"
-                className="hero-calendar-link reveal"
-              >
-                Book a call <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </BookCallLink>
             </div>
-          </div>
+          </section>
 
-          <div className="hero-media reveal" style={{ transitionDelay: "220ms" }}>
-            <HeroPortrait />
-            <div className="hero-media-shade" aria-hidden="true" />
-            <div className="hero-media-caption">
-              <span className="hero-media-caption-dot" aria-hidden="true" />
-              <span>Remote worldwide</span>
-            </div>
-          </div>
-        </section>
-
-        <CredibilityStrip items={credibilityItems} />
-
-        <section id="capabilities" aria-label="What I can help you do" className="py-24 md:py-32">
-          <SectionContainer>
-            <div className="mb-12 max-w-3xl reveal md:mb-16">
-              <p className="mb-3 text-caption text-[var(--accent)]">Ways I can help</p>
-              <SectionHeading className="mb-4">What I can help you do</SectionHeading>
-              <p className="text-body-large text-[var(--text-secondary)]">
-                Start with the business outcome. I will shape the product and technical path around what already exists, what is risky, and what needs to ship.
-              </p>
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
-              {services.map((service, index) => {
-                const Icon = service.icon;
-                return (
-                  <article key={service.title} className="outcome-card reveal" style={{ transitionDelay: `${index * 80}ms` }}>
-                    <div className="service-icon mb-6 flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)]">
-                      <Icon className="h-6 w-6 text-[var(--accent)]" aria-hidden="true" />
+          <section id="services" aria-label="Services" className="scroll-mt-28">
+            <div className="k-doors">
+              {doors.map((door, index) => (
+                <Link key={door.href} href={door.href} className="k-door" data-tone={door.tone}>
+                  <h2 className="k-h2">{door.title}</h2>
+                  <p>{door.text}</p>
+                  <div className="k-door-pic">
+                    <div className={door.image.frame === "phone" ? "k-phone" : "k-window"}>
+                      <Image
+                        src={door.image.src}
+                        alt={door.image.alt}
+                        width={door.image.frame === "phone" ? 780 : 1280}
+                        height={door.image.frame === "phone" ? 1688 : 800}
+                        sizes={door.image.frame === "phone" ? "13.5rem" : "32rem"}
+                        loading={index === 0 ? "eager" : "lazy"}
+                      />
                     </div>
-                    <h3 className="mb-3 text-h3">{service.title}</h3>
-                    <p className="text-body-regular text-[var(--text-secondary)]">{service.description}</p>
-                    {service.href && (
-                      <Link href={service.href} className="project-link mt-5 inline-flex min-h-11 items-center font-semibold text-[var(--text-primary)]">
-                        {service.linkLabel ?? "Learn more"} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                      </Link>
-                    )}
-                  </article>
-                );
-              })}
+                  </div>
+                </Link>
+              ))}
             </div>
-          </SectionContainer>
-        </section>
+            <p className="k-muted mt-6">
+              Also:{" "}
+              {serviceLinks.slice(3).map((link, index) => (
+                <span key={link.href}>
+                  {index > 0 && ", "}
+                  <Link className="k-inline" href={link.href}>{link.label.toLowerCase().replace("apis", "APIs")}</Link>
+                </span>
+              ))}
+              .
+            </p>
+          </section>
 
-        <section id="work" aria-label="Featured projects" className="py-24 md:py-32">
-          <SectionContainer>
-            <div className="mb-14 flex flex-col gap-4 md:mb-20 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="mb-3 text-caption text-[var(--accent)]">Selected evidence</p>
-                <SectionHeading className="mb-0">Selected work</SectionHeading>
+          <section id="work" aria-labelledby="work-heading" className="k-section scroll-mt-28">
+            <h2 id="work-heading" className="k-h2">Recent work</h2>
+            <WorkIndex slugs={homeWork} placement="home" />
+            <CtaLink ctaName="view_all_work" destination="/work" placement="home-work-section" captureId="home-view-all-work" useNextLink className="cta-button cta-secondary mt-8">
+              See all projects <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </CtaLink>
+          </section>
+
+          <EngineeringProof />
+
+          <section id="about" aria-labelledby="about-heading" className="k-section k-me scroll-mt-28">
+            <div className="k-portrait">
+              <Image src="/images/khelifi-salmen.webp" alt="Salmen Khelifi, mobile and web app developer" fill sizes="(max-width: 900px) 90vw, 24rem" className="object-cover" />
+            </div>
+            <div>
+              <h2 id="about-heading" className="k-h2">You work with me, not an agency.</h2>
+              <p className="k-lead">
+                I write the code, answer the messages and hand over something your next developer can read. If a repair is enough, I will not sell you a rebuild.
+              </p>
+              <figure className="k-quote mt-8">
+                <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
+                <figcaption>{review.author}, Freelancer.com. {review.work}.</figcaption>
+              </figure>
+              <div className="k-actions">
+                <Link href="/about" className="cta-button cta-secondary">More about me</Link>
               </div>
-              <CtaLink
-                ctaName="view_all_work"
-                destination="/work"
-                placement="home-work-section"
-                captureId="home-view-all-work"
-                useNextLink
-                className="project-link inline-flex min-h-11 items-center font-semibold text-[var(--text-primary)]"
-              >
-                View all work <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-              </CtaLink>
             </div>
+          </section>
 
-            <div className="mb-16 space-y-16 md:mb-20 md:space-y-24">
-              {featuredWork.map((item, index) => (
-                <FeaturedProject key={item.title} item={item} imageOnRight={index % 2 === 0} headingLevel="h3" />
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {compactProjects.map((project) => (
-                <CompactProject key={project.title} project={project} isPortraitPreview={portraitPreviewImages.has(project.image)} />
-              ))}
-            </div>
-          </SectionContainer>
-        </section>
-
-        <TestimonialSpotlight />
-        <EngineeringProof />
-        <ProcessTimeline />
-        <HomeAbout />
+          <Faq items={homeFaqs} />
+        </SectionContainer>
         <ContactCTA />
       </main>
       <SiteFooter />
-      <RevealObserver />
     </>
   );
 }

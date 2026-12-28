@@ -1,9 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Script from "next/script";
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { sendGA } from "@/lib/analytics";
 import { isInternalHost } from "@/lib/internal-traffic";
+
 /**
  * GA4 and Meta Pixel, both driven by env vars.
  *
@@ -36,6 +37,33 @@ const subscribe = () => () => {};
 const isProductionHost = () => !isInternalHost(window.location.hostname);
 const onServer = () => false;
 
+/**
+ * The Google script is heavy, so it loads after the page is usable: on the
+ * first interaction, or a few seconds after load. The page view and any event
+ * wait in window.dataLayer until then.
+ */
+function GoogleTag({ id }: { id: string }) {
+  const [load, setLoad] = useState(false);
+
+  useEffect(() => {
+    window.dataLayer ??= [];
+    sendGA("js", new Date());
+    sendGA("config", id);
+
+    const start = () => setLoad(true);
+    const events = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
+    const timer = setTimeout(start, 4000);
+    events.forEach((name) => window.addEventListener(name, start, { once: true, passive: true }));
+    // Someone who leaves early is still counted by PostHog.
+    return () => {
+      clearTimeout(timer);
+      events.forEach((name) => window.removeEventListener(name, start));
+    };
+  }, [id]);
+
+  return load ? <Script id="ga" src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" /> : null;
+}
+
 export default function Analytics() {
   const production = useSyncExternalStore(subscribe, isProductionHost, onServer);
   if (!production) return null;
@@ -43,7 +71,7 @@ export default function Analytics() {
   return (
     <>
       {GA_ID ? (
-        <GoogleAnalytics gaId={GA_ID} />
+        <GoogleTag id={GA_ID} />
       ) : null}
 
       {META_PIXEL_ID ? (

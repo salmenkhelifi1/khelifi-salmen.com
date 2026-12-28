@@ -6,6 +6,16 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
+# Sends changed pages to IndexNow (Bing and others) after a production deploy.
+[[plugins]]
+  package = "/plugins/indexnow"
+
+[[headers]]
+  for = "/images/*"
+
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 [[headers]]
   for = "/*"
 
