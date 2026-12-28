@@ -36,6 +36,13 @@ export type Project = {
   heroImage?: string;
   heroDarkImage?: string;
   heroVideo?: string;
+  /** Upload date of heroVideo (ISO), required for VideoObject structured data. */
+  heroVideoDate?: string;
+  heroVideoSeconds?: number;
+  /** One or two sentences on what I built. Omitted when there is nothing specific to say. */
+  scope?: string;
+  /** Last real content change of the case study (ISO date), used as the sitemap lastmod. */
+  updatedAt?: string;
   galleryAspect?: "phone" | "desktop";
   overview: {
     what: string;
@@ -188,7 +195,7 @@ export const projects: Project[] = [
     slug: "foundpeers",
     title: "FoundPeers",
     tagline:
-      "A privacy-aware founder network that helps serious builders discover peers in their own city, make intentional connections, and find curated meetups—without a social feed.",
+      "A privacy-aware founder network that helps serious builders discover peers in their own city, make intentional connections, and find curated meetups, without a social feed.",
     category: "iOS Founder Network",
     accent: {
       text: "text-indigo-400",
@@ -196,7 +203,12 @@ export const projects: Project[] = [
       button: "bg-indigo-600 hover:bg-indigo-500",
     },
     heroImage: "/images/project-thumbnails/foundpeers-v2.webp",
-    heroVideo: "/images/foundpeers/foundpeers-demo.mp4",
+    heroVideo: "/images/foundpeers/foundpeers-walkthrough.mp4",
+    heroVideoDate: "2026-12-28",
+    heroVideoSeconds: 3,
+    updatedAt: "2026-12-28",
+    scope:
+      "I designed the product and wrote all of it: the Flutter app, the Supabase database and its security rules, the server functions, and the automated tests. It is in development and has not launched in the App Store.",
     galleryAspect: "phone",
     overview: {
       what: "A working iOS-first Flutter MVP covering sign-in, founder onboarding, Home, list and map discovery, founder profiles, connection requests, accepted-connection contact, notifications, curated events, and privacy-aware account controls. Supabase Auth, Postgres, Storage, RLS, RPCs, and Edge Functions provide the production data layer.",
@@ -245,51 +257,15 @@ export const projects: Project[] = [
         aspect: "phone",
       },
       {
-        src: "/images/foundpeers/foundpeers-create-profile.png",
-        darkSrc: "/images/foundpeers/foundpeers-create-profile-dark.png",
-        alt: "FoundPeers profile setup with Salmen's founder portrait, location consent, and founder focus controls",
-        aspect: "phone",
-      },
-      {
-        src: "/images/foundpeers/foundpeers-home.webp",
-        darkSrc: "/images/foundpeers/foundpeers-home-dark.png",
-        alt: "FoundPeers Home dashboard showing a nearby sample founder and curated event",
-        aspect: "phone",
-      },
-      {
-        src: "/images/foundpeers/foundpeers-discover.webp",
-        darkSrc: "/images/foundpeers/foundpeers-discover-dark.webp",
-        alt: "FoundPeers Discover screen with Salmen marked as You, a safe own-profile action, realistic sample founders, and search controls",
-        aspect: "phone",
-      },
-      {
-        src: "/images/foundpeers/foundpeers-map.webp",
-        darkSrc: "/images/foundpeers/foundpeers-map-dark.webp",
-        alt: "FoundPeers live Da Nang map with Map and List modes, location sharing, current-location control, and founder markers",
-        aspect: "phone",
-      },
-      {
         src: "/images/foundpeers/foundpeers-founder-profile.webp",
         darkSrc: "/images/foundpeers/foundpeers-founder-profile-dark.webp",
-        alt: "FoundPeers high-resolution Sarah Chen founder profile with one clear connection action",
+        alt: "FoundPeers founder profile (sample person) with one Connect action",
         aspect: "phone",
       },
       {
         src: "/images/foundpeers/foundpeers-request-sent.webp",
         darkSrc: "/images/foundpeers/foundpeers-request-sent-dark.webp",
         alt: "FoundPeers connection request sent confirmation screen",
-        aspect: "phone",
-      },
-      {
-        src: "/images/foundpeers/foundpeers-events.webp",
-        darkSrc: "/images/foundpeers/foundpeers-events-dark.webp",
-        alt: "FoundPeers Curated Events screen with a realistic Da Nang meetup example",
-        aspect: "phone",
-      },
-      {
-        src: "/images/foundpeers/foundpeers-profile.webp",
-        darkSrc: "/images/foundpeers/foundpeers-profile-dark.webp",
-        alt: "FoundPeers Salmen Khelifi account profile with a high-resolution portrait, links, visibility, revenue verification, and settings",
         aspect: "phone",
       },
     ],
@@ -334,7 +310,6 @@ export const projects: Project[] = [
       },
     ],
     links: {
-      demo: "/images/foundpeers/foundpeers-demo.mp4",
       live: "https://foundpeers.com",
     },
     snapshot: {
@@ -349,6 +324,8 @@ export const projects: Project[] = [
   },
   {
     slug: "luxe-spa",
+    scope:
+      "A reusable white-label booking and business-management platform with client-specific deployments, scheduling, protected staff operations, localization, and provider integration boundaries.",
     title: "Luxe Spa Booking",
     tagline:
       "A reusable white-label booking and business-management platform for appointment-based service businesses.",
@@ -475,9 +452,11 @@ export const projects: Project[] = [
   },
   {
     slug: "luxenail",
+    scope:
+      "A live Luxe Nail Spa implementation of a reusable white-label booking platform, spanning the customer booking experience, scheduling/backend architecture, protected business-management foundations, localization, and deployment foundations.",
     title: "LuxeNail.art",
     tagline:
-      "A live salon booking experience built on a reusable white-label platform.",
+      "A live salon booking website where clients pick a service, a specialist and a free time slot, built on a reusable white-label platform.",
     category: "Client Booking Platform",
     accent: {
       text: "text-pink-400",
@@ -645,7 +624,187 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "auto-bar",
+    title: "Auto-Bar",
+    tagline:
+      "A French and English website for a used-car dealer in Quebec: live inventory, a page for every car, and visit booking.",
+    category: "Car Dealer Website",
+    accent: {
+      text: "text-amber-400",
+      hoverText: "hover:text-amber-400",
+      button: "bg-amber-600 hover:bg-amber-500",
+    },
+    heroImage: "/images/project-thumbnails/auto-bar-v1.webp",
+    heroVideo: "/images/auto-bar/auto-bar-demo.mp4",
+    heroVideoDate: "2026-12-28",
+    heroVideoSeconds: 18,
+    galleryAspect: "desktop",
+    updatedAt: "2026-12-28",
+    scope:
+      "I built the public site, the booking flow, the admin and the API, and I run the deployment. It is one client version of my white-label booking platform, so the core stays shared and only the brand, content and rules change.",
+    overview: {
+      what:
+        "Auto-Bar is a dealer website with its own back office. Buyers filter the cars by make and budget, open a page with photos, price and specifications, then ask for a visit, a test drive or a call back. The dealer updates the cars and answers requests from the admin.",
+      problem:
+        "A dealer's stock changes all the time. If the website is a set of fixed pages, sold cars stay online and buyers call about vehicles that are gone. The site needed one source for the inventory, in two languages, and a clear next step on every car.",
+      audience:
+        "Used-car buyers in Quebec who read French or English, and the dealer team that manages the cars and the visit requests.",
+    },
+    features: [
+      {
+        title: "Inventory with filters",
+        description:
+          "Cars are records in a database, not pages written by hand. Buyers filter by make and budget from the home page or the inventory.",
+        media: "/images/auto-bar/inventory.webp",
+      },
+      {
+        title: "A full page for each car",
+        description:
+          "Photo gallery, price, mileage, transmission, fuel and drivetrain, plus a printable vehicle sheet and two actions: book a test drive or ask for a call.",
+        media: "/images/auto-bar/car.webp",
+      },
+      {
+        title: "Visit booking in three steps",
+        description:
+          "The buyer picks the visit type, then the date and time, then leaves contact details. The car they were looking at is already selected.",
+      },
+      {
+        title: "French and English",
+        description:
+          "Every page has its own address in each language, so a buyer can switch language without losing their place.",
+        media: "/images/auto-bar/french.webp",
+      },
+    ],
+    gallery: [
+      { src: "/images/auto-bar/home.webp", alt: "Auto-Bar home page in English with the headline Your next car is waiting for you and a car search" },
+      { src: "/images/auto-bar/inventory.webp", alt: "Auto-Bar inventory section with a Volkswagen Tiguan 2022 card, price and mileage" },
+      { src: "/images/auto-bar/car.webp", alt: "Auto-Bar car page with photo gallery, price, specifications and the Book a test drive button" },
+      { src: "/images/auto-bar/car-details.webp", alt: "Auto-Bar car page showing the vehicle description and the Talk to an advisor panel" },
+      { src: "/images/auto-bar/french.webp", alt: "Auto-Bar home page in French" },
+      { src: "/images/auto-bar/m-home.webp", alt: "Auto-Bar home page on a phone with a bottom navigation bar", aspect: "phone" },
+      { src: "/images/auto-bar/m-car.webp", alt: "Auto-Bar car page on a phone with the price and test drive button fixed at the bottom", aspect: "phone" },
+    ],
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "French and English routes"],
+      backend: ["Node.js", "Express", "PostgreSQL", "Prisma"],
+      tools: ["Redis", "Docker", "Dokploy", "Cloudflare R2 for photos"],
+    },
+    badges: ["Next.js", "Express", "PostgreSQL", "Prisma", "Bilingual"],
+    challenges: [
+      {
+        challenge: "Reusing a salon booking platform for a car dealer",
+        solution:
+          "The shared core stays the same for every client. Each client gets a separate branch that may only change design, brand, configuration and tests, and a script checks that rule before a release.",
+      },
+      {
+        challenge: "Keeping the car in mind from page to booking",
+        solution:
+          "The booking link carries the vehicle, so the first step opens with the right car already chosen instead of asking the buyer to find it again.",
+      },
+    ],
+    links: { live: "https://auto-bar.ca/en", liveLabel: "Visit auto-bar.ca" },
+    snapshot: {
+      timeframe: "2026",
+      status: "live",
+      role: "Full-stack developer",
+      ownership: "Front end, admin, API, database and deployment",
+      industry: "Used-car sales",
+      platform: "Responsive web app",
+    },
+  },
+  {
+    slug: "fiducia-servizi",
+    title: "Fiducia Servizi",
+    tagline:
+      "A service website in Italian, Arabic and French for a private paperwork office that works between Italy and Tunisia.",
+    category: "Multilingual Service Website",
+    accent: {
+      text: "text-emerald-400",
+      hoverText: "hover:text-emerald-400",
+      button: "bg-emerald-600 hover:bg-emerald-500",
+    },
+    heroImage: "/images/project-thumbnails/fiducia-servizi-v1.webp",
+    heroVideo: "/images/fiducia-servizi/fiducia-servizi-demo.mp4",
+    heroVideoDate: "2026-12-28",
+    heroVideoSeconds: 19,
+    galleryAspect: "desktop",
+    updatedAt: "2026-12-28",
+    scope:
+      "I designed and built the public site: the brand look, the three language versions, the service pages and the search setup for each language.",
+    overview: {
+      what:
+        "Fiducia Servizi helps people prepare Italian paperwork such as the ISEE form, the 730 tax return or a citizenship file. The site explains each service in plain words, says what the office does and does not control, and leads to WhatsApp or a phone call.",
+      problem:
+        "People who need these papers often read Arabic or French better than Italian, and many worry about paying the wrong person. The site had to be clear in three languages and honest about the limits: it is a private office, not a public body.",
+      audience:
+        "Families and workers with paperwork in Italy who speak Italian, Arabic or French.",
+    },
+    features: [
+      {
+        title: "Three languages, one design",
+        description:
+          "Italian, Arabic and French each have their own pages. The Arabic version runs right to left, including the menu, cards and buttons.",
+        media: "/images/fiducia-servizi/arabic.webp",
+      },
+      {
+        title: "A page for each service",
+        description:
+          "Every service has its own page that says what the office does, what depends on the public authority, how payment works and which languages are spoken.",
+        media: "/images/fiducia-servizi/service.webp",
+      },
+      {
+        title: "Four clear steps",
+        description:
+          "Choose the service, write to the office, bring the documents, collect the file. The home page shows the whole path before asking for contact.",
+        media: "/images/fiducia-servizi/steps.webp",
+      },
+      {
+        title: "Contact where people already are",
+        description:
+          "WhatsApp and phone buttons stay at the bottom of the screen on a phone, so nobody needs to fill in a form to ask a question.",
+      },
+    ],
+    gallery: [
+      { src: "/images/fiducia-servizi/home.webp", alt: "Fiducia Servizi home page in Italian with the headline Le tue pratiche, in buone mani" },
+      { src: "/images/fiducia-servizi/services.webp", alt: "Fiducia Servizi list of services in Italian, including citizenship, ISEE and 730" },
+      { src: "/images/fiducia-servizi/arabic.webp", alt: "Fiducia Servizi home page in Arabic, laid out right to left" },
+      { src: "/images/fiducia-servizi/french.webp", alt: "Fiducia Servizi home page in French" },
+      { src: "/images/fiducia-servizi/steps.webp", alt: "Fiducia Servizi section with the four steps from choosing a service to collecting the file" },
+      { src: "/images/fiducia-servizi/service.webp", alt: "Fiducia Servizi page for the ISEE form with price on request and languages" },
+      { src: "/images/fiducia-servizi/m-home.webp", alt: "Fiducia Servizi home page on a phone in Italian with WhatsApp and call buttons", aspect: "phone" },
+      { src: "/images/fiducia-servizi/m-arabic.webp", alt: "Fiducia Servizi home page on a phone in Arabic", aspect: "phone" },
+    ],
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Right-to-left layout"],
+      tools: ["Language alternates for search", "Structured data", "WhatsApp links"],
+    },
+    badges: ["Next.js", "TypeScript", "Arabic RTL", "Multilingual SEO"],
+    challenges: [
+      {
+        challenge: "One layout that reads naturally in both directions",
+        solution:
+          "Spacing and alignment follow the reading direction instead of left and right, so the Arabic pages mirror correctly without a second design.",
+      },
+      {
+        challenge: "Building trust without overpromising",
+        solution:
+          "Each service page separates what the office does from what only the authority decides, and the footer and hero both say it is a private office.",
+      },
+    ],
+    links: { live: "https://fiduciaservizi.it/", liveLabel: "Visit fiduciaservizi.it" },
+    snapshot: {
+      timeframe: "December 2026",
+      status: "live",
+      role: "Designer and developer",
+      ownership: "Design, front end, three language versions and search setup",
+      industry: "Administrative services",
+      platform: "Responsive website",
+    },
+  },
+  {
     slug: "adaptifit",
+    scope:
+      "Implemented the supplied UI/UX as a Flutter app, then built the FastAPI backend, pose detection with Google ML Kit, and the AI workflows behind personalized plans, progress, and AI coach flows.",
     title: "Adaptifit",
     tagline:
       "An AI fitness application built for a client with Flutter and FastAPI, combining real-time pose detection with personalized training and nutrition features.",
@@ -768,6 +927,8 @@ export const projects: Project[] = [
   },
   {
     slug: "anlingo",
+    scope:
+      "An AI writing product, built by me with AI coding agents, spanning a web editor, Express API, usage-limited subscription billing, and a Flutter companion in development. Grammar checks race several AI providers and fall back to a rule-based check.",
     title: "Anlingo",
     tagline:
       "An AI writing assistant and English coach with a landing site, web editor, Express API, billing code, usage limits, and a Flutter companion app in development.",
@@ -907,6 +1068,8 @@ export const projects: Project[] = [
   },
   {
     slug: "chaktech",
+    scope:
+      "Built a multi-tenant commerce platform for Tunisia with instant hostname tenant resolution, zero-FOUC server theming, cash-on-delivery checkout, and Payload CMS back-office.",
     title: "ChakTech Platform",
     tagline:
       "A production e-commerce platform for Tunisia with a localized storefront, admin back-office, and tenant-scoped API.",
@@ -1066,6 +1229,8 @@ export const projects: Project[] = [
   },
   {
     slug: "noxivo",
+    scope:
+      "Owned or directly contributed across the platform architecture, dashboard, workflow engine, tenant model, inbox, integrations, deployment documentation, and acceptance evidence represented in repository history.",
     title: "Noxivo",
     tagline:
       "A multi-tenant operating platform for agencies running WhatsApp conversations, automation, and integrations across client workspaces from one governed system.",

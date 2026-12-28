@@ -453,7 +453,7 @@ export default async function ProjectProfilePage({
   const nextProject = neighbour(1, neighbourOverride[slug]?.next);
 
   const hasDesktopGallery = project.galleryAspect === "desktop";
-  const hasGenericEngineeringDecisions = project.features.length > 0 && project.slug !== "noxivo";
+  const hasLandscapeVideo = hasDesktopGallery || project.slug === "foundpeers";
   const jsonLd = projectJsonLd(project);
   const architectureItems = getFactualArchitecture(project);
   const relatedPosts = getPublishedPosts().filter((post) =>
@@ -478,7 +478,7 @@ export default async function ProjectProfilePage({
   ];
 
   if (project.heroVideo) {
-    renderedSections.push({ id: "demo-video", label: "App Demo" });
+    renderedSections.push({ id: "demo-video", label: "Video Demo" });
   }
 
   renderedSections.push(
@@ -493,9 +493,6 @@ export default async function ProjectProfilePage({
 
   if (project.features.length > 0) {
     renderedSections.push({ id: "key-product-flows", label: "Key Product Flows" });
-    if (hasGenericEngineeringDecisions) {
-      renderedSections.push({ id: "engineering-decisions", label: "Engineering Decisions" });
-    }
   }
 
   if (project.challenges && project.challenges.length > 0) {
@@ -522,18 +519,13 @@ export default async function ProjectProfilePage({
       project.features.length > 0
     ) {
       insertAfterId = "key-product-flows";
-    } else if (
-      narrative.placement === "after-engineering-decisions" &&
-      hasGenericEngineeringDecisions
-    ) {
-      insertAfterId = "engineering-decisions";
     } else if (narrative.placement === "after-engineering-decisions") {
       insertAfterId = "key-product-flows";
     } else if (narrative.placement === "before-gallery") {
       if (project.challenges && project.challenges.length > 0) {
         insertAfterId = "challenges";
       } else if (project.features.length > 0) {
-        insertAfterId = "engineering-decisions";
+        insertAfterId = "key-product-flows";
       } else if (architectureItems.length > 0) {
         insertAfterId = "architecture";
       }
@@ -622,11 +614,7 @@ export default async function ProjectProfilePage({
                   </span>
                   <span className="text-[var(--text-tertiary)]">•</span>
                   <span className="text-xs font-semibold text-[var(--accent)]">
-                    {project.slug === "luxenail"
-                      ? "Full-Stack Product Engineering"
-                      : project.slug === "noxivo"
-                      ? "Full-stack / Platform Engineering"
-                      : "Full-Stack & Automation"}
+                    {project.snapshot?.role ?? "Full-stack development"}
                   </span>
                 </div>
                 <h1 className="text-h1">{project.title}</h1>
@@ -670,23 +658,27 @@ export default async function ProjectProfilePage({
                 <div className="modern-card rounded-[var(--radius-xl)] p-6 md:p-10 text-center">
                   <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent-dim)] px-3.5 py-1.5 rounded-full mb-4">
                     <PlayCircle className="w-4 h-4" aria-hidden="true" />
-                    {project.slug === "foundpeers" ? "4K Product Walkthrough" : "Full HD Video Walkthrough"}
+                    Video demo
                   </div>
                   <h2 id="demo-video-heading" className="text-h2 mb-3">
-                    {project.slug === "foundpeers" ? "The Working iOS MVP" : "Live Mobile App Demo"}
+                    {hasLandscapeVideo ? `See ${project.title} in use` : "Mobile app demo"}
                   </h2>
                   <p className="text-sm text-[var(--text-secondary)] max-w-xl mx-auto mb-8">
                     {project.slug === "foundpeers"
-                      ? "Watch the current founder journey—from profile creation and nearby discovery to connections, events, and account controls—recorded from the iOS simulator with disclosed sample data."
-                      : "Watch the full app navigation and interactive founder flow recorded directly from the iOS simulator."}
+                      ? "A short clip of the app: the welcome screen, a founder profile and a connection request. People shown are sample profiles."
+                      : hasLandscapeVideo
+                        ? "A short recording of the live website, without sound."
+                        : "A recording of the app running in the iOS simulator."}
                   </p>
-                  <div className={`relative mx-auto w-full overflow-hidden border border-[var(--glass-border-bright)] bg-black shadow-2xl ${project.slug === "foundpeers" ? "max-w-5xl aspect-video rounded-[var(--radius-xl)]" : "max-w-xs sm:max-w-sm md:max-w-md aspect-[9/19.5] rounded-[2.5rem] border-[6px] border-[#22232e]"}`}>
+                  <div className={`relative mx-auto w-full overflow-hidden border border-[var(--glass-border-bright)] bg-black shadow-2xl ${hasLandscapeVideo ? `max-w-5xl ${project.slug === "foundpeers" ? "aspect-video" : "aspect-[16/10]"} rounded-[var(--radius-xl)]` : "max-w-xs sm:max-w-sm md:max-w-md aspect-[9/19.5] rounded-[2.5rem] border-[6px] border-[#22232e]"}`}>
                     <video
                       src={project.heroVideo}
                       poster={project.heroImage}
-                      preload="metadata"
+                      preload="none"
+                      muted
                       playsInline
                       controls
+                      aria-label={`${project.title} video demo`}
                       className="w-full h-full object-cover bg-black"
                     />
                   </div>
@@ -710,27 +702,9 @@ export default async function ProjectProfilePage({
                     </p>
                   </div>
                 </div>
-                <p className="text-body-large text-[var(--text-primary)] mb-8">
-                  {project.slug === "luxe-spa" &&
-                    "A reusable white-label booking and business-management platform with client-specific deployments, scheduling, protected staff operations, localization, and provider integration boundaries."}
-                  {project.slug === "anlingo" &&
-                    "An AI writing product, built by me with AI coding agents, spanning a web editor, Express API, usage-limited subscription billing, and a Flutter companion in development. Grammar checks race several AI providers and fall back to a rule-based check."}
-                  {project.slug === "chaktech" &&
-                    "Built a multi-tenant commerce platform for Tunisia with instant hostname tenant resolution, zero-FOUC server theming, cash-on-delivery checkout, and Payload CMS back-office."}
-                  {project.slug === "noxivo" &&
-                    "Owned or directly contributed across the platform architecture, dashboard, workflow engine, tenant model, inbox, integrations, deployment documentation, and acceptance evidence represented in repository history."}
-                  {project.slug === "luxenail" &&
-                    "A live Luxe Nail Spa implementation of a reusable white-label booking platform, spanning the customer booking experience, scheduling/backend architecture, protected business-management foundations, localization, and deployment foundations."}
-                  {project.slug === "adaptifit" &&
-                    "Implemented the supplied UI/UX as a Flutter app, then built the FastAPI backend, pose detection with Google ML Kit, and the AI workflows behind personalized plans, progress, and AI coach flows."}
-                  {project.slug !== "luxe-spa" &&
-                    project.slug !== "luxenail" &&
-                    project.slug !== "anlingo" &&
-                    project.slug !== "chaktech" &&
-                    project.slug !== "noxivo" &&
-                    project.slug !== "adaptifit" &&
-                    `Engineered a high-performance system for ${project.title}, delivering reliable ${project.category.toLowerCase()} capabilities strictly backed by clean code and robust software architecture.`}
-                </p>
+                {project.scope && (
+                  <p className="text-body-large text-[var(--text-primary)] mb-8">{project.scope}</p>
+                )}
 
                 <div className="grid md:grid-cols-2 gap-4">
                   {project.features.slice(0, 4).map((feat) => (
@@ -923,34 +897,6 @@ export default async function ProjectProfilePage({
             )}
 
             {renderNarrativeSlot("after-key-product-flows")}
-
-            {/* Section 7: Engineering Decisions */}
-            {hasGenericEngineeringDecisions && (
-              <section id="engineering-decisions" className="scroll-mt-32" aria-labelledby="decisions-heading">
-                <h2 id="decisions-heading" className="mb-8 text-h2">
-                  Engineering Decisions & Trade-offs
-                </h2>
-                <div className="grid md:grid-cols-2 gap-6">
-                  {project.features.map((feat) => (
-                    <div
-                      key={feat.title}
-                      className="modern-card rounded-[var(--radius-xl)] p-6 flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent)] uppercase tracking-wider mb-2">
-                          <Code2 className="w-4 h-4" aria-hidden="true" />
-                          Technical Decision
-                        </div>
-                        <h3 className="text-h3 mb-3">{feat.title}</h3>
-                        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                          {feat.description}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
 
             {renderNarrativeSlot("after-engineering-decisions")}
 
