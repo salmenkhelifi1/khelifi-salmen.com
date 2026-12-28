@@ -2,16 +2,13 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { ArrowRight, Send } from "lucide-react";
-import { sendGAEvent } from "@next/third-parties/google";
 import { bookingUrl } from "@/data/schema";
 import { BUDGETS, HEARD_FROM, validateContact, type ContactErrors } from "@/lib/contact";
-import {
-  trackBookCall,
+import { sendGA, trackBookCall,
   trackContactFormFailed,
   trackContactFormStarted,
   trackLeadGenerated,
-  trackOutboundLink,
-} from "@/lib/analytics";
+  trackOutboundLink, } from "@/lib/analytics";
 import { getAttribution } from "@/lib/attribution";
 import SectionContainer from "./SectionContainer";
 
@@ -74,7 +71,7 @@ export default function ContactCTA({ headingLevel: Heading = "h2" }: { headingLe
       }
       if (!response.ok || !payload.ok) throw new Error(payload.error ?? "send_failed");
 
-      sendGAEvent("event", "generate_lead", { form_id: "contact", page_path: values.source });
+      sendGA("event", "generate_lead", { form_id: "contact", page_path: values.source });
       // PRIMARY conversion: same success condition as GA4 generate_lead, no PII.
       trackLeadGenerated({ source_page: values.source, form_type: "contact", heard_from: values.heard_from });
       form.reset();

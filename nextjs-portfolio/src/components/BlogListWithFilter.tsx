@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 
 export type BlogListItem = {
@@ -9,7 +8,6 @@ export type BlogListItem = {
   title: string;
   excerpt: string;
   category: string;
-  cover?: string;
   readingTime: string;
   updated?: string;
 };
@@ -32,32 +30,22 @@ export default function BlogListWithFilter({ posts }: { posts: BlogListItem[] })
           </button>
         ))}
       </div>
-      <div className="k-cards" aria-live="polite">
-        {visible.map((post, index) => (
-          <article key={post.slug} className="k-card">
-            <Link href={`/blog/${post.slug}`} className="k-card-link">
-              {post.cover && (
-                <span className="k-card-pic">
-                  <Image
-                    src={post.cover}
-                    alt=""
-                    fill
-                    loading={index === 0 ? "eager" : "lazy"}
-                    sizes={index === 0 ? "(max-width: 1280px) 100vw, 80rem" : "(max-width: 700px) 100vw, 40rem"}
-                    className="object-cover"
-                  />
-                </span>
-              )}
-              <h2 className="text-h3">{post.title}</h2>
-              <span className="k-muted mt-2 block">{post.excerpt}</span>
+      <ul className="k-index" aria-live="polite">
+        {visible.map((post) => (
+          <li key={post.slug}>
+            <Link href={`/blog/${post.slug}`} className="k-post">
+              <span>
+                <h2 className="text-h3">{post.title}</h2>
+                <span className="k-muted mt-2 block">{post.excerpt}</span>
+              </span>
               <span className="k-card-meta">
-                {post.category}, {post.readingTime}
-                {post.updated && <>, <time dateTime={post.updated}>{formatDate(post.updated)}</time></>}
+                {post.readingTime}
+                {post.updated && <time className="block" dateTime={post.updated}>{formatDate(post.updated)}</time>}
               </span>
             </Link>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </>
   );
 }

@@ -128,8 +128,8 @@ export default async function BlogPostPage({ params }: Props) {
       <SiteHeader />
       <main id="main-content" className="k-main">
         <SectionContainer>
-          <Breadcrumbs name={title} path={`/blog/${slug}`} parent={{ name: "Blog", path: "/blog" }} jsonLd={false} />
           <article className="k-article">
+            <Breadcrumbs name={title} path={`/blog/${slug}`} parent={{ name: "Blog", path: "/blog" }} jsonLd={false} />
             <header>
               <h1 className="k-h1 k-h1-page">{title}</h1>
               <p className="k-lead">{excerpt}</p>

@@ -14,8 +14,8 @@ toc:
     label: "Developer Platform"
   - id: "operational-visibility"
     label: "Operational Visibility"
-  - id: "evidence-bounds"
-    label: "Evidence Bounds"
+  - id: "what-i-do-not-claim"
+    label: "What I Do Not Claim"
   - id: "build-log"
     label: "Build Log"
   - id: "what-is-next"
@@ -46,7 +46,7 @@ Noxivo's core operating model is explicit: Platform → Agency → Tenant / clie
 </div>
 
 <Callout variant="info" title="Why this matters">
-  Tenant scope is not treated as a visual filter. The evidence package documents the boundary continuing into authorization, persistence, background work, messaging state, and developer operations. That is the architectural basis for operating multiple client workspaces from one agency system. The tenant filter fails closed, so a request with no tenant matches nothing. The boundary has been audited internally, with cross-tenant tests, and a few items from that audit are still open, so I do not call it proven everywhere.
+  Tenant scope is not treated as a visual filter. The boundary continues into authorization, persistence, background work, messaging state, and developer operations. That is the architectural basis for operating multiple client workspaces from one agency system. The tenant filter fails closed, so a request with no tenant matches nothing. The boundary has been audited internally, with cross-tenant tests, and a few items from that audit are still open, so I do not call it proven everywhere.
 </Callout>
 
 ## Durable workflow execution
@@ -105,7 +105,7 @@ The inbox is database-first. Conversation and message records remain the source 
 
 ## Developer platform
 
-The dashboard is paired with a developer surface rather than treated as the only integration path. The repository evidence includes tenant-scoped public API operations, bearer or API-key authentication, plan-based rate limiting, webhook subscriptions with signed delivery and a server-side request guard, and SDK package directories for Node, Python, PHP, and Laravel. The SDKs are not published to a package registry yet. Docusaurus documentation and an n8n-oriented package or guide extend the integration story.
+The dashboard is paired with a developer surface rather than treated as the only integration path. It includes tenant-scoped public API operations, bearer or API-key authentication, plan-based rate limiting, webhook subscriptions with signed delivery and a server-side request guard, and SDK package directories for Node, Python, PHP, and Laravel. The SDKs are not published to a package registry yet. The documentation is published as its own site.
 
 <MdxArchitectureNote
   title="Integration control plane"
@@ -118,26 +118,20 @@ The dashboard is paired with a developer surface rather than treated as the only
     { name: "Documentation", tech: "Docusaurus 3", role: "API, WhatsApp, webhook, rate-limit, SDK, and integration guidance is published as a distinct app surface.", type: "ui" },
   ]}
 >
-  The supplied API-management screenshot shows the administrative surface without exposing an active secret. The integrations screenshot is treated as a setup/control-plane view, not as proof that every provider connection is live.
+  Agencies manage keys and connections from the dashboard. Not every provider connection is live yet.
 </MdxArchitectureNote>
 
 ## Operational visibility
 
-The dashboard includes analytics, service and integration settings, team management, and API administration. The supplied analytics capture is a runtime/demo snapshot that demonstrates the interface and available categories; its visible values are not presented here as product-wide adoption, performance, or business-result metrics.
+The dashboard includes analytics, service and integration settings, team management, and API administration. The analytics screenshot shows demo data.
 
 <Callout variant="success" title="Control plane, not just a message screen">
-  The visual evidence shows a product organized around operating the system: workspace context, access management, developer credentials, integrations, analytics, and settings sit alongside the messaging and automation surfaces.
+  The product is organized around running the system: workspace context, access management, developer credentials, integrations, analytics, and settings sit alongside the messaging and automation surfaces.
 </Callout>
 
-## Evidence bounds
+## What I do not claim
 
-<TechnicalNote title="Historical repository acceptance evidence" codeRef="snapshot-qualified">
-  The supplied evidence package records historical acceptance totals for the workflow-engine, dashboard, Node SDK, database, and focused workflow-engine route and analytics suites. Those records are useful proof that substantial verification work existed on the referenced snapshot, but they are not current test totals for this dirty portfolio checkout and they are not a claim about production health.
-</TechnicalNote>
-
-<Callout variant="warning" title="Claims deliberately excluded">
-  No customer count, revenue, adoption, conversion lift, uptime, throughput, response-time improvement, current production-health statement, security certification, independent audit, exactly-once guarantee, or sole-authorship claim is made here without direct evidence.
-</Callout>
+Noxivo has no customers yet, so this page shows no customer numbers, revenue, uptime or speed results. The figures visible in the screenshots are demo data.
 
 ## Build Log
 

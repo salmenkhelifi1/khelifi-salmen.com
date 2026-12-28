@@ -1,141 +1,77 @@
 ---
-title: "WordPress vs Custom Websites: A Deep Dive into Architecture, Performance, and Scalability"
+title: "WordPress or a Custom Website: How to Decide"
 slug: "wordpress-vs-custom-website"
-excerpt: "An architectural and technical comparison between WordPress and custom-built websites to help you choose the right stack for your next project."
+excerpt: "When WordPress is the right choice, when a custom build pays off, and the questions that settle it."
 status: "published"
-updatedAt: "2026-07-23"
-category: "Web Development"
-tags: ["Architecture", "Performance", "React", "Next.js"]
-featured: false
-cover: "/images/blog/wordpress-vs-custom-website/cover.png"
-coverAlt: "WordPress vs Custom Websites: A Deep Dive into Architecture, Performance, and Scalability cover illustration"
-author: "Salmen Khelifi"
-seoTitle: "WordPress vs Custom Websites: Technical Comparison"
-seoDescription: "An in-depth technical analysis comparing WordPress architectures against modern custom web stacks like Next.js, focusing on performance, scalability, and security."
 publishedAt: "2026-07-23"
+updatedAt: "2026-12-28"
+category: "Web Development"
+tags: ["WordPress", "Next.js", "websites"]
+featured: false
+author: "Salmen Khelifi"
+seoTitle: "WordPress vs Custom Website: How to Choose in 2026"
+seoDescription: "WordPress or a custom website? Compare cost, speed, security and upkeep, see when each one fits, and answer five questions before you pay for either."
 canonicalUrl: "https://www.khelifi-salmen.com/blog/wordpress-vs-custom-website"
-relatedCaseStudies: []
+relatedCaseStudies: ["chaktech", "auto-bar", "hti-ecommerce"]
 ---
 
-The debate between using a Content Management System (CMS) like WordPress versus building a custom website from scratch (or using a modern framework like Next.js or React) is one of the most enduring discussions in web development. While business owners often look at this through the lens of cost and time-to-market, as engineers, we need to evaluate the underlying architecture, performance characteristics, and long-term scalability of both approaches. 
+Choose WordPress when your site is mostly pages and articles, your team wants to edit them alone, and existing plugins already do what you need. Choose a custom website when the site has to do something specific: live stock, bookings, accounts, or rules that no plugin covers cleanly.
 
-In this deep dive, we'll strip away the marketing jargon and look at the technical trade-offs between traditional LAMP-stack CMS architectures and modern decoupled or custom solutions.
+I have built both. [HTI.tn](/projects/hti-ecommerce) is a WooCommerce store. [ChakTech](/projects/chaktech) started on WooCommerce and moved to a custom platform. Neither choice was wrong for its moment.
 
-## The Architectural Divide
+## The short comparison
 
-### The Monolithic Nature of WordPress
+- **First version:** WordPress is faster to start. A custom site needs more work before the first page is live.
+- **Editing:** WordPress gives your team an editor on day one. A custom site needs an admin or a content system, planned from the start.
+- **Special features:** with WordPress you look for a plugin. With a custom site you build exactly what you need, and you maintain it.
+- **Speed:** both can be fast. WordPress gets slower with every heavy theme and plugin. A custom site ships only what you put in it.
+- **Upkeep:** WordPress needs regular updates of the core, the theme and every plugin. A custom site needs updates too, but there are fewer moving parts from strangers.
+- **Finding help:** many people know WordPress. A custom site needs a developer who knows the framework, so documentation matters.
 
-WordPress, at its core, is a monolithic application built on the LAMP stack (Linux, Apache, MySQL, PHP). When a request hits a standard WordPress server, the following roughly happens:
+## When WordPress is the better choice
 
-1. The web server routes the request to PHP.
-2. PHP executes the WordPress core, which parses the request.
-3. Multiple database queries are fired to retrieve options, post content, metadata, and user information.
-4. The active theme and plugins execute their hooks and filters.
-5. HTML is generated server-side and sent back to the client.
+- You publish articles, pages and photos, and that is most of the site.
+- You need it soon, and a good theme is close to what you want.
+- You sell a normal catalog and WooCommerce covers your payment and delivery rules.
+- Someone on your team already knows the editor.
 
-<TechnicalNote>
-While caching plugins (like WP Rocket or W3 Total Cache) can intercept this process and serve static HTML, the underlying architecture remains fundamentally monolithic. Any dynamic request (e.g., an authenticated user, a search query, an e-commerce cart) bypasses this cache and triggers the full PHP/MySQL lifecycle.
-</TechnicalNote>
+WordPress runs [37.6% of all websites](https://w3techs.com/technologies/details/cm-wordpress), according to W3Techs in December 2026. That is a practical advantage: there is documentation, hosting and help everywhere.
 
-This monolithic design is brilliant for its intended purpose: enabling non-technical users to build and manage content without touching code. The plugin ecosystem relies on this monolithic nature, injecting code via the Hooks API (Actions and Filters) to modify behavior at runtime.
+## When a custom website is the better choice
 
-### The Decoupled Custom Approach
+- The content comes from data, not from pages. A car dealer needs one record per car, not one page typed by hand. That is how [Auto-Bar](/projects/auto-bar) works.
+- Two people can want the same thing at the same moment, such as a time slot or the last item in stock.
+- You need several languages with their own addresses, including right to left.
+- You have already stacked plugins to imitate one feature, and each update breaks something.
 
-A modern custom website, often built with frameworks like Next.js, Remix, or SvelteKit, generally adopts a decoupled or headless architecture. 
+## Is a custom website faster?
 
-1. **The Frontend**: A JavaScript framework consumes APIs and renders the UI.
-2. **The Backend / APIs**: Microservices, serverless functions, or a dedicated backend (Node.js, Go, Python) handles business logic.
-3. **The Data Layer**: Content might live in a headless CMS (Sanity, Contentful), while application data lives in a specialized database (PostgreSQL, MongoDB).
+Not automatically. Google measures real visitors with three numbers called [Core Web Vitals](https://web.dev/articles/vitals): the main content should appear within 2.5 seconds, the page should react within 200 milliseconds, and the layout should not jump. A simple WordPress site on good hosting can pass. A custom site full of trackers and large images can fail.
 
-<Callout title="The Headless Shift">
-The industry trend towards "Headless WordPress" attempts to bridge these two worlds. It uses WordPress strictly as a backend via the WP-REST API or WPGraphQL, while a framework like Next.js handles the frontend. This offers the familiar WP authoring experience with the performance benefits of a modern frontend.
-</Callout>
+The difference is control. On a custom site you decide what is sent to the phone. On WordPress, each plugin can add its own scripts to every page.
 
-## Performance Implications
+## Is WordPress insecure?
 
-When evaluating performance, we must look at Time to First Byte (TTFB), Largest Contentful Paint (LCP), and Interaction to Next Paint (INP).
+The risk is mostly in what surrounds it: old plugins, abandoned themes and weak passwords. If nobody updates the site, that is the real problem. A custom site has its own risks, because nobody but your developer is looking for the bugs. Ask who applies updates, and how often, in both cases.
 
-### WordPress Performance Bottlenecks
+## Is there a middle way?
 
-Out-of-the-box WordPress is reasonably fast. However, "vanilla" WordPress is rarely used. The average site runs 20+ plugins and a heavy theme (often bundled with page builders like Elementor or WPBakery).
+Yes. You can keep WordPress for editing and build the public site separately, which is called headless WordPress. You then run two systems instead of one. It makes sense when editors love WordPress and the public site needs features a theme cannot give. For a small site it is usually too much.
 
-This leads to several performance issues:
-- **Database Bloat**: The `wp_options` and `wp_postmeta` tables often become massive due to poor plugin data management. Autoloaded options can severely degrade TTFB.
-- **Asset Overload**: Plugins enqueue their own CSS and JS files globally, regardless of whether the current page needs them. This destroys LCP and INP scores.
-- **Render-Blocking Scripts**: The traditional enqueueing system makes it difficult to implement modern strategies like lazy-loading, module/nomodule scripts, or granular code splitting without heavy manual intervention.
+## Five questions that settle it
 
-### The Custom Web Advantage
+1. What should a visitor be able to do, beyond reading and sending a form?
+2. Does the information change every day, and where does it live now?
+3. Who will edit the site, and what do they already know?
+4. Which plugin would do the special part, and is it still maintained?
+5. Who will update the site next year?
 
-Modern frameworks are built with web performance as a first-class citizen. Next.js, for example, provides:
+If the answers to 1 and 2 are "nothing special" and "rarely", take WordPress and spend the money on good photos and text.
 
-- **Static Site Generation (SSG)**: Pages are compiled to static HTML/JSON at build time, resulting in near-instant TTFB from a CDN.
-- **Incremental Static Regeneration (ISR)**: The ability to update static pages in the background without a full rebuild.
-- **Automatic Code Splitting**: The browser only downloads the JavaScript necessary for the current page.
-- **Image Optimization**: Built-in components automatically resize, compress, and serve modern image formats (WebP/AVIF).
+## What moving from WordPress really involves
 
-<TechnicalNote>
-In a custom Next.js application, you control exactly what JavaScript is shipped to the client. If you don't import a library on a specific route, it isn't included in that route's bundle. This granular control is nearly impossible to achieve in a traditional WordPress environment where plugins hook into `wp_head` globally.
-</TechnicalNote>
+The hard part is not the design. It is the data and the addresses. When ChakTech left WooCommerce, the old catalog had to be imported, compared and checked for missing prices before the domain moved. Old page addresses must redirect to the new ones, and Google advises keeping those redirects for [at least a year](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes).
 
-## Scalability and Security
+## Next step
 
-### Scaling WordPress
-
-Scaling WordPress horizontally (adding more servers) is notoriously difficult. Because of its reliance on the local filesystem for uploads (`wp-content/uploads`) and plugin updates, moving to a multi-server setup requires complex configurations:
-
-1. Abstracting the filesystem (e.g., using S3 for media).
-2. Implementing a centralized object cache (Redis or Memcached) to reduce database load.
-3. Setting up database replication (Master-Slave architecture) for read-heavy workloads.
-
-Furthermore, WordPress powers over 40% of the web, making it the most targeted platform for automated attacks. While the core is generally secure, the vast ecosystem of third-party plugins is a continuous attack vector.
-
-### Scaling Custom Stacks
-
-Custom applications, particularly those deployed on modern platforms like Vercel, Netlify, or AWS (via serverless architectures), scale almost effortlessly.
-
-- **Stateless by Default**: Modern frontends are stateless. You can spin up 10 or 10,000 edge functions to handle traffic spikes without worrying about state synchronization.
-- **Reduced Attack Surface**: A static frontend generated from a headless CMS has no database exposed to the public internet and no PHP scripts executing on the server. There is no `wp-admin` to brute force.
-
-<Callout title="Security Posture">
-By decoupling the backend from the frontend, custom architectures inherently adhere to the principle of least privilege. The public-facing site only has read access to the APIs it needs, drastically reducing the blast radius of any potential vulnerability.
-</Callout>
-
-## Development Experience and Maintenance
-
-### The WordPress Ecosystem
-
-WordPress thrives on its ecosystem. If you need a contact form, an SEO tool, or a caching layer, there is a plugin for it. However, this convenience comes at the cost of technical debt. Updating WordPress core, themes, and plugins is a continuous chore that often results in breaking changes due to conflicts between third-party code.
-
-The developer experience (DX) in legacy WordPress involves FTP, modifying `functions.php`, and dealing with the idiosyncrasies of the loop. Modern tools like WP-CLI and Roots Bedrock have improved this, but it remains a 20-year-old architecture.
-
-### The Custom DX
-
-Building a custom application requires more upfront engineering. There is no "install plugin" button for complex features; they must be built or integrated via third-party APIs (e.g., Stripe for payments, SendGrid for emails).
-
-However, the developer experience is significantly better. You get:
-- Full type safety (if using TypeScript).
-- Component-driven architecture (React, Vue).
-- Version control for *everything* (no database-driven configurations).
-- Automated CI/CD pipelines.
-
-## Making the Choice
-
-The decision between WordPress and a custom build shouldn't be dogmatic. 
-
-**Choose WordPress if:**
-- You are building a standard blog, portfolio, or brochure site.
-- Budget and time-to-market are the primary constraints.
-- You have a team heavily trained in the WordPress authoring experience.
-- You heavily rely on specific niche plugins (like WooCommerce or advanced LMS systems) where building a custom equivalent would cost hundreds of thousands of dollars.
-
-**Choose a Custom Stack (Next.js/React) if:**
-- Performance and Core Web Vitals are critical to your business (e.g., high-traffic e-commerce).
-- You are building a web application with complex user flows, not just a content site.
-- Security and compliance requirements dictate a reduced attack surface.
-- You need absolute control over the architecture, user experience, and scalability.
-
-<TechnicalNote>
-Ultimately, the right choice depends on the specific requirements of the project. As engineers, our job is not to push our preferred technology stack, but to evaluate the constraints of the business and design an architecture that delivers the most value.
-</TechnicalNote>
-
-The web has moved beyond the simple dichotomy of "use a CMS" or "code it from scratch." With the rise of Headless architectures, we now have the flexibility to combine the best of both worlds: the authoring experience of legacy CMS platforms with the performance and scalability of modern frontend frameworks.
+Send me your current site and one sentence about what it cannot do today. I will tell you whether a repair, WordPress or a custom build makes sense. You can also read about my [web app work](/saas-developer), my [online store work](/ecommerce-developer) or [how pricing works](/pricing).

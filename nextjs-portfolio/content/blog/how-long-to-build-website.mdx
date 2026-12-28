@@ -1,74 +1,72 @@
 ---
-title: "How Long Does It Actually Take to Build a Website in 2026?"
+title: "How Long Does It Take to Build a Website?"
 slug: "how-long-to-build-website"
-excerpt: "A deep dive into the engineering lifecycle of modern web development, exploring timeline estimations from MVP to enterprise scale."
+excerpt: "What the time is spent on, what usually causes delays, and how to get a date you can trust."
 status: "published"
-updatedAt: "2026-07-23"
-category: "Web Development"
-tags: ["engineering", "project-management", "web-architecture"]
-featured: false
-cover: "/images/blog/how-long-to-build-website/cover.png"
-coverAlt: "How Long Does It Actually Take to Build a Website in 2026? cover illustration"
-author: "Salmen Khelifi"
-seoTitle: "Website Development Timeline: Engineering Estimation Guide"
-seoDescription: "An in-depth technical analysis of web development timelines, covering frontend frameworks, backend architecture, and CI/CD pipelines."
 publishedAt: "2026-07-23"
+updatedAt: "2026-12-28"
+category: "Web Development"
+tags: ["planning", "websites", "project management"]
+featured: false
+author: "Salmen Khelifi"
+seoTitle: "How Long Does It Take to Build a Website? Real Factors"
+seoDescription: "What decides how long a website takes, which steps can run at the same time, what usually causes delays, and how to get a date you can rely on."
 canonicalUrl: "https://www.khelifi-salmen.com/blog/how-long-to-build-website"
-relatedCaseStudies: []
+relatedCaseStudies: ["fiducia-servizi", "chaktech"]
 ---
 
-The question "how long does it take to build a website" is the software engineering equivalent of asking "how long is a piece of string." The answer depends entirely on the architectural complexity, scalability requirements, and the integration ecosystem required by the business. In this deep dive, we will break down the timeline across various tiers of web applications, moving from monolithic CMS solutions to globally distributed Jamstack architectures.
+A website takes as long as its slowest decision. The code is rarely what holds a small site back. Missing text, late photos and features added halfway are. For anything with bookings, payments or accounts, the testing takes real time too.
 
-## The Evolution of the Web Development Lifecycle
+Be careful with any number given before someone has seen your content and your list of functions. Here is how to estimate it properly.
 
-Historically, web development followed a linear path: design, PSD to HTML, backend integration, and deployment. Today, the modern web requires a nuanced approach, involving decoupled frontends, microservices, headless CMS platforms, and rigorous edge deployments. 
+## The steps, and who is waiting for whom
 
-<Callout title="The Fallacy of the Weekend Project">
-While templates and no-code builders promise a weekend turnaround, true enterprise-grade applications require extensive planning. Things like core web vitals optimization, hydration strategies, and distributed caching are not trivial tasks that can be rushed.
-</Callout>
+1. **Scope.** Which pages, which functions, what is left out. You decide, the developer asks.
+2. **Content.** Text, photos, prices, legal pages. This is usually your job.
+3. **Design.** Structure first, then look. It goes faster with real text than with placeholder text.
+4. **Build.** Pages, then functions, in parts you can open and test.
+5. **Connections.** Payments, email, calendar, maps. Some providers check your business before they activate the account.
+6. **Testing.** Phones, forms, languages, slow connections, wrong input.
+7. **Launch.** Domain, redirects, analytics, search engines.
 
-### Tier 1: The Headless Marketing Site (2-4 Weeks)
-When moving away from traditional WordPress, a modern marketing site typically relies on Next.js or Astro, paired with a headless CMS (Sanity, Contentful). 
-- **Setup & Infrastructure (3 days)**: Defining the monorepo structure, configuring ESLint/Prettier, and setting up the CI/CD pipeline (e.g., GitHub Actions to Vercel/Netlify).
-- **Component Architecture (1.5 weeks)**: Building accessible, reusable UI components using Tailwind CSS and Radix UI.
-- **CMS Integration (1 week)**: Defining schemas, fetching data via GraphQL or GROQ, and handling ISR (Incremental Static Regeneration).
-- **QA & Optimization (3 days)**: Lighthouse auditing and resolving hydration mismatches.
+Steps 2 and 3 can run together, and so can 4 and 5. Step 1 cannot be skipped. You only move it to the most expensive moment.
 
-<TechnicalNote>
-Using Next.js App Router with React Server Components (RSC) drastically reduces client-side JavaScript bundles but increases the architectural complexity during the data-fetching phase. Developers must carefully balance Server and Client components.
-</TechnicalNote>
+## What makes the biggest difference
 
-### Tier 2: The E-Commerce Platform (6-12 Weeks)
-E-commerce requires transactional integrity. The timeline elongates significantly due to the necessity of secure payment gateways, inventory management, and personalized rendering.
-- **Data Modeling (1 week)**: Establishing PostgreSQL schemas and Prisma ORM for product catalogs and user carts.
-- **Frontend State Management (2 weeks)**: Implementing complex state handling (Zustand or Redux) for carts that must persist across sessions.
-- **Payment & Third-Party APIs (2-3 weeks)**: Stripe integration, tax calculation APIs, and shipping webhooks require robust error handling, idempotency keys, and retry mechanisms.
-- **Security & Testing (2 weeks)**: Cypress end-to-end testing, Jest unit tests, and OWASP vulnerability scans.
+- **Kinds of pages, not number of pages.** Twenty articles share one layout. A home page, a product page and a checkout are three.
+- **Anything with money or time slots.** A booking system must handle two people picking the same time. A shop must handle a payment that succeeds while the page is closed. This is where testing takes long, and should.
+- **Moving from an old site.** Products, images and addresses must be compared and redirected.
+- **Languages.** Each one is translated, checked and tested.
 
-### Tier 3: The Custom SaaS Web Application (3-6 Months)
-Building a Software-as-a-Service product is an engineering marathon. The architecture often involves multi-tenant databases, real-time WebSockets, and complex authorization matrices.
+## What usually causes delays
 
-<Callout title="Multi-Tenancy Considerations">
-Implementing Row-Level Security (RLS) in PostgreSQL or managing separate schemas per tenant adds at least 2 weeks of engineering overhead to ensure data isolation.
-</Callout>
+- Text and photos arrive after the design is finished.
+- Nobody is named as the person who decides.
+- A payment or messaging account waits for approval.
+- A "small addition" changes how the data is stored.
+- The old site has no backup and nobody has the passwords.
 
-- **Authentication & RBAC (2-3 weeks)**: OAuth2, JWTs, and fine-grained Role-Based Access Control (RBAC) often utilizing services like Auth0 or Clerk.
-- **Core Microservices (6-8 weeks)**: Writing robust Go or Node.js backend services, establishing gRPC or REST communication, and setting up message brokers (Kafka/RabbitMQ).
-- **Frontend Real-Time Capabilities (3-4 weeks)**: Implementing WebSockets or Server-Sent Events (SSE) for live dashboards, requiring complex React query invalidation strategies.
-- **Infrastructure as Code (2 weeks)**: Terraform or Pulumi configurations to provision AWS/GCP resources across multiple environments.
+## How to get a date you can trust
 
-## The Hidden Time Sinks
+Ask for dates per milestone, not one date for the end. A useful plan says what you can open and test at each step, and what the developer needs from you before it. If one milestone slips, you see it early.
 
-When estimating a project, several critical factors are frequently overlooked by inexperienced teams:
+Ask these questions:
 
-1. **Accessibility (a11y)**: Re-engineering a component to meet WCAG 2.1 AA compliance retroactively is painful. Implementing ARIA attributes and keyboard navigation from day one adds 15% to UI development time but prevents legal liability and broadens the user base.
-2. **Performance Budgets**: Achieving a First Contentful Paint (FCP) under 1.5 seconds requires image optimization (WebP/AVIF), edge caching, and bundle splitting. 
-3. **Technical Debt from Dependencies**: Chasing the latest framework alpha version leads to instability. Version locking and dependency auditing (Dependabot) consume regular maintenance hours.
+1. What do you need from me, and by when?
+2. What will I be able to test first?
+3. Which part are you least sure about?
+4. What happens to the date if I add something?
 
-<TechnicalNote>
-For global applications, edge computing introduces eventual consistency challenges. When deploying Next.js middleware or Cloudflare Workers, developers must account for replication lag in edge databases like Turso or DynamoDB Global Tables, which inherently adds complexity and time to the testing phase.
-</TechnicalNote>
+An honest answer to the third question is worth more than a short promise.
 
-## Conclusion
+## How to launch sooner
 
-The timeline to build a website is directly proportional to its functional requirements and non-functional guarantees (scalability, security, performance). A robust technical foundation takes time, but in the realm of software engineering, moving slowly in the architecture phase is the secret to moving rapidly during the iteration phase.
+Cut functions, not testing. A shop can open with one payment method. A booking site can open with one service. The part I would never cut is what happens when something fails. On [FoundPeers eSIM](/projects/foundpeers-esim), a failed delivery puts the money back in the customer's wallet automatically.
+
+## After the launch
+
+Search engines need time. After a move with new addresses, Google says a medium-sized site can take [a few weeks or more](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) to show the new pages, and that visibility may move around meanwhile. Do not launch the day before your busiest week.
+
+## Next step
+
+Use the [free 12-question checklist](/checklist) to define the first version. It was written for apps, and it works for websites too. Then [tell me about your project](/contact), and I will put dates on the milestones in a written proposal.

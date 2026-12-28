@@ -87,7 +87,7 @@ export default function AboutPage() {
               {testimonials.slice(0, 3).map((item) => (
                 <figure key={item.quote}>
                   <blockquote>&ldquo;{item.quote}&rdquo;</blockquote>
-                  <figcaption className="k-muted">{item.author}. {item.work}.</figcaption>
+                  <figcaption className="k-muted">{item.author} {item.work}.</figcaption>
                 </figure>
               ))}
             </div>

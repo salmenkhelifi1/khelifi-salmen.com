@@ -15,15 +15,16 @@ const description =
 export const metadata = pageMetadata({ title, description, path: "/blog" });
 
 export default function BlogIndexPage() {
-  const posts = getIndexablePublishedPosts().map(({ frontmatter, readingTime, slug }) => ({
+  const posts = getIndexablePublishedPosts()
+    .map(({ frontmatter, readingTime, slug }) => ({
     slug,
     title: frontmatter.title,
     excerpt: frontmatter.excerpt,
     category: frontmatter.category,
-    cover: frontmatter.cover,
     readingTime: readingTime.text,
     updated: frontmatter.updatedAt ?? frontmatter.publishedAt,
-  }));
+  }))
+    .sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? ""));
 
   return (
     <>

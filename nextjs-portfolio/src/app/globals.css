@@ -1981,8 +1981,6 @@ div[id*="cal-modal"],
   .k-split { gap: 3rem; grid-template-columns: 4fr 8fr; }
   .k-steps { grid-template-columns: repeat(4, 1fr); }
   .k-me { gap: 4rem; grid-template-columns: 4fr 8fr; }
-  .k-card:first-child { grid-column: 1 / -1; }
-  .k-card:first-child .k-card-pic { aspect-ratio: 21 / 9; }
 }
 
 @media (max-width: 480px) {
@@ -2032,6 +2030,7 @@ div[id*="cal-modal"],
 
 /* Case study */
 .k-project-top {
+  align-items: start;
   display: grid;
   gap: 2.5rem;
   margin-top: 1rem;
@@ -2146,7 +2145,7 @@ div[id*="cal-modal"],
 }
 
 @media (min-width: 900px) {
-  .k-project-top { align-items: end; gap: 4rem; grid-template-columns: 7fr 5fr; }
+  .k-project-top { gap: 4rem; grid-template-columns: 7fr 5fr; }
 }
 
 @media (min-width: 1024px) {
@@ -2154,8 +2153,19 @@ div[id*="cal-modal"],
 }
 
 /* Articles */
-.k-card-link { display: block; }
-.k-card-link:hover .text-h3 { color: var(--accent); }
+.k-post {
+  border-top: 1px solid var(--border-active);
+  display: grid;
+  gap: 0.5rem 3rem;
+  padding-block: 1.75rem;
+}
+
+.k-post:hover .text-h3 { color: var(--accent); }
+
+@media (min-width: 700px) {
+  .k-post { grid-template-columns: 1fr 9rem; }
+  .k-post .k-card-meta { margin-top: 0.25rem; text-align: right; }
+}
 
 .k-card-meta {
   color: var(--text-tertiary);

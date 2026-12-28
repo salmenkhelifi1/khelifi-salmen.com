@@ -1,0 +1,83 @@
+---
+title: "Your App Developer Is Gone: How to Hand the App to Someone New"
+slug: "take-over-app-from-another-developer"
+excerpt: "What to collect, what to check first, and how to decide between repairing the app and starting again."
+status: "published"
+publishedAt: "2026-12-28"
+updatedAt: "2026-12-28"
+category: "Mobile Development"
+tags: ["app rescue", "handover", "mobile apps"]
+featured: false
+author: "Salmen Khelifi"
+seoTitle: "App Developer Gone? How to Hand Your App to a New One"
+seoDescription: "How to move an app to a new developer: which accounts, keys and code to collect, what to check in the first week, and when to repair or rebuild."
+canonicalUrl: "https://www.khelifi-salmen.com/blog/take-over-app-from-another-developer"
+relatedCaseStudies: ["adaptifit", "foundpeers"]
+---
+
+If your developer has left, secure four things before you hire anyone: the source code, the App Store and Google Play accounts, the server and database, and the signing keys. With those, another developer can continue. Without them, part of the app may have to be made again.
+
+Do this while you can still reach the previous developer. Be polite and specific. A short list gets answered more often than an angry email.
+
+## What to collect
+
+### The code
+
+- Access to the repository, with its history, not only a zip file.
+- The branch or version that matches the app in the stores.
+- Any notes on how to run it.
+
+### The store accounts
+
+If the app was published from the developer's account, ask for a transfer to yours. Apple describes this as an [app transfer](https://developer.apple.com/help/app-store-connect/transfer-an-app/overview-of-app-transfer): the app stays available and keeps its reviews and ratings. The app has to meet Apple's criteria first, so read them before you plan a date.
+
+### The signing keys
+
+Android apps are signed with a key. If the app uses Play App Signing, Google holds the main key and a lost upload key [can be reset](https://support.google.com/googleplay/android-developer/answer/9842756). If the developer managed the signing key alone and lost it, it cannot be reset. Ask this question early, because it decides whether you can update the existing Android app.
+
+### The server and the data
+
+- Hosting, database and file storage, with an owner login.
+- A fresh backup, and proof that it opens.
+- The domain and its settings.
+
+### The outside services
+
+Payments, email, SMS, maps, notifications, analytics, AI providers. List each one, who pays for it and which account it belongs to.
+
+## Change the passwords in the right order
+
+First get your own owner access everywhere. Then have a backup. Then remove old access and replace keys, one service at a time, while someone checks that the app still works. If you change everything on the first evening, you can take your own app offline.
+
+## What a new developer should check in the first week
+
+1. Does the project build on a clean computer?
+2. Does that build match the version people use?
+3. Which libraries are too old for the current store rules?
+4. Are there passwords or keys written in the code?
+5. Who can read which data? Can one user open another user's records?
+6. What do the crash reports say?
+7. Are there tests, and do they pass?
+
+Ask for the answers in writing. You should get a short list: safe, risky, broken.
+
+## Repair or rebuild?
+
+Repair is usually right when the app builds, people use it and the problems are in specific places. You keep what works and fix the risky parts first.
+
+Rebuilding deserves a look when nobody can build the current version, the main framework is no longer supported, or the way data is stored blocks what the business needs now. Even then, a rebuild in parts is safer than replacing everything at once.
+
+Be careful with a developer who proposes a rewrite before opening the code. I start by reading, running and measuring. If a repair is enough, I say so.
+
+## How to avoid this next time
+
+- Every account in your company's name, with the developer invited.
+- The code in your own repository from the first day.
+- A short page explaining how to run and release the app.
+- A handover written into the contract, not promised in a chat.
+
+The guide on [choosing a freelance developer](/blog/choose-reliable-freelance-developer) covers the rest.
+
+## Next step
+
+Send me what you have, even if it is only the store link and a zip file. I will tell you what is missing and what I would check first. You can read more about [mobile app development](/mobile-app-developer) or [send a message](/contact).

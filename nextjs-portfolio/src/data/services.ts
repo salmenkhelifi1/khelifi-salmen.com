@@ -89,7 +89,7 @@ export const services: Service[] = [
           "Yes. I first read the code, run it, and tell you what is solid and what is risky. Then we decide together whether to fix it or replace parts of it. I do not start with a rewrite.",
       },
     ],
-    guides: ["questions-to-answer-before-hiring-a-mobile-app-developer", "flutter-or-react-native-how-to-choose"],
+    guides: ["publish-app-app-store-google-play", "take-over-app-from-another-developer", "questions-to-answer-before-hiring-a-mobile-app-developer", "flutter-or-react-native-how-to-choose"],
     related: ["saas-developer", "api-integration-developer"],
   },
   {

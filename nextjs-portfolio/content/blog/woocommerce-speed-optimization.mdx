@@ -3,23 +3,21 @@ title: "Advanced WooCommerce Speed Optimization: A Technical Deep Dive"
 slug: "woocommerce-speed-optimization"
 excerpt: "Uncover the advanced, highly technical strategies required to optimize WooCommerce for sub-second load times and flawless Core Web Vitals."
 status: "published"
-updatedAt: "2026-07-23"
-category: "Performance"
+updatedAt: "2026-12-28"
+category: "E-commerce"
 tags: ["woocommerce", "performance", "ecommerce", "php"]
 featured: false
-cover: "/images/blog/woocommerce-speed-optimization/cover.png"
-coverAlt: "Advanced WooCommerce Speed Optimization: A Technical Deep Dive cover illustration"
 author: "Salmen Khelifi"
 seoTitle: "Advanced WooCommerce Speed Optimization Guide"
 seoDescription: "Learn highly technical strategies for WooCommerce speed optimization. Master Redis object caching, database query tuning, and headless architecture."
 publishedAt: "2026-07-23"
 canonicalUrl: "https://www.khelifi-salmen.com/blog/woocommerce-speed-optimization"
-relatedCaseStudies: []
+relatedCaseStudies: ["chaktech", "hti-ecommerce"]
 ---
 
 WooCommerce is an incredibly powerful and flexible e-commerce platform powering millions of stores. However, its flexibility comes at a cost: out-of-the-box, it is notoriously resource-intensive. For high-traffic stores with extensive product catalogs, a standard shared hosting environment and basic caching plugins are fundamentally inadequate.
 
-In e-commerce, latency correlates directly with lost revenue. Amazon famously found that every 100ms of latency costs them 1% in sales. To achieve sub-second load times and pass Core Web Vitals with flying colors, we must delve deep into the server architecture, database optimization, and PHP execution.
+A slow shop loses patient customers first and impatient ones immediately. To pass Core Web Vitals, look at the server, the database and the PHP execution before you touch the theme.
 
 This is an advanced technical guide to WooCommerce speed optimization.
 
@@ -42,7 +40,7 @@ Every time WordPress loads, it queries the `wp_options` table for rows where `au
 WooCommerce stores order data and product attributes in `wp_postmeta`. High order volume leads to a bloated table, causing slow queries.
 
 <TechnicalNote>
-Implementing **High-Performance Order Storage (HPOS)** (formerly Custom Order Tables) is absolutely critical. HPOS moves order data out of the generic postmeta structure into dedicated, flat tables designed for e-commerce, resulting in up to 5x faster order creation and read times. Ensure all custom code and plugins are HPOS compatible.
+Implementing **High-Performance Order Storage (HPOS)** (formerly Custom Order Tables) is absolutely critical. HPOS moves order data out of the generic postmeta structure into dedicated, flat tables designed for e-commerce so an order no longer has to be put together from many metadata rows. It is on by default for shops created with WooCommerce 8.2 or later, and [older shops have to switch it on](https://woocommerce.com/document/high-performance-order-storage/). Ensure all custom code and plugins are HPOS compatible.
 </TechnicalNote>
 
 ### Database Indexes
@@ -106,6 +104,10 @@ A **Headless WooCommerce** architecture utilizes WordPress solely as an API (Gra
 <Callout title="Why Headless?">
 Headless architecture allows you to statically generate the product catalog while dynamically fetching cart and pricing data client-side. This results in instant page loads, massive scalability, and superior Core Web Vitals, effectively solving WooCommerce's frontend performance issues permanently.
 </Callout>
+
+## Need help with a slow shop?
+
+See how I work on [online stores](/ecommerce-developer), or read how [ChakTech moved away from WooCommerce](/projects/chaktech).
 
 ## Conclusion
 

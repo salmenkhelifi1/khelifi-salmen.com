@@ -1,6 +1,24 @@
 import posthog from "posthog-js";
-import { sendGAEvent } from "@next/third-parties/google";
 import { getChannel } from "@/lib/attribution";
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+  }
+}
+
+/**
+ * Queue one gtag() call. Analytics.tsx creates the queue on the production
+ * host and loads the Google script later, so calls made before that are kept.
+ */
+export function sendGA(...args: unknown[]) {
+  if (typeof window === "undefined" || !window.dataLayer) return;
+  // gtag.js only understands the arguments object, not an array.
+  (function push() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
+  } as (...values: unknown[]) => void)(...args);
+}
 
 /**
  * Single source of truth for custom conversion events.
@@ -191,7 +209,7 @@ export function trackOutboundLink(params: {
 /**
  * GA4 mirror for lead-magnet events. GA4 only receives page views and
  * generate_lead today, so these events also go to GA4 (no PII, flat strings).
- * sendGAEvent is a no-op when GA is not loaded (internal hosts).
+ * No-op when GA is not set up (internal hosts).
  */
 function safeGA(event: string, properties: Record<string, string | undefined>) {
   try {
@@ -200,7 +218,7 @@ function safeGA(event: string, properties: Record<string, string | undefined>) {
     for (const [k, v] of Object.entries(properties)) {
       if (v) clean[k] = v;
     }
-    sendGAEvent("event", event, clean);
+    sendGA("event", event, clean);
   } catch {
     // Analytics must never break UX.
   }

@@ -196,9 +196,7 @@ export function articleJsonLd(post: BlogPost) {
         name: "Salmen Khelifi",
         url: authorProfileUrl,
       },
-      image: post.frontmatter.cover
-        ? `${siteUrl}${post.frontmatter.cover}`
-        : socialImage.url,
+      image: `${siteUrl}/og/blog/${post.slug}`,
       keywords: post.frontmatter.tags.join(", "),
       articleSection: post.frontmatter.category,
     },

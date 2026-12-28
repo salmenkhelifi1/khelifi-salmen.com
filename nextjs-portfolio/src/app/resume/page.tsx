@@ -71,7 +71,7 @@ const projectBullets: Record<string, string[]> = {
   luxenail: [
     "Delivered a branded Luxe Nail Spa client implementation on top of a reusable white-label booking platform.",
     "Built the customer-facing catalog, specialist-aware live availability, responsive booking request flow, and scheduling/backend foundations.",
-    "Implemented protected business-management, localization, queued worker, and deployment foundation paths without claiming unverified production integrations or outcomes.",
+    "Added the protected admin, translations, background jobs and the deployment setup.",
   ],
   chaktech: [
     "Designed a multi-tenant resolver system using Next.js 16, React 19, and PostgreSQL to load custom themes/settings dynamically.",
@@ -326,7 +326,7 @@ export default function ResumePage() {
                   href={linkedinUrl}
                   destinationType="linkedin"
                   placement="resume"
-                  className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+                  className="print-link underline hover:text-[var(--text-primary)]"
                 >
                   LinkedIn
                 </OutboundLink>
@@ -335,7 +335,7 @@ export default function ResumePage() {
                   href={githubUrl}
                   destinationType="github"
                   placement="resume"
-                  className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+                  className="print-link underline hover:text-[var(--text-primary)]"
                 >
                   GitHub
                 </OutboundLink>
@@ -344,7 +344,7 @@ export default function ResumePage() {
                   href={upworkUrl}
                   destinationType="upwork"
                   placement="resume"
-                  className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+                  className="print-link underline hover:text-[var(--text-primary)]"
                 >
                   Upwork
                 </OutboundLink>
@@ -353,7 +353,7 @@ export default function ResumePage() {
                   href={freelancerUrl}
                   destinationType="freelancer"
                   placement="resume"
-                  className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+                  className="print-link underline hover:text-[var(--text-primary)]"
                 >
                   Freelancer.com (4.9/5, 9 reviews)
                 </OutboundLink>
@@ -386,14 +386,14 @@ export default function ResumePage() {
             <Briefcase className="w-5 h-5 text-[var(--accent)] no-print" /> Professional Summary
           </h2>
           <p className="text-[var(--text-secondary)] leading-relaxed print-text-secondary">
-            Full-stack developer with 5+ years building SaaS products, web applications, API integrations, and business automation. I own delivery across architecture, backend, frontend, integrations, and deployment, with particular experience in multi-tenant platforms and operational automation. I maintain a{" "}
+            Mobile and web app developer. I build iOS and Android apps, SaaS products, online stores and booking systems, from the interface to the backend and the deployment, and I automate repetitive work with AI. Clients rate me{" "}
             <a
               href={freelancerUrl}
               target="_blank"
               rel="noreferrer"
-              className="print-link inline-flex min-h-11 items-center underline hover:text-[var(--text-primary)]"
+              className="print-link underline hover:text-[var(--text-primary)]"
             >
-              4.9/5 rating across 9 reviews on Freelancer.com
+              4.9 out of 5 on Freelancer.com, from 9 reviews
             </a>
             .
           </p>
@@ -518,7 +518,7 @@ export default function ResumePage() {
                   {featuredReview.author}
                 </span>
                 <span className="text-[var(--text-tertiary)] print-text-muted">
-                  {featuredReview.projectTitle}
+                  {featuredReview.work}
                 </span>
               </footer>
             </blockquote>
