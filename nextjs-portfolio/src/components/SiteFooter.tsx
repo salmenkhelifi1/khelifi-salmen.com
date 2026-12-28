@@ -77,6 +77,9 @@ export default function SiteFooter({ showNewsletter = true }: { showNewsletter?:
             <Link href="/guides/ai-code-security-prompt-pack" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
               7-prompt security audit pack
             </Link>
+            <Link href="/guides/ai-coding-setup" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
+              AI coding setup guide
+            </Link>
             <Link href="/resources" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
               All free resources
             </Link>

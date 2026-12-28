@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowUpRight, FileText, Mail, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Bot, FileText, Mail, ShieldCheck } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -28,6 +28,14 @@ const resources = [
     detail: "Seven prompts to audit AI-generated code before it ships to production.",
     href: "/guides/ai-code-security-prompt-pack",
     label: "Open the pack",
+    external: false,
+  },
+  {
+    icon: Bot,
+    name: "My AI coding setup, in 7 steps",
+    detail: "How I ship features with Claude Code and Codex, with every template to copy.",
+    href: "/guides/ai-coding-setup",
+    label: "Open the guide",
     external: false,
   },
   {

@@ -117,6 +117,7 @@ const routes = [
   { route: "/checklist", file: "checklist.html" },
   { route: "/resources", file: "resources.html" },
   { route: "/guides/ai-code-security-prompt-pack", file: "guides/ai-code-security-prompt-pack.html" },
+  { route: "/guides/ai-coding-setup", file: "guides/ai-coding-setup.html" },
   ...serviceSlugs.flatMap((slug) => [
     { route: `/${slug}`, file: `${slug}.html`, jsonLd: "Service", breadcrumb: true },
   ]),

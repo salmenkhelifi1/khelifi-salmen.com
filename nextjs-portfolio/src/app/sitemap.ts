@@ -19,8 +19,9 @@ const pages: [path: string, updated?: string][] = [
   ["/resume", "2026-12-28"],
   ["/blog", "2026-12-28"],
   ["/checklist"],
-  ["/resources"],
+  ["/resources", "2026-12-28"],
   ["/guides/ai-code-security-prompt-pack"],
+  ["/guides/ai-coding-setup", "2026-12-28"],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
