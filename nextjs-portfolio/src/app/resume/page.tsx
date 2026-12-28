@@ -457,7 +457,7 @@ export default function ResumePage() {
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2 gap-1">
               <div>
                 <h3 className="text-lg font-bold text-[var(--text-primary)] print-text-primary">Base Développement</h3>
-                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">CMS Developer</p>
+                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">General Resources Officer</p>
               </div>
               <p className="text-sm text-[var(--text-secondary)] print-text-secondary whitespace-nowrap">August 2021 – April 2022</p>
             </div>
