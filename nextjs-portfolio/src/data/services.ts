@@ -144,7 +144,7 @@ export const services: Service[] = [
           "If a ready-made tool covers most of what you need, use it. Custom work makes sense when the workflow is what makes your business different, or when you pay for several tools that do not talk to each other.",
       },
     ],
-    guides: ["when-to-use-custom-web-app", "wordpress-vs-custom-website", "nextjs-project-structure-solo-developer-scale"],
+    guides: ["wordpress-vs-custom-website"],
     related: ["mobile-app-developer", "booking-system-developer", "ecommerce-developer"],
   },
   {
@@ -204,7 +204,7 @@ export const services: Service[] = [
           "Yes. Repairs are a common start: sign-in errors with Google, webhooks that arrive twice, or a flow that fails silently. I find the cause first and then tell you whether a repair or a small rebuild is cheaper.",
       },
     ],
-    guides: ["business-processes-to-automate", "vibe-coding-isnt-the-problem-shipping-unverified-ai-code"],
+    guides: ["vibe-coding-isnt-the-problem-shipping-unverified-ai-code"],
     related: ["api-integration-developer", "saas-developer"],
     review: 0,
   },
@@ -260,7 +260,7 @@ export const services: Service[] = [
       },
       { question: "How much does a booking system cost?", answer: costAnswer },
     ],
-    guides: ["when-to-use-custom-web-app", "website-losing-customers"],
+    guides: ["website-losing-customers"],
     related: ["saas-developer", "ecommerce-developer", "mobile-app-developer"],
   },
   {
@@ -315,7 +315,7 @@ export const services: Service[] = [
       },
       { question: "How much does a custom online store cost?", answer: costAnswer },
     ],
-    guides: ["woocommerce-speed-optimization", "wordpress-vs-custom-website", "building-tunisia-payment-system-flouci-stripe-integration", "arabic-e-commerce-seo-my-playbook"],
+    guides: ["woocommerce-speed-optimization", "wordpress-vs-custom-website", "building-tunisia-payment-system-flouci-stripe-integration"],
     related: ["saas-developer", "booking-system-developer", "ai-automation-developer"],
   },
   {

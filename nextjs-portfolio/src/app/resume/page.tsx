@@ -445,7 +445,7 @@ export default function ResumePage() {
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2 gap-1">
               <div>
                 <h3 className="text-lg font-bold text-[var(--text-primary)] print-text-primary">DIGITRENDS</h3>
-                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">Backend / Full-Stack Developer · Tunis</p>
+                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">Backend / Full-Stack Developer</p>
               </div>
               <p className="text-sm text-[var(--text-secondary)] print-text-secondary whitespace-nowrap">February 2024 – February 2025</p>
             </div>
@@ -457,7 +457,7 @@ export default function ResumePage() {
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-2 gap-1">
               <div>
                 <h3 className="text-lg font-bold text-[var(--text-primary)] print-text-primary">Base Développement</h3>
-                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">CMS Developer · Tunis</p>
+                <p className="text-sm text-[var(--text-secondary)] print-text-secondary">CMS Developer</p>
               </div>
               <p className="text-sm text-[var(--text-secondary)] print-text-secondary whitespace-nowrap">August 2021 – April 2022</p>
             </div>

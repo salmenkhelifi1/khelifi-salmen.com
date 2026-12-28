@@ -107,7 +107,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/n8n-vs-zapier-vs-make",
-        destination: "/blog/business-processes-to-automate",
+        destination: "/ai-automation-developer",
         permanent: true,
       },
       {
