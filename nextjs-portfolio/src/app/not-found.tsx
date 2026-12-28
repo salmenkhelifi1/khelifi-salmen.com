@@ -1,40 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import {
-  bookingUrl,
-  siteUrl,
-  socialImage,
-  twitterImage,
-} from "@/data/schema";
+import { bookingUrl, siteUrl } from "@/data/schema";
+import { pageMetadata } from "@/lib/seo";
 
 const title = "Page Not Found | Salmen Khelifi Developer Portfolio";
 const description =
   "The requested portfolio page is unavailable or may have moved. Return home, browse Salmen Khelifi’s project case studies, or use the listed contact options.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: `${siteUrl}/404` },
-  robots: { index: false, follow: true },
-  openGraph: {
-    title,
-    description,
-    url: `${siteUrl}/404`,
-    type: "website",
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [twitterImage],
-  },
-};
+export const metadata = pageMetadata({ title, description, path: "/404", canonical: `${siteUrl}/404`, index: false });
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[var(--bg-page)] px-6 py-24 text-[var(--text-primary)]">
+    <main id="main-content" className="flex min-h-screen items-center justify-center bg-[var(--bg-page)] px-6 py-24 text-[var(--text-primary)]">
       <section className="mx-auto max-w-2xl text-center">
         <p className="mb-6 text-caption text-[var(--accent)]">404</p>
         <h1 className="mb-6 text-h1">This page is not available.</h1>

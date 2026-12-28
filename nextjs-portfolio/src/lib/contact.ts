@@ -8,6 +8,16 @@ export const BUDGETS = [
   "Not sure yet",
 ] as const;
 
+export const HEARD_FROM = [
+  "Google or another search engine",
+  "ChatGPT, Claude, Perplexity or another AI",
+  "Freelancer, Upwork or Fiverr",
+  "LinkedIn",
+  "X, Threads or Instagram",
+  "Someone recommended you",
+  "Somewhere else",
+] as const;
+
 // Strip control characters (keeping tab/newline) so nothing odd reaches the
 // email headers or body, then trim.
 function clean(value: unknown) {
@@ -70,6 +80,8 @@ export const contactSchema = z.object({
   budget: text(60).optional().default(""),
   timeline: text(120).optional().default(""),
   source: text(200).optional().default(""),
+  // One of a fixed list. An unknown value is dropped, never a reason to reject.
+  heard_from: z.enum(HEARD_FROM).or(z.literal("")).catch("").default(""),
   // Honeypot: real visitors never fill this in.
   website: text(200).optional().default(""),
   attribution: attributionSchema.optional().default({
@@ -116,13 +128,14 @@ function attributionLines(a: ContactInput["attribution"]) {
 export function buildEmail(data: ContactInput, when = new Date()) {
   const line = (label: string, value: string) => `${label}: ${value || "Not specified"}`;
   return {
-    subject: `Portfolio enquiry — ${data.name}`.replace(/[\r\n]+/g, " "),
+    subject: `Portfolio enquiry: ${data.name}`.replace(/[\r\n]+/g, " "),
     text: [
       line("Name", data.name),
       line("Email", data.email),
       line("Company / website", data.company),
       line("Budget", data.budget),
       line("Timeline", data.timeline),
+      line("Heard about me", data.heard_from),
       line("Source page", data.source),
       line("Received", when.toISOString()),
       "",

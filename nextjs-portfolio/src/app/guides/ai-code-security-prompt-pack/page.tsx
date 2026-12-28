@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
@@ -8,32 +8,12 @@ import SubstackEmbed from "@/components/SubstackEmbed";
 import CopyPromptButton from "@/components/CopyPromptButton";
 import TrackedDownloadLink from "@/components/TrackedDownloadLink";
 import { promptStages } from "@/data/security-prompt-pack";
-import { siteUrl, socialImage, twitterImage } from "@/data/schema";
 
 const title = "The 7-Prompt Security Audit Pack for AI-Generated Code";
 const description =
   "Seven prompts that make Claude, ChatGPT or Codex produce evidence instead of reassurance when you audit AI-generated code before production.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: {
-    canonical: "/guides/ai-code-security-prompt-pack",
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${siteUrl}/guides/ai-code-security-prompt-pack`,
-    type: "article",
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [twitterImage],
-  },
-};
+export const metadata = pageMetadata({ title, description, path: "/guides/ai-code-security-prompt-pack" });
 
 export default function SecurityPromptPackPage() {
   return (

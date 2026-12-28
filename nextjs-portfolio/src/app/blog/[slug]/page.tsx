@@ -1,53 +1,45 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import ClosingBand from "@/components/ClosingBand";
 import SectionContainer from "@/components/SectionContainer";
-import { getPublishedPosts, getPostBySlug } from "@/lib/content/blog";
-import {
-  articleJsonLd,
-  siteUrl,
-  socialImage as defaultSocialImage,
-  twitterImage,
-} from "@/data/schema";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import { getProject, type Project } from "@/data/projects";
-import { createSeoDescription, createSeoTitle } from "@/lib/seo";
+import { articleJsonLd, siteUrl } from "@/data/schema";
+import { getService, type Service } from "@/data/services";
+import { getIndexablePublishedPosts, getPostBySlug, getPublishedPosts, type BlogPost } from "@/lib/content/blog";
+import { createSeoDescription, createSeoTitle, pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-const automationTopicPattern = /\b(n8n|automation|workflow|webhook|integration)\b/i;
-const apiTopicPattern = /\b(api|apis|payment|payments|backend|stripe|webhooks?)\b/i;
+/** Service page an article leads to. First match wins. */
+const topics: [RegExp, string][] = [
+  [/\b(flutter|react native|mobile|app developer|ios|android)\b/i, "mobile-app-developer"],
+  [/\b(woocommerce|e-?commerce|store|checkout)\b/i, "ecommerce-developer"],
+  [/\b(automation|automate|workflow)\b/i, "ai-automation-developer"],
+  [/\b(apis?|payments?|backend|stripe|webhooks?)\b/i, "api-integration-developer"],
+];
 
-// Article -> relevant service page -> contact. Only for indexable posts.
-function serviceForPost(slug: string, tags: string[]) {
-  const haystack = `${slug.replace(/-/g, " ")} ${tags.join(" ")}`;
-  if (automationTopicPattern.test(haystack)) {
-    return {
-      href: "/ai-automation-developer",
-      heading: "Need a workflow automated?",
-      text: "Explore Salmen's approach to scoped, tested automation and API integration work.",
-      cta: "Explore AI automation development",
-    };
-  }
-  if (apiTopicPattern.test(haystack)) {
-    return {
-      href: "/api-integration-developer",
-      heading: "Need an API or integration built?",
-      text: "Backend APIs, webhooks and third-party integrations, built and handed over with documentation.",
-      cta: "Explore API and integration development",
-    };
-  }
-  return {
-    href: "/saas-developer",
-    heading: "Building or improving a web product?",
-    text: "Full-stack development for SaaS products, web apps and e-commerce platforms, from database to interface.",
-    cta: "Explore full-stack SaaS development",
-  };
+function serviceForPost(post: BlogPost): Service {
+  const text = `${post.slug.replace(/-/g, " ")} ${post.frontmatter.category} ${post.frontmatter.tags.join(" ")}`;
+  return getService(topics.find(([pattern]) => pattern.test(text))?.[1] ?? "saas-developer");
 }
+
+/** Up to three other articles: same service first, then the newest. */
+function relatedArticles(post: BlogPost, service: Service): BlogPost[] {
+  const others = getIndexablePublishedPosts().filter((other) => other.slug !== post.slug);
+  const same = others.filter((other) => serviceForPost(other).slug === service.slug);
+  return [...same, ...others.filter((other) => !same.includes(other))].slice(0, 3);
+}
+
+const formatDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 function firstArticleParagraph(content: string) {
   return content
@@ -94,45 +86,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     || firstArticleParagraph(post.content)
     || `An article by Salmen Khelifi about ${post.frontmatter.title}.`;
   const description = createSeoDescription(descriptionSource);
-  const url = `${siteUrl}/blog/${post.slug}`;
-  const canonicalUrl = post.frontmatter.canonicalUrl || url;
-  const socialImage = post.frontmatter.cover
-    ? {
-        url: `${siteUrl}${post.frontmatter.cover}`,
-        alt: post.frontmatter.coverAlt,
-      }
-    : defaultSocialImage;
-  const postTwitterImage = post.frontmatter.cover
-    ? socialImage
-    : twitterImage;
-
-  return {
-    title: { absolute: title },
+  const { publishedAt, updatedAt, author, canonicalUrl, coverAlt, indexable } = post.frontmatter;
+  return pageMetadata({
+    title,
     description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      type: "article",
-      publishedTime: post.frontmatter.publishedAt,
-      modifiedTime: post.frontmatter.updatedAt || post.frontmatter.publishedAt,
-      authors: [post.frontmatter.author],
-      images: [socialImage],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [postTwitterImage],
-    },
-    robots: {
-      index: post.frontmatter.indexable,
-      follow: true,
-    },
-  };
+    path: `/blog/${post.slug}`,
+    canonical: canonicalUrl || `${siteUrl}/blog/${post.slug}`,
+    image: { url: `${siteUrl}/og/blog/${post.slug}`, alt: coverAlt ?? post.frontmatter.title, width: 1200, height: 630 },
+    article: { publishedTime: publishedAt, modifiedTime: updatedAt || publishedAt, authors: [author] },
+    index: indexable,
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -155,150 +118,68 @@ export default async function BlogPostPage({ params }: Props) {
   const relatedProjects = post.frontmatter.relatedCaseStudies
     .map(getProject)
     .filter((project): project is Project => Boolean(project));
-  const service = post.frontmatter.indexable
-    ? serviceForPost(slug, post.frontmatter.tags)
-    : null;
+  const service = serviceForPost(post);
+  const related = relatedArticles(post, service);
+  const { title, excerpt, cover, coverAlt, author, publishedAt, updatedAt } = post.frontmatter;
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <SiteHeader backHref="/blog" backLabel="Back to Blog" />
-      <main id="main-content" className="min-h-screen pt-32 pb-24">
-        <article>
-          <SectionContainer className="max-w-4xl">
-            {/* Header / Meta */}
-            <div className="mb-10 text-center">
-              <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-[var(--text-tertiary)] mb-4">
-                <span className="font-semibold text-[var(--accent)]">
-                  {post.frontmatter.category}
-                </span>
-                <span>•</span>
-                <span>
-                  By{" "}
-                  <Link href="/resume" className="font-semibold hover:text-[var(--text-primary)]">
-                    {post.frontmatter.author}
-                  </Link>
-                </span>
-                <span>•</span>
-                <span>{post.readingTime.text}</span>
-                {post.frontmatter.publishedAt && (
-                  <>
-                    <span>•</span>
-                    <time dateTime={post.frontmatter.publishedAt}>
-                      {new Date(post.frontmatter.publishedAt).toLocaleDateString("en-US", {
-                        month: "long",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
-                    </time>
-                  </>
-                )}
-                {post.frontmatter.updatedAt &&
-                  post.frontmatter.updatedAt !== post.frontmatter.publishedAt && (
-                    <>
-                      <span>•</span>
-                      <span>
-                        Updated{" "}
-                        <time dateTime={post.frontmatter.updatedAt}>
-                          {new Date(post.frontmatter.updatedAt).toLocaleDateString("en-US", {
-                            month: "long",
-                            day: "numeric",
-                            year: "numeric",
-                          })}
-                        </time>
-                      </span>
-                    </>
-                  )}
-              </div>
-              <h1 className="text-h1 text-[var(--text-primary)] mb-6 tracking-tight">
-                {post.frontmatter.title}
-              </h1>
-              <p className="text-body-large text-[var(--text-secondary)] max-w-2xl mx-auto mb-8">
-                {post.frontmatter.excerpt}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <SiteHeader />
+      <main id="main-content" className="k-main">
+        <SectionContainer>
+          <Breadcrumbs name={title} path={`/blog/${slug}`} parent={{ name: "Blog", path: "/blog" }} jsonLd={false} />
+          <article className="k-article">
+            <header>
+              <h1 className="k-h1 k-h1-page">{title}</h1>
+              <p className="k-lead">{excerpt}</p>
+              <p className="k-byline">
+                By <Link className="k-inline" href="/about">{author}</Link>
+                {publishedAt && <>, published <time dateTime={publishedAt}>{formatDate(publishedAt)}</time></>}
+                {updatedAt && updatedAt !== publishedAt && <>, updated <time dateTime={updatedAt}>{formatDate(updatedAt)}</time></>}
+                . {post.readingTime.text}.
               </p>
-              {post.frontmatter.tags.length > 0 && (
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  {post.frontmatter.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="tech-badge text-xs"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Optional Cover Image */}
-            {post.frontmatter.cover && (
-              <div className="mb-10 max-w-2xl mx-auto overflow-hidden rounded-2xl border border-[var(--glass-border)] shadow-md">
-                <Image
-                  src={post.frontmatter.cover}
-                  alt={post.frontmatter.coverAlt || post.frontmatter.title}
-                  width={1200}
-                  height={630}
-                  sizes="(min-width: 768px) 672px, calc(100vw - 3rem)"
-                  className="w-full h-auto rounded-2xl block"
-                  priority
-                />
+            </header>
+            {cover && (
+              <div className="k-shot k-article-cover">
+                <Image src={cover} alt={coverAlt || title} fill priority sizes="(max-width: 900px) 100vw, 52rem" className="object-cover" />
               </div>
             )}
-
-            {/* Article Content */}
-            <div className="glass-panel p-8 md:p-12 blog-article-content">
+            <div className="blog-article-content k-article-body">
               <MDXContent />
             </div>
-            {service && (
-              <aside
-                className="modern-card mt-12 rounded-[var(--radius-lg)] p-6"
-                aria-labelledby="article-service-heading"
-              >
-                <h2 id="article-service-heading" className="text-h2 mb-3">
-                  {service.heading}
-                </h2>
-                <p className="text-body-regular text-[var(--text-secondary)]">{service.text}</p>
-                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <Link
-                    href={service.href}
-                    className="inline-flex min-h-11 items-center font-semibold text-[var(--accent)] hover:underline"
-                  >
-                    {service.cta} →
-                  </Link>
-                  <Link
-                    href="/#contact"
-                    className="inline-flex min-h-11 items-center font-semibold text-[var(--accent)] hover:underline"
-                  >
-                    Send me the problem →
-                  </Link>
-                </div>
-              </aside>
-            )}
-            {relatedProjects.length > 0 && (
-              <aside className="mt-12" aria-labelledby="related-case-studies-heading">
-                <h2 id="related-case-studies-heading" className="text-h2 mb-6">
-                  Related Case Studies
-                </h2>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {relatedProjects.map((project) => (
-                    <Link
-                      key={project.slug}
-                      href={`/projects/${project.slug}`}
-                      className="modern-card flex min-h-11 items-center justify-between rounded-[var(--radius-lg)] p-5 font-semibold hover:border-[var(--border-active)]"
-                    >
-                      {project.title}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  ))}
-                </div>
-              </aside>
-            )}
-          </SectionContainer>
-        </article>
+          </article>
+
+          <div className="k-article">
+            <section className="k-section" aria-labelledby="article-service-heading">
+              <h2 id="article-service-heading" className="k-h2">Need this done for you?</h2>
+              <p className="k-lead">{service.description}</p>
+              <div className="k-actions">
+                <Link href={`/${service.slug}`} className="cta-button cta-secondary">
+                  {service.name} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </section>
+
+            <section className="k-section" aria-labelledby="related-heading">
+              <h2 id="related-heading" className="k-h2 mb-6">Read next</h2>
+              <ul className="k-links">
+                {related.map((other) => (
+                  <li key={other.slug}>
+                    <Link href={`/blog/${other.slug}`}>{other.frontmatter.title} <ArrowRight aria-hidden="true" /></Link>
+                  </li>
+                ))}
+                {relatedProjects.map((project) => (
+                  <li key={project.slug}>
+                    <Link href={`/projects/${project.slug}`}>Case study: {project.title} <ArrowRight aria-hidden="true" /></Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </SectionContainer>
       </main>
+      <ClosingBand placement="blog_post" />
       <SiteFooter />
     </>
   );

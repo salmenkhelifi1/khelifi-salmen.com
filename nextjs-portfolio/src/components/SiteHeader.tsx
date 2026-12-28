@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Menu, X, createLucideIcon } from "lucide-react";
 import { githubUrl } from "@/data/schema";
-import { navLinks } from "@/data/homepage";
+import { navLinks } from "@/data/nav";
 import { FORCE_DARK_MODE } from "@/lib/theme";
 import { trackCta, trackOutboundLink } from "@/lib/analytics";
 import ThemeSwitcher from "@/components/theme/theme-switcher";
@@ -31,7 +31,7 @@ export default function SiteHeader({ backHref, backLabel }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const contactHref = pathname === "/" ? "#contact" : "/#contact";
+  const contactHref = pathname === "/" ? "#contact" : "/contact";
 
   useEffect(() => {
     if (isMenuOpen) {

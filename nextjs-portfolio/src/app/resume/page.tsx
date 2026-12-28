@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   ArrowUpRight,
   Download,
@@ -20,40 +20,19 @@ import {
   githubUrl,
   linkedinUrl,
   siteUrl,
-  socialImage,
-  twitterImage,
   upworkUrl,
 } from "@/data/schema";
 import SiteHeader from "@/components/SiteHeader";
 import { BookCallLink, OutboundLink, ProjectCardLink, ResumeLink } from "@/components/TrackedCta";
 
-const title = "Resume — Mobile & Web App Developer | AI Automation";
+const title = "Résumé: Salmen Khelifi, Mobile & Web App Developer";
 const description =
-  "Review Salmen Khelifi’s mobile and web developer resume, with Flutter, React Native, Next.js, Node.js, AI automation, and selected projects.";
+  "Review Salmen Khelifi’s mobile and web developer résumé, with Flutter, React Native, Next.js, Node.js, AI automation, and selected projects.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: {
-    canonical: "/resume",
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${siteUrl}/resume`,
-    type: "website",
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [twitterImage],
-  },
-};
+export const metadata = pageMetadata({ title, description, path: "/resume" });
 
-const independentSlugs = ["anlingo", "adaptifit"];
-const clientSlugs = ["luxenail", "chaktech", "rentiora", "ai-workflow-automation"];
+const independentSlugs = ["foundpeers", "foundpeers-esim", "anlingo"];
+const clientSlugs = ["luxenail", "auto-bar", "adaptifit", "chaktech", "rentiora", "ai-workflow-automation"];
 
 const independentProjects = independentSlugs
   .map((slug) => projects.find((p) => p.slug === slug))
@@ -64,6 +43,9 @@ const clientProjects = clientSlugs
   .filter((p): p is NonNullable<typeof p> => !!p);
 
 const projectRoles: Record<string, string> = {
+  foundpeers: "Founder and developer",
+  "foundpeers-esim": "Founder and developer",
+  "auto-bar": "Full-Stack Developer",
   luxenail: "Full-Stack Developer",
   chaktech: "Full-Stack Developer",
   adaptifit: "Full-Stack & AI Developer",
@@ -73,6 +55,19 @@ const projectRoles: Record<string, string> = {
 };
 
 const projectBullets: Record<string, string[]> = {
+  foundpeers: [
+    "Designed and built an iOS app in Flutter that helps founders meet other founders nearby. In development, not yet in the App Store.",
+    "Built the Supabase backend: accounts, connection requests, data access rules and server functions.",
+  ],
+  "foundpeers-esim": [
+    "Built and launched a travel eSIM store with prepaid data plans for more than 200 destinations.",
+    "Wrote the payment, wallet and refund logic so that retries and duplicate events never charge a customer twice.",
+    "Runs on Next.js, PostgreSQL and a job queue that delivers the eSIM after payment.",
+  ],
+  "auto-bar": [
+    "Built a French and English website for a used-car dealer, with live inventory, a page for each car and visit booking.",
+    "Next.js front end with an Express and PostgreSQL API, on the same white-label platform as LuxeNail.art.",
+  ],
   luxenail: [
     "Delivered a branded Luxe Nail Spa client implementation on top of a reusable white-label booking platform.",
     "Built the customer-facing catalog, specialist-aware live availability, responsive booking request flow, and scheduling/backend foundations.",
@@ -187,8 +182,7 @@ function renderProjectEntry(project: (typeof projects)[number]) {
 export default function ResumePage() {
   const featuredReview = testimonials.find(
     (t) =>
-      t.author === "Austin L." &&
-      t.projectTitle === "n8n Automation Workflows Specialist",
+      t.featured,
   );
 
   return (
@@ -284,7 +278,7 @@ export default function ResumePage() {
       />
 
       <div className="no-print">
-        <SiteHeader backHref="/" backLabel="Back to home" />
+        <SiteHeader />
       </div>
 
       <main id="main-content" className="mx-auto max-w-4xl px-6 resume-container">

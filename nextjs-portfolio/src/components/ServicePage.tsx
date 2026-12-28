@@ -1,104 +1,146 @@
+import Image from "next/image";
 import Link from "next/link";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
-import PrimaryButton from "@/components/PrimaryButton";
-import SecondaryButton from "@/components/SecondaryButton";
+import { ArrowRight } from "lucide-react";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import ClosingBand from "@/components/ClosingBand";
+import Faq from "@/components/Faq";
 import SectionContainer from "@/components/SectionContainer";
-import { bookingUrl } from "@/data/schema";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { BookCallLink, CtaLink } from "@/components/TrackedCta";
+import WorkIndex from "@/components/WorkIndex";
+import { personId, siteUrl } from "@/data/schema";
+import { getService } from "@/data/services";
+import { testimonials } from "@/data/testimonials";
+import { getPostBySlug } from "@/lib/content/blog";
+import { pageMetadata } from "@/lib/seo";
 
-export type ServiceProof = { slug: string; name: string; summary: string };
-export type ServiceContent = {
-  eyebrow: string;
-  h1: string;
-  intro: string;
-  problems: string[];
-  builds: string[];
-  proof: ServiceProof[];
-  steps: string[];
-  related: { href: string; label: string }[];
-  jsonLd: unknown;
-};
+export function serviceMetadata(slug: string) {
+  const { title, description } = getService(slug);
+  return pageMetadata({ title, description, path: `/${slug}` });
+}
 
-export default function ServicePage({ content }: { content: ServiceContent }) {
+export default function ServicePage({ slug }: { slug: string }) {
+  const service = getService(slug);
+  const url = `${siteUrl}/${slug}`;
+  const guides = service.guides.map((guide) => getPostBySlug(guide)).filter((post) => post !== undefined);
+  const review = service.review === undefined ? undefined : testimonials[service.review];
+
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
+    <div className="min-h-screen">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(content.jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "@id": `${url}#service`,
+            name: service.name,
+            description: service.description,
+            url,
+            serviceType: service.name,
+            areaServed: "Worldwide",
+            provider: { "@id": personId },
+          }),
+        }}
       />
       <SiteHeader />
-      <main id="main-content" className="pt-32 pb-24">
-        <SectionContainer className="max-w-4xl">
-          <p className="text-caption uppercase tracking-wider text-[var(--accent)]">{content.eyebrow}</p>
-          <h1 className="mt-3 max-w-3xl text-h1">{content.h1}</h1>
-          <p className="mt-6 max-w-2xl text-body-large text-[var(--text-secondary)]">{content.intro}</p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <PrimaryButton href={bookingUrl}>Book a discovery call</PrimaryButton>
-            <SecondaryButton href="/work">View selected work</SecondaryButton>
-          </div>
-
-          <section className="mt-24 grid gap-12 border-t border-[var(--border-subtle)] pt-16 md:grid-cols-2">
+      <main id="main-content" className="k-main">
+        <SectionContainer>
+          <Breadcrumbs name={service.name} path={`/${slug}`} />
+          <section className="k-service-top">
             <div>
-              <h2 className="text-h2">Problems I solve</h2>
-              <ul className="mt-6 space-y-4 text-body-regular text-[var(--text-secondary)]">
-                {content.problems.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <h1 className="k-h1 k-h1-page">{service.h1}</h1>
+              <p className="k-lead">{service.answer}</p>
+              <div className="k-actions">
+                <CtaLink ctaName="contact_me" destination="/contact" placement="service_page" captureId="service-contact" useNextLink className="cta-button cta-primary">
+                  Tell me about your project
+                </CtaLink>
+                <BookCallLink placement="service_page" captureId="service-book-call" className="cta-button cta-secondary">
+                  Book a 30-minute call
+                </BookCallLink>
+              </div>
             </div>
-            <div>
-              <h2 className="text-h2">What I build</h2>
-              <ul className="mt-6 space-y-4 text-body-regular text-[var(--text-secondary)]">
-                {content.builds.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+            <div className="k-panel" data-tone={service.tone}>
+              <div className={service.image.frame === "phone" ? "k-phone" : "k-window"}>
+                <Image
+                  src={service.image.src}
+                  alt={service.image.alt}
+                  width={service.image.frame === "phone" ? 780 : 1280}
+                  height={service.image.frame === "phone" ? 1688 : 800}
+                  sizes={service.image.frame === "phone" ? "(max-width: 900px) 60vw, 18rem" : "(max-width: 900px) 100vw, 44rem"}
+                  loading="eager"
+                />
+              </div>
             </div>
           </section>
 
-          <section className="mt-24 border-t border-[var(--border-subtle)] pt-16">
-            <h2 className="text-h2">Proof: work I have built</h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {content.proof.map((item) => (
-                <Link
-                  key={item.slug}
-                  className="modern-card rounded-[var(--radius-xl)] p-6 hover:border-[var(--accent)]"
-                  href={`/projects/${item.slug}`}
-                >
-                  <h3 className="text-h3">{item.name}</h3>
-                  <p className="mt-3 text-body-regular text-[var(--text-secondary)]">{item.summary}</p>
-                </Link>
+          <section className="k-section k-split" aria-labelledby="problems-heading">
+            <h2 id="problems-heading" className="k-h2">When people call me</h2>
+            <ul className="k-lines">
+              {service.problems.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+
+          <section className="k-section" aria-labelledby="builds-heading">
+            <h2 id="builds-heading" className="k-h2">What I build</h2>
+            <div className="k-builds">
+              {service.builds.map((item) => (
+                <div key={item.title}>
+                  <h3 className="text-h3">{item.title}</h3>
+                  <p className="k-muted">{item.text}</p>
+                </div>
               ))}
             </div>
-            <p className="mt-6 text-body-regular text-[var(--text-secondary)]">
-              On Freelancer.com: 100% on-time and on-budget delivery. Full history in the{" "}
-              <Link className="underline underline-offset-4" href="/resume">résumé</Link>.
-            </p>
           </section>
 
-          <section className="mt-24 border-t border-[var(--border-subtle)] pt-16">
-            <h2 className="text-h2">How an engagement starts</h2>
-            <ol className="mt-6 space-y-4 text-body-regular text-[var(--text-secondary)]">
-              {content.steps.map((item, i) => (
-                <li key={item}>{i + 1}. {item}</li>
+          <section className="k-section" aria-labelledby="work-heading">
+            <h2 id="work-heading" className="k-h2">Projects you can check</h2>
+            <WorkIndex slugs={service.work} placement="service_page" />
+          </section>
+
+          {review && (
+            <figure className="k-section k-quote">
+              <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
+              <figcaption>{review.author}, Freelancer.com. {review.work}.</figcaption>
+            </figure>
+          )}
+
+          <section className="k-section" aria-labelledby="steps-heading">
+            <h2 id="steps-heading" className="k-h2">How it goes</h2>
+            <ol className="k-steps">
+              {service.steps.map((step) => (
+                <li key={step.title}>
+                  <h3 className="text-h3">{step.title}</h3>
+                  <p className="k-muted">{step.text}</p>
+                </li>
               ))}
             </ol>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <PrimaryButton href={bookingUrl}>Book a discovery call</PrimaryButton>
-              <SecondaryButton href="/#contact">Send the problem by message</SecondaryButton>
-            </div>
-            <p className="mt-8 text-body-regular text-[var(--text-secondary)]">
-              Related:{" "}
-              {content.related.map((r, i) => (
-                <span key={r.href}>
-                  {i > 0 && " · "}
-                  <Link className="underline underline-offset-4" href={r.href}>{r.label}</Link>
-                </span>
-              ))}
+            <p className="k-muted mt-8">
+              More about proposals, milestones and payment on the <Link className="k-inline" href="/pricing">pricing page</Link>.
             </p>
+          </section>
+
+          <Faq items={service.faqs} />
+
+          <section className="k-section k-split" aria-labelledby="more-heading">
+            <h2 id="more-heading" className="k-h2">Read more</h2>
+            <ul className="k-links">
+              {guides.map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/blog/${post.slug}`}>{post.frontmatter.title} <ArrowRight aria-hidden="true" /></Link>
+                </li>
+              ))}
+              {service.related.map((related) => (
+                <li key={related}>
+                  <Link href={`/${related}`}>{getService(related).name} <ArrowRight aria-hidden="true" /></Link>
+                </li>
+              ))}
+            </ul>
           </section>
         </SectionContainer>
       </main>
+      <ClosingBand placement="service_page" />
       <SiteFooter />
     </div>
   );

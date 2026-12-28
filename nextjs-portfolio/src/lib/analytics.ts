@@ -1,5 +1,6 @@
 import posthog from "posthog-js";
 import { sendGAEvent } from "@next/third-parties/google";
+import { getChannel } from "@/lib/attribution";
 
 /**
  * Single source of truth for custom conversion events.
@@ -18,8 +19,9 @@ export const ANALYTICS_EVENTS = {
   project_card_clicked: ["project_slug", "project_name", "source_page"],
   resume_opened: ["placement", "source_page"],
   contact_cta_clicked: ["placement", "source_page"],
+  ai_referral_visit: ["ai_source", "landing_page"],
   contact_form_started: ["source_page"],
-  lead_generated: ["source_page", "form_type"],
+  lead_generated: ["source_page", "form_type", "heard_from", "channel"],
   contact_form_failed: ["error_type", "status_code"],
   outbound_link_clicked: ["destination_type", "destination_domain", "placement"],
   lead_magnet_signup_attempt: ["resource", "placement", "source_page"],
@@ -81,6 +83,7 @@ export function trackCta(params: {
   const isContact =
     dest.startsWith("#contact") ||
     dest === "/#contact" ||
+    dest === "/contact" ||
     params.cta_name === "contact_me";
   safeCapture("portfolio_cta_clicked", {
     cta_name: params.cta_name,
@@ -150,10 +153,14 @@ export function trackContactFormStarted(source_page?: string) {
 export function trackLeadGenerated(params: {
   source_page?: string;
   form_type?: string;
+  /** One of the fixed HEARD_FROM options, never free text. */
+  heard_from?: string;
 }) {
   safeCapture("lead_generated", {
     source_page: sourcePage(params.source_page),
     form_type: params.form_type ?? "contact",
+    heard_from: params.heard_from || undefined,
+    channel: getChannel(),
   });
 }
 
@@ -239,4 +246,10 @@ export function trackPromptCopied(params: { stage: string; source_page?: string 
   const props = { stage: params.stage, source_page: sourcePage(params.source_page) };
   safeCapture("prompt_copied", props);
   safeGA("prompt_copied", props);
+}
+
+/** A visit that started from an AI assistant. Fires once per browser session. */
+export function trackAiReferral(params: { ai_source: string; landing_page: string }) {
+  safeCapture("ai_referral_visit", params);
+  safeGA("ai_referral_visit", params);
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, FileText } from "lucide-react";
@@ -6,32 +6,12 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SectionContainer from "@/components/SectionContainer";
 import SubstackEmbed from "@/components/SubstackEmbed";
-import { siteUrl, socialImage, twitterImage } from "@/data/schema";
 
-const title = "Free Checklist: 12 Questions Before You Hire an App Developer";
+const title = "12 Questions Before You Hire an App Developer: Checklist";
 const description =
   "A one-page checklist of 12 questions to answer before hiring an app developer. Subscribe to my newsletter and get it by email.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: {
-    canonical: "/checklist",
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${siteUrl}/checklist`,
-    type: "website",
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [twitterImage],
-  },
-};
+export const metadata = pageMetadata({ title, description, path: "/checklist" });
 
 const parts = [
   {

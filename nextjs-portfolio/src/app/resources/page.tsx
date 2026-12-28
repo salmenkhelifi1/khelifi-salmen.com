@@ -1,35 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, FileText, Mail, ShieldCheck } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SectionContainer from "@/components/SectionContainer";
-import { siteUrl, socialImage, substackUrl, twitterImage } from "@/data/schema";
+import { substackUrl } from "@/data/schema";
 
-const title = "Free Resources | Salmen Khelifi";
+const title = "Free App Checklists & Prompt Packs | Salmen Khelifi";
 const description =
   "Free checklists, prompt packs and writing from Salmen Khelifi for founders and teams shipping apps and websites.";
 
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: {
-    canonical: "/resources",
-  },
-  openGraph: {
-    title,
-    description,
-    url: `${siteUrl}/resources`,
-    type: "website",
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [twitterImage],
-  },
-};
+export const metadata = pageMetadata({ title, description, path: "/resources" });
 
 const resources = [
   {

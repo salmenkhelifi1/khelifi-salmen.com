@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
 import Callout from "@/components/mdx/Callout";
 import DecisionCard from "@/components/mdx/DecisionCard";
@@ -13,13 +14,21 @@ import TechnicalNote from "@/components/mdx/TechnicalNote";
 import CodeBlock from "@/components/mdx/CodeBlock";
 import MdxImage from "@/components/mdx/MdxImage";
 
+/** "What is next" -> "what-is-next": matches the ids used in tables of contents. */
+function headingId(children: ReactNode): string | undefined {
+  const text = (node: ReactNode): string =>
+    Array.isArray(node) ? node.map(text).join("") : typeof node === "string" || typeof node === "number" ? String(node) : "";
+  const slug = text(children).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug || undefined;
+}
+
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h1: ({ children }) => (
       <h1 className="mt-8 mb-4 text-h1 text-[var(--text-primary)]">{children}</h1>
     ),
     h2: ({ children }) => (
-      <h2 className="mt-8 mb-4 text-h2 text-[var(--text-primary)]">{children}</h2>
+      <h2 id={headingId(children)} className="mt-12 mb-4 scroll-mt-32 text-h2 text-[var(--text-primary)]">{children}</h2>
     ),
     h3: ({ children }) => (
       <h3 className="mt-6 mb-3 text-h3 text-[var(--text-primary)]">{children}</h3>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { fiverrUrl } from "@/data/schema";
-import { footerSocials, navLinks } from "@/data/homepage";
+import { footerSocials, navLinks, serviceLinks } from "@/data/nav";
 import SectionContainer from "./SectionContainer";
 import SubstackEmbed from "./SubstackEmbed";
 import { BookCallLink, OutboundLink } from "@/components/TrackedCta";
@@ -30,59 +30,46 @@ export default function SiteFooter({ showNewsletter = true }: { showNewsletter?:
             Khelifi<span className="text-[var(--accent)]">.</span>
           </Link>
           <p className="mt-3 max-w-xs text-body-regular text-[var(--text-secondary)]">
-            Mobile apps, web apps, and AI automation built for revenue-focused launches.
+            Mobile apps, web apps and AI automation, built by one developer and handed over with documentation.
           </p>
         </div>
         {showNewsletter ? <SubstackEmbed /> : null}
       </SectionContainer>
       <SectionContainer className="mt-12 grid gap-10 text-sm text-[var(--text-secondary)] md:grid-cols-4">
-        <nav aria-label="Footer quick links" className="md:col-span-2">
-          <h2 className="mb-4 text-caption text-[var(--text-tertiary)]">Quick Links</h2>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-1 md:gap-y-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                data-ph-capture={link.href === "/resume" ? "footer-resume" : undefined}
-                className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]"
-              >
+        <nav aria-label="Footer services">
+          <h2 className="mb-4 text-caption text-[var(--text-tertiary)]">Services</h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1 md:grid-cols-1 md:gap-y-2">
+            {serviceLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <Link href="/saas-developer" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
-              SaaS development
+          </div>
+        </nav>
+        <nav aria-label="Footer pages">
+          <h2 className="mb-4 text-caption text-[var(--text-tertiary)]">Pages</h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1 md:grid-cols-1 md:gap-y-2">
+            {navLinks.filter((link) => !link.href.includes("#")).map((link) => (
+              <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/resume" data-ph-capture="footer-resume" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
+              Résumé
             </Link>
-            <Link href="/api-integration-developer" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
-              API integrations
+            <Link href="/contact" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
+              Contact
             </Link>
-            <Link href="/ecommerce-developer" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
-              E-commerce development
-            </Link>
-            <Link href="/booking-system-developer" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
-              Booking systems
-            </Link>
-            <Link href="/ai-automation-developer" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
-              AI automation
-            </Link>
-            <BookCallLink
-              placement="footer"
-              captureId="footer-book-call"
-              className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)] cursor-pointer text-left font-inherit"
-            >
+            <BookCallLink placement="footer" captureId="footer-book-call" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
               Book a call
             </BookCallLink>
-            <OutboundLink
-              href={fiverrUrl}
-              destinationType="fiverr"
-              placement="footer"
-              className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]"
-            >
-              Fixed-scope services
+            <OutboundLink href={fiverrUrl} destinationType="fiverr" placement="footer" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
+              Fiverr
             </OutboundLink>
           </div>
         </nav>
         <nav aria-label="Footer free resources">
-          <h2 className="mb-4 text-caption text-[var(--text-tertiary)]">Free Resources</h2>
+          <h2 className="mb-4 text-caption text-[var(--text-tertiary)]">Free resources</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1 md:grid-cols-1 md:gap-y-2">
             <Link href="/checklist" className="inline-flex min-h-11 items-center transition-colors hover:text-[var(--text-primary)]">
               App scoping checklist

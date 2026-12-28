@@ -85,6 +85,7 @@ function hasKey(value, key) {
   return key in value || Object.values(value).some((item) => hasKey(item, key));
 }
 
+const serviceSlugs = [...read("src/data/services.ts").matchAll(/^    slug: "([^"]+)",$/gm)].map((match) => match[1]);
 const projectSlugs = [...read("src/data/projects.ts").matchAll(/^\s+slug: "([^"]+)",$/gm)]
   .map((match) => match[1]);
 
@@ -107,15 +108,18 @@ const noindexBlogPosts = publishedBlogPosts.filter((post) => !post.indexable);
 
 const routes = [
   { route: "/", file: "index.html", jsonLd: "Person" },
-  { route: "/work", file: "work.html" },
+  { route: "/work", file: "work.html", jsonLd: "CollectionPage", breadcrumb: true },
   { route: "/resume", file: "resume.html" },
-  { route: "/blog", file: "blog.html" },
-  {
-    route: "/ai-automation-developer",
-    file: "ai-automation-developer.html",
-    jsonLd: "Service",
-    breadcrumb: true,
-  },
+  { route: "/blog", file: "blog.html", jsonLd: "CollectionPage", breadcrumb: true },
+  { route: "/about", file: "about.html", jsonLd: "AboutPage", breadcrumb: true },
+  { route: "/pricing", file: "pricing.html", jsonLd: "FAQPage", breadcrumb: true },
+  { route: "/contact", file: "contact.html", breadcrumb: true },
+  { route: "/checklist", file: "checklist.html" },
+  { route: "/resources", file: "resources.html" },
+  { route: "/guides/ai-code-security-prompt-pack", file: "guides/ai-code-security-prompt-pack.html" },
+  ...serviceSlugs.flatMap((slug) => [
+    { route: `/${slug}`, file: `${slug}.html`, jsonLd: "Service", breadcrumb: true },
+  ]),
   { route: "/404", file: "_not-found.html", indexable: false },
   ...projectSlugs.map((slug) => ({
     route: `/projects/${slug}`,
@@ -135,6 +139,7 @@ const routes = [
 ];
 
 const titles = new Map();
+const inboundLinks = new Map();
 const descriptions = new Map();
 
 for (const page of routes) {
@@ -201,6 +206,31 @@ for (const page of routes) {
     errors.push(`${page.route}: absolute www twitter:image missing`);
   }
 
+  if (!meta(html, "property", "og:type") || !meta(html, "property", "og:site_name")) {
+    errors.push(`${page.route}: og:type or og:site_name missing`);
+  }
+  if (page.indexable !== false && !/<link rel="alternate" type="application\/rss\+xml"/i.test(html)) {
+    errors.push(`${page.route}: RSS link missing`);
+  }
+  const h1Count = [...html.matchAll(/<h1\b/gi)].length;
+  if (h1Count !== 1) errors.push(`${page.route}: ${h1Count} h1 elements, expected 1`);
+  if (/<h[1-6][^>]*>/.test(html)) {
+    const levels = [...html.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
+    const skip = levels.findIndex((level, index) => index > 0 && level > levels[index - 1] + 1);
+    if (skip > 0) errors.push(`${page.route}: heading level jumps from h${levels[skip - 1]} to h${levels[skip]}`);
+  }
+  // Links: same-page anchors must exist, and count links between pages.
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => decode(match[1])));
+  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/gi)) {
+    if (href.startsWith("#") && href.length > 1 && !ids.has(decode(href.slice(1)))) {
+      errors.push(`${page.route}: link to missing anchor ${href}`);
+    }
+    if (href.startsWith("/")) {
+      const target = href.split(/[?#]/)[0] || "/";
+      if (target !== page.route) inboundLinks.set(target, (inboundLinks.get(target) ?? new Set()).add(page.route));
+    }
+  }
+
   for (const image of html.matchAll(/<img\b[^>]*>/gi)) {
     if (!/\salt="[^"]*"/i.test(image[0])) {
       errors.push(`${page.route}: img without alt attribute`);
@@ -251,6 +281,20 @@ for (const page of routes) {
 
   titles.set(title, [...(titles.get(title) || []), page.route]);
   descriptions.set(description, [...(descriptions.get(description) || []), page.route]);
+}
+
+// Every page we want in search needs a plain link from another page.
+for (const page of routes) {
+  if (page.indexable !== false && page.sitemap !== false && page.route !== "/" && !inboundLinks.has(page.route)) {
+    errors.push(`${page.route}: no internal link points here`);
+  }
+}
+const knownRoutes = new Set(routes.map((page) => page.route));
+const publicFile = (target) => fs.existsSync(path.join(process.cwd(), "public", target));
+for (const [target, sources] of inboundLinks) {
+  if (!knownRoutes.has(target) && !publicFile(target)) {
+    errors.push(`broken internal link ${target} on ${[...sources].slice(0, 3).join(", ")}`);
+  }
 }
 
 for (const [title, matchingRoutes] of titles) {

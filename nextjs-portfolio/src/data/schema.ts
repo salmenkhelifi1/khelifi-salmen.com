@@ -15,33 +15,8 @@ export const upworkUrl = "https://www.upwork.com/freelancers/~01f5b8025abe71abf2
 export const authorProfileUrl = `${siteUrl}/resume`;
 export const fiverrUrl = "https://www.fiverr.com/salmenkhlifi";
 
-// Fixed-scope entry points. Slugs are legacy and do not match the current gig
-// titles, so keep both fields in sync by hand when a gig is renamed on Fiverr.
-export const fiverrGigs = [
-  {
-    title: "Automate WhatsApp and email leads into your CRM with n8n",
-    blurb: "Inbound messages routed through n8n into structured CRM records.",
-    url: `${fiverrUrl}/set-up-or-fix-n8n-workflows-zapier-and-n8n`,
-  },
-  {
-    title: "Fix Supabase auth, RLS, storage and permission denied errors",
-    blurb: "Row-level security and policy errors traced and resolved.",
-    url: `${fiverrUrl}/fix-supabase-auth-rls-storage-and-permission-denied-errors`,
-  },
-  {
-    title: "Make your Lovable, Bolt or Replit app production ready",
-    blurb: "Auth, environments, error handling and deployment hardening.",
-    url: `${fiverrUrl}/create-a-workflow-automation-service-using-n8n`,
-  },
-  {
-    title: "Fix Lovable, Bolt, Replit or Base44 AI app bugs",
-    blurb: "Debugging and repair for AI-generated codebases.",
-    url: `${fiverrUrl}/fix-lovable-bolt-replit-or-base44-ai-app-bugs`,
-  },
-] as const;
 export const personId = `${siteUrl}/#person`;
 export const websiteId = `${siteUrl}/#website`;
-export const serviceId = `${siteUrl}/#service`;
 export const socialImage = {
   url: `${siteUrl}/opengraph-image`,
   alt: "Salmen Khelifi - Mobile & Web App Developer | AI Automation",
@@ -57,13 +32,13 @@ export const siteJsonLd = [
     "@type": "Person",
     "@id": personId,
     name: "Salmen Khelifi",
-    jobTitle: "Mobile & Web App Developer | AI Automation",
+    jobTitle: "Mobile and web app developer",
     url: authorProfileUrl,
     email: "hello@khelifi-salmen.com",
     description:
       "Mobile and web app developer working remotely worldwide on iOS, Android, SaaS products, API integrations, and AI automation.",
     image: `${siteUrl}/images/salmen-khelifi-full-stack-developer-portrait.jpg`,
-    // telephone removed pending owner confirmation
+    worksFor: { "@type": "Organization", name: "Vazygo" },
     sameAs: [
       githubUrl,
       linkedinUrl,
@@ -103,28 +78,6 @@ export const siteJsonLd = [
       "@id": personId,
     },
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": serviceId,
-    name: "Salmen Khelifi",
-    url: siteUrl,
-    email: "hello@khelifi-salmen.com",
-    description:
-      "Mobile app development (Flutter, React Native), SaaS and web application development, API integrations, and AI automation for clients worldwide.",
-    areaServed: "Worldwide",
-    serviceType: [
-      "Mobile app development",
-      "Full-stack development",
-      "SaaS development",
-      "API integration",
-      "Business workflow automation",
-      "AI integration",
-    ],
-    provider: {
-      "@id": personId,
-    },
-  },
 ];
 
 export const authorProfileJsonLd = {
@@ -161,18 +114,12 @@ export function projectCreativeWorkJsonLd(project: Project) {
   const credit = project.snapshot?.team
     ? {
         contributor: {
-          "@type": "Person",
           "@id": personId,
-          name: "Salmen Khelifi",
-          url: siteUrl,
         },
       }
     : {
         author: {
-          "@type": "Person",
           "@id": personId,
-          name: "Salmen Khelifi",
-          url: siteUrl,
         },
       };
 
@@ -196,10 +143,25 @@ export function projectJsonLd(project: Project) {
   return [
     breadcrumbJsonLd([
       { name: "Home", url: siteUrl },
-      { name: "Projects", url: `${siteUrl}/work` },
+      { name: "Work", url: `${siteUrl}/work` },
       { name: project.title, url: projectUrl },
     ]),
     projectCreativeWorkJsonLd(project),
+    ...(project.heroVideo && project.heroVideoDate && project.heroImage
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "@id": `${projectUrl}#video`,
+            name: `${project.title} video demo`,
+            description: project.tagline,
+            thumbnailUrl: `${siteUrl}${project.heroImage}`,
+            uploadDate: `${project.heroVideoDate}T00:00:00Z`,
+            ...(project.heroVideoSeconds ? { duration: `PT${project.heroVideoSeconds}S` } : {}),
+            contentUrl: `${siteUrl}${project.heroVideo}`,
+          },
+        ]
+      : []),
   ];
 }
 
@@ -241,4 +203,42 @@ export function articleJsonLd(post: BlogPost) {
       articleSection: post.frontmatter.category,
     },
   ];
+}
+
+export type Faq = { question: string; answer: string };
+
+export function faqJsonLd(faqs: readonly Faq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+export function collectionJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  items: readonly { name: string; path: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: input.name,
+    description: input.description,
+    url: `${siteUrl}${input.path}`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: input.items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: `${siteUrl}${item.path}`,
+      })),
+    },
+  };
 }
