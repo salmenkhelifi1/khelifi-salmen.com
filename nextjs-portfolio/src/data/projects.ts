@@ -1069,7 +1069,7 @@ export const projects: Project[] = [
   {
     slug: "chaktech",
     scope:
-      "Built a multi-tenant commerce platform for Tunisia with instant hostname tenant resolution, zero-FOUC server theming, cash-on-delivery checkout, and Payload CMS back-office.",
+      "I built a multi-tenant commerce platform for Tunisia with a separate storefront per hostname, server-side theming, cash-on-delivery checkout, and Payload CMS back-office.",
     title: "ChakTech Platform",
     tagline:
       "A production e-commerce platform for Tunisia with a localized storefront, admin back-office, and tenant-scoped API.",
@@ -1416,7 +1416,7 @@ export const projects: Project[] = [
     slug: "foundpeers-esim",
     title: "FoundPeers eSIM",
     tagline:
-      "A travel eSIM store with data plans for 241 destinations, built around fair card payments, a wallet that never expires, and automatic refunds when delivery fails.",
+      "A live travel eSIM store with prepaid data plans for more than 200 destinations, a customer wallet, and an automatic refund when delivery fails.",
     category: "Travel eSIM Store",
     accent: {
       text: "text-indigo-400",
@@ -1424,9 +1424,15 @@ export const projects: Project[] = [
       button: "bg-indigo-600 hover:bg-indigo-500",
     },
     heroImage: "/images/project-thumbnails/foundpeers-esim-v2.webp",
+    heroVideo: "/images/foundpeers-esim/foundpeers-esim-demo.mp4",
+    heroVideoDate: "2026-12-28",
+    heroVideoSeconds: 22,
     galleryAspect: "desktop",
+    updatedAt: "2026-12-28",
+    scope:
+      "I founded it and wrote all of it: the storefront, the API, the payment, refund and wallet logic, the job queue that delivers the eSIMs, and the deployment.",
     overview: {
-      what: "A web storefront at esim.foundpeers.com with a catalog of travel data plans for 241 destinations (202 countries, 37 regions and 2 global plans), a customer wallet, and an eSIM delivery flow. I built the storefront and the API behind it, including the payment, fulfilment, refund and wallet logic.",
+      what: "A web storefront at esim.foundpeers.com with a catalog of travel data plans for 221 destinations on 28 December 2026 (198 countries, 22 regions and 1 global plan), a customer wallet, and an eSIM delivery flow. I built the storefront and the API behind it, including the payment, fulfilment, refund and wallet logic.",
       problem:
         "Travel eSIM stores often make small card payments uneconomic, let unused balance expire, and leave the buyer without recourse when an eSIM cannot be issued. Money handling has to stay correct even when payment and supplier calls are retried or arrive twice.",
       audience:
@@ -1434,20 +1440,20 @@ export const projects: Project[] = [
     },
     features: [
       {
-        title: "241-destination catalog",
+        title: "A catalog that updates itself",
         description:
           "Browse plans by country, region or global, with search that tolerates typos and a daily catalog sync so prices and plans stay current.",
-        media: "/images/foundpeers-esim/esim-destinations-v2.webp",
+        media: "/images/foundpeers-esim/destinations.webp",
       },
       {
         title: "Fair card payments",
         description:
-          "Card payments start at $5 because card fees make tiny payments uneconomic. When a plan costs less, the remainder stays in the customer's wallet instead of being lost.",
+          "The smallest card payment is $1. When a plan costs less, the difference stays in the customer's wallet instead of being lost. Buyers can also pay with crypto or from their balance.",
       },
       {
-        title: "Wallet that never expires",
+        title: "A wallet you can audit",
         description:
-          "The wallet is an append-only ledger: the balance is the sum of its entries, nothing is edited or deleted, and each entry carries an idempotency key. Balance never expires and can be returned to the card on request.",
+          "The wallet is an append-only ledger: the balance is the sum of its entries, nothing is edited or deleted, and each entry carries an idempotency key. Money a customer paid in does not expire while the account is open.",
       },
       {
         title: "Automatic refund on failed delivery",
@@ -1466,14 +1472,14 @@ export const projects: Project[] = [
       },
     ],
     gallery: [
-      {
-        src: "/images/foundpeers-esim/esim-destinations-v2.webp",
-        alt: "FoundPeers eSIM destinations page: Where are you going, with 241 destinations and a search box, shown in a browser window",
-      },
-      {
-        src: "/images/project-thumbnails/foundpeers-esim-v2.webp",
-        alt: "FoundPeers eSIM: Land abroad, already online, with an eSIM ready-to-install card on a phone",
-      },
+      { src: "/images/foundpeers-esim/home.webp", alt: "FoundPeers eSIM home page with the headline Land abroad, already online, and a destination search" },
+      { src: "/images/foundpeers-esim/destinations.webp", alt: "FoundPeers eSIM destinations page with search and filters for countries, regions and global plans" },
+      { src: "/images/foundpeers-esim/plans.webp", alt: "FoundPeers eSIM page for Japan with the starting price, networks and plan choices" },
+      { src: "/images/foundpeers-esim/plans-list.webp", alt: "FoundPeers eSIM plan list for Japan next to the checkout panel" },
+      { src: "/images/foundpeers-esim/devices.webp", alt: "FoundPeers eSIM phone compatibility checker" },
+      { src: "/images/foundpeers-esim/how.webp", alt: "FoundPeers eSIM How it works page, from checkout to connected" },
+      { src: "/images/foundpeers-esim/m-home.webp", alt: "FoundPeers eSIM home page on a phone", aspect: "phone" },
+      { src: "/images/foundpeers-esim/m-plans.webp", alt: "FoundPeers eSIM Japan page on a phone", aspect: "phone" },
     ],
     techStack: {
       frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "shadcn/ui and Radix", "next-intl"],
@@ -1500,7 +1506,7 @@ export const projects: Project[] = [
       {
         challenge: "Card fees on small purchases",
         solution:
-          "A $5 minimum for card payments, with any difference kept in the customer's wallet, so no money is lost on small plans.",
+          "A $1 minimum for card payments, with any difference kept in the customer's wallet, so no money is lost on small plans.",
       },
       {
         challenge: "Failed eSIM delivery",
@@ -1525,14 +1531,14 @@ export const projects: Project[] = [
     ],
     links: {
       live: "https://esim.foundpeers.com",
-      liveLabel: "Project Site",
+      liveLabel: "Visit the store",
     },
     snapshot: {
       timeframe: "2026 - present",
-      status: "in-development",
+      status: "live",
       role: "Founder and sole developer",
       ownership:
-        "Storefront, API, payment and refund logic, wallet ledger, job queue and deployment. About 160 test files, 7 end-to-end specs and 20 database migrations. Catalog and prices are live; checkout opens soon.",
+        "Storefront, API, payment and refund logic, wallet ledger, job queue and deployment.",
       industry: "Travel connectivity",
       platform: "Web",
     },
